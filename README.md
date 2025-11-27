@@ -1,6 +1,6 @@
-# Turborepo starter
+# Pegasus Web Next
 
-This Turborepo starter is maintained by the Turborepo core team.
+Pegasus Airlines web uygulaması - Next.js ve Turborepo monorepo yapısında geliştirilmiştir.
 
 ## Using this example
 
@@ -122,6 +122,26 @@ npx turbo link
 yarn exec turbo link
 pnpm exec turbo link
 ```
+
+## CI/CD
+
+Bu proje GitHub Actions ile CI/CD pipeline'ına sahiptir.
+
+### GitHub Actions Workflows
+
+- **CI**: Her push ve PR'da lint, type-check ve build çalıştırılır
+- **Deploy**: `main` branch'e push edildiğinde otomatik deploy
+- **Preview**: PR'lar için preview deployment
+
+Detaylı bilgi için [.github/workflows/README.md](.github/workflows/README.md) dosyasına bakın.
+
+### Deployment Setup
+
+1. GitHub repository Settings → Secrets and variables → Actions
+2. Aşağıdaki secrets'ları ekleyin:
+   - `VERCEL_TOKEN`: Vercel API token
+   - `VERCEL_ORG_ID`: Vercel organization ID
+   - `VERCEL_PROJECT_ID`: Vercel project ID
 
 ## Useful Links
 
