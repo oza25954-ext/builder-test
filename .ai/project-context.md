@@ -29,14 +29,29 @@ pegasus-web-next/
 │       │   └── stories/        # Story files
 │       └── .storybook/         # Storybook configuration
 ├── packages/
-│   ├── ui/                     # Shared UI component library
-│   │   ├── src/
-│   │   │   ├── components/     # React components
-│   │   │   ├── theme/          # MUI theme configuration
-│   │   │   └── providers/      # React context providers
-│   │   └── dist/               # Built output
-│   ├── eslint-config/          # Shared ESLint configuration
-│   └── typescript-config/       # Shared TypeScript configuration
+│   ├── shared/
+│   │   └── ui/                 # Shared UI component library
+│   │       ├── src/
+│   │       │   ├── components/ # React components
+│   │       │   ├── theme/      # MUI theme configuration
+│   │       │   └── providers/  # React context providers
+│   │       └── dist/           # Built output
+│   ├── domains/
+│   │   ├── booking/            # Booking domain package
+│   │   │   └── src/
+│   │   │       ├── components/
+│   │   │       ├── hooks/
+│   │   │       ├── services/
+│   │   │       └── types/
+│   │   └── profile/            # Profile domain package
+│   │       └── src/
+│   │           ├── components/
+│   │           ├── hooks/
+│   │           ├── services/
+│   │           └── types/
+│   └── config/
+│       ├── eslint/             # ESLint configuration
+│       └── typescript/         # TypeScript configuration
 └── .github/                     # GitHub workflows and templates
 ```
 
@@ -49,13 +64,26 @@ pegasus-web-next/
 - Entry point: `app/layout.tsx`
 - Uses `PegasusThemeProvider` from `@pegasus/ui`
 
-### `packages/ui/`
+### `packages/shared/ui/`
 
 - Shared UI component library
 - All reusable components
 - Theme configuration
-- Exported via `packages/ui/src/index.ts`
+- Exported via `packages/shared/ui/src/index.ts`
 - Import pattern: `import { Component } from "@pegasus/ui"`
+
+### `packages/domains/`
+
+- Domain-specific packages
+- Each domain (booking, profile, etc.) has its own package
+- Contains components, hooks, services, and types
+- Import pattern: `import { Component } from "@pegasus/booking"`
+
+### `packages/config/`
+
+- Shared configuration packages
+- `eslint/` - ESLint configurations
+- `typescript/` - TypeScript configurations
 
 ### `packages/ui/src/theme/`
 
@@ -76,15 +104,19 @@ pegasus-web-next/
 
 ### Component Development
 
-1. **Location**: All UI components in `packages/ui/src/components/`
+1. **Location**:
+   - Shared UI components: `packages/shared/ui/src/components/`
+   - Domain components: `packages/domains/{domain}/src/components/`
 2. **Pattern**: Extend MUI components, don't create from scratch
-3. **Export**: Add to `packages/ui/src/index.ts`
+3. **Export**:
+   - Shared UI: Add to `packages/shared/ui/src/index.ts`
+   - Domain packages: Add to `packages/domains/{domain}/src/index.ts`
 4. **Types**: Use TypeScript, export types with components
 
 ### Styling
 
 - Use Material UI theme system
-- Customize via `packages/ui/src/theme/`
+- Customize via `packages/shared/ui/src/theme/`
 - Don't use inline styles or CSS modules
 - Use theme spacing, colors, typography
 
@@ -135,7 +167,10 @@ When helping with this project:
 
 1. **Check existing patterns** before suggesting new approaches
 2. **Use MUI components** as base, extend with custom props
-3. **Follow monorepo structure** - components in `packages/ui/`
+3. **Follow monorepo structure**:
+   - Shared UI components: `packages/shared/ui/`
+   - Domain packages: `packages/domains/{domain}/`
+   - Config packages: `packages/config/`
 4. **Respect TypeScript** - provide proper types
 5. **Use theme system** - don't hardcode colors/spacing
 6. **Check MUI docs** - reference `.ai/mui-reference.md`

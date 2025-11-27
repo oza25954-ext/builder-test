@@ -1,0 +1,54 @@
+"use client";
+
+import { PageContainer, Button } from "@pegasus/ui";
+import { BookingCard, useBooking } from "@pegasus/booking";
+
+export function BookingPageClient() {
+  const { bookings, loading, error } = useBooking();
+
+  if (loading) {
+    return (
+      <PageContainer>
+        <h1>Rezervasyonlarım</h1>
+        <p style={{ marginTop: "24px" }}>Yükleniyor...</p>
+      </PageContainer>
+    );
+  }
+
+  if (error) {
+    return (
+      <PageContainer>
+        <h1>Rezervasyonlarım</h1>
+        <p style={{ marginTop: "24px", color: "error" }}>Hata: {error}</p>
+      </PageContainer>
+    );
+  }
+
+  return (
+    <PageContainer>
+      <h1>Rezervasyonlarım</h1>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "16px",
+          marginTop: "24px",
+        }}
+      >
+        {bookings.length === 0 ? (
+          <p>Henüz rezervasyonunuz bulunmamaktadır.</p>
+        ) : (
+          bookings.map((booking) => (
+            <BookingCard key={booking.id} {...booking} />
+          ))
+        )}
+      </div>
+      <div style={{ marginTop: "24px" }}>
+        <Button variant="contained" color="primary">
+          Yeni Rezervasyon
+        </Button>
+      </div>
+    </PageContainer>
+  );
+}
+

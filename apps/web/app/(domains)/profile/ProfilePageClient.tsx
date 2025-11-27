@@ -1,0 +1,55 @@
+"use client";
+
+import { PageContainer, Button } from "@pegasus/ui";
+import { ProfileCard, useProfile } from "@pegasus/profile";
+import Link from "next/link";
+
+export function ProfilePageClient() {
+  const { profile, loading, error } = useProfile();
+
+  if (loading) {
+    return (
+      <PageContainer>
+        <h1>Profilim</h1>
+        <p style={{ marginTop: "24px" }}>Yükleniyor...</p>
+      </PageContainer>
+    );
+  }
+
+  if (error) {
+    return (
+      <PageContainer>
+        <h1>Profilim</h1>
+        <p style={{ marginTop: "24px", color: "error" }}>Hata: {error}</p>
+      </PageContainer>
+    );
+  }
+
+  if (!profile) {
+    return (
+      <PageContainer>
+        <h1>Profilim</h1>
+        <p style={{ marginTop: "24px" }}>Profil bulunamadı</p>
+      </PageContainer>
+    );
+  }
+
+  return (
+    <PageContainer>
+      <h1>Profilim</h1>
+      <div style={{ marginTop: "24px" }}>
+        <ProfileCard profile={profile} />
+      </div>
+      <div style={{ marginTop: "24px", display: "flex", gap: "16px" }}>
+        <Link href="/profile/settings">
+          <Button variant="contained" color="primary">
+            Ayarlar
+          </Button>
+        </Link>
+        <Button variant="outlined" color="secondary">
+          Profili Düzenle
+        </Button>
+      </div>
+    </PageContainer>
+  );
+}

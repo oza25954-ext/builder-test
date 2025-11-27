@@ -12,19 +12,20 @@ This project uses **Material UI v7** for all UI components. This document provid
 
 ### Theme Location
 
-- Theme files: `packages/ui/src/theme/`
-- Palette: `packages/ui/src/theme/palette.ts`
-- Typography: `packages/ui/src/theme/typography.ts`
-- Components: `packages/ui/src/theme/components.ts`
-- Main theme: `packages/ui/src/theme/index.ts`
+- Theme files: `packages/shared/ui/src/theme/`
+- Palette: `packages/shared/ui/src/theme/palette.ts`
+- Typography: `packages/shared/ui/src/theme/typography.ts`
+- Components: `packages/shared/ui/src/theme/components.ts`
+- Main theme: `packages/shared/ui/src/theme/index.ts`
 
 ### Theme Provider
 
 - Provider component: `PegasusThemeProvider`
-- Location: `packages/ui/src/providers/PegasusThemeProvider.tsx`
+- Location: `packages/shared/ui/src/providers/PegasusThemeProvider.tsx`
 - Usage:
   - Wrap app with `PegasusThemeProvider` in `apps/web/app/layout.tsx`
   - Used in Storybook via `@storybook/addon-themes` in `.storybook/preview.ts`
+  - Used in domain packages for consistent theming
 
 ### Brand Colors (Pegasus Airlines)
 
@@ -36,11 +37,11 @@ This project uses **Material UI v7** for all UI components. This document provid
 
 ### Component Patterns
 
-1. **Custom Components**: Located in `packages/ui/src/components/`
+1. **Custom Components**: Located in `packages/shared/ui/src/components/`
    - Extend MUI components with Pegasus-specific props
    - Example: `Button` extends `MUIButtonProps`
 
-2. **Default Props**: Configured in `packages/ui/src/theme/components.ts`
+2. **Default Props**: Configured in `packages/shared/ui/src/theme/components.ts`
    - TextField: `size="small"`, `variant="outlined"`
 
 3. **Import Pattern**:
@@ -75,15 +76,16 @@ This project uses **Material UI v7** for all UI components. This document provid
 
 1. **Always check MUI docs first**: https://mui.com/material-ui/llms.txt
 2. **Extend, don't replace**: Extend MUI components, don't create from scratch
-3. **Use theme colors**: Reference `packages/ui/src/theme/palette.ts` for colors
-4. **Follow patterns**: Check existing components in `packages/ui/src/components/`
-5. **Import from package**: Use `@pegasus/ui` for components, not `@mui/material` directly
+3. **Use theme colors**: Reference `packages/shared/ui/src/theme/palette.ts` for colors
+4. **Follow patterns**: Check existing components in `packages/shared/ui/src/components/`
+5. **Import from package**: Use `@pegasus/ui` for shared components, not `@mui/material` directly
+6. **Domain components**: Domain-specific components go in `packages/domains/{domain}/src/components/`
 
 ## When Creating New Components
 
 1. Check if MUI has a similar component
 2. Extend the MUI component with custom props
 3. Use theme colors from palette
-4. Export from `packages/ui/src/index.ts`
+4. Export from `packages/shared/ui/src/index.ts`
 5. Add to appropriate component directory
 6. Create Storybook stories in `apps/storybook/src/stories/` for visual testing
