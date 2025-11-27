@@ -39,12 +39,14 @@ pegasus-web-next/
 ## Key Directories
 
 ### `apps/web/`
+
 - Main Next.js application
 - App Router structure (`app/` directory)
 - Entry point: `app/layout.tsx`
 - Uses `PegasusThemeProvider` from `@pegasus/ui`
 
 ### `packages/ui/`
+
 - Shared UI component library
 - All reusable components
 - Theme configuration
@@ -52,6 +54,7 @@ pegasus-web-next/
 - Import pattern: `import { Component } from "@pegasus/ui"`
 
 ### `packages/ui/src/theme/`
+
 - MUI theme customization
 - Palette: Brand colors (Pegasus Airlines)
 - Typography: Font configurations
@@ -129,4 +132,3 @@ When helping with this project:
 - **Secondary Color**: Orange (#fa660b) - Accent color
 - **Typography**: System fonts (Geist fonts available)
 - **Style**: Modern, clean, airline-focused
-

@@ -10,6 +10,7 @@ This directory contains documentation specifically designed for AI assistants (C
 ## Purpose
 
 These files help AI assistants:
+
 - Understand project structure and conventions
 - Use Material UI components correctly
 - Follow established patterns
@@ -19,6 +20,7 @@ These files help AI assistants:
 ## For AI Assistants
 
 When working on this project:
+
 1. Read `project-context.md` for overall project understanding
 2. Read `mui-reference.md` for Material UI specific guidance
 3. Check existing code patterns before suggesting new approaches
@@ -28,8 +30,8 @@ When working on this project:
 ## For Developers
 
 These files are also useful for:
+
 - Onboarding new team members
 - Understanding project conventions
 - Reference for best practices
 - Documentation of project decisions
-

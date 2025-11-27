@@ -11,6 +11,7 @@ This project uses **Material UI v7** for all UI components. This document provid
 ## Project-Specific MUI Configuration
 
 ### Theme Location
+
 - Theme files: `packages/ui/src/theme/`
 - Palette: `packages/ui/src/theme/palette.ts`
 - Typography: `packages/ui/src/theme/typography.ts`
@@ -18,11 +19,13 @@ This project uses **Material UI v7** for all UI components. This document provid
 - Main theme: `packages/ui/src/theme/index.ts`
 
 ### Theme Provider
+
 - Provider component: `PegasusThemeProvider`
 - Location: `packages/ui/src/providers/PegasusThemeProvider.tsx`
 - Usage: Wrap app with `PegasusThemeProvider` in `apps/web/app/layout.tsx`
 
 ### Brand Colors (Pegasus Airlines)
+
 - **Primary**: `#fdb813` (Yellow/Gold)
 - **Secondary**: `#fa660b` (Orange)
 - **Error**: `#ff1d1e` (Red)
@@ -73,4 +76,3 @@ This project uses **Material UI v7** for all UI components. This document provid
 3. Use theme colors from palette
 4. Export from `packages/ui/src/index.ts`
 5. Add to appropriate component directory
-
