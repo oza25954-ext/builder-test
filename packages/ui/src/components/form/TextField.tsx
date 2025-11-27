@@ -1,0 +1,9 @@
+"use client";
+
+import { TextField as MUITextField, TextFieldProps } from "@mui/material";
+
+export type PegasusTextFieldProps = TextFieldProps;
+
+export const TextField = (props: PegasusTextFieldProps) => {
+  return <MUITextField fullWidth {...props} />;
+};
