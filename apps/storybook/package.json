@@ -3,10 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
+    "dev": "pnpm storybook",
+    "dev:nextjs": "next dev",
+    "build:nextjs": "next build",
+    "start:nextjs": "next start",
+    "lint:nextjs": "eslint",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
