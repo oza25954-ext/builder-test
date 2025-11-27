@@ -1,0 +1,32 @@
+{
+  "name": "storybook",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "dependencies": {
+    "@pegasus/ui": "workspace:*",
+    "next": "16.0.5",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@pegasus/eslint-config": "workspace:*",
+    "@pegasus/typescript-config": "workspace:*",
+    "@storybook/addon-themes": "^10.1.0",
+    "@storybook/nextjs-vite": "^10.1.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint-plugin-storybook": "^10.1.0",
+    "storybook": "^10.1.0",
+    "typescript": "^5",
+    "vite": "^7.2.4"
+  }
+}
