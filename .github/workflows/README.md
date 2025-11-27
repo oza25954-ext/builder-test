@@ -2,16 +2,23 @@
 
 ## Workflows
 
-- **CI** (`ci.yml`) - Lint, type-check ve build
-- **Deploy** (`deploy.yml`) - Production deployment
-- **Preview** (`preview.yml`) - PR preview deployments
+- **CI** (`ci.yml`) - Lint, type-check ve build kontrolü
 
-## Setup
+## CI Pipeline
 
-GitHub repository Settings → Secrets and variables → Actions
+CI workflow şu kontrolleri yapar:
 
-Gerekli secrets:
+1. **Lint** - ESLint ile kod kalitesi kontrolü
+2. **Type Check** - TypeScript type kontrolü
+3. **Build** - Projenin başarıyla build edilip edilmediği kontrolü
 
-- `VERCEL_TOKEN`
-- `VERCEL_ORG_ID`
-- `VERCEL_PROJECT_ID`
+### Tetiklenme
+
+- `main` ve `develop` branch'lerine push
+- `main` ve `develop` branch'lerine pull request
+
+### Self-hosted Runner
+
+Workflow'lar self-hosted runner üzerinde çalışır:
+- Etiketler: `self-hosted`, `Linux`, `X64`
+- Gereksinimler: Node.js 20, pnpm 10.23.0
