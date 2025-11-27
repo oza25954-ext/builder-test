@@ -16,7 +16,8 @@ Pegasus Airlines web uygulaması - Next.js ve Turborepo monorepo yapısında gel
 ```
 pegasus-web-next/
 ├── apps/
-│   └── web/          # Ana Next.js uygulaması
+│   ├── web/          # Ana Next.js uygulaması
+│   └── storybook/    # Storybook component showcase
 └── packages/
     ├── ui/           # UI component library
     ├── eslint-config/
@@ -35,13 +36,28 @@ pnpm dev
 
 Uygulama [http://localhost:3000](http://localhost:3000) adresinde çalışacaktır.
 
+## 📚 Storybook
+
+Proje, UI component'lerini görselleştirmek ve test etmek için Storybook kullanmaktadır.
+
+```bash
+# Storybook dev server'ı başlat
+pnpm storybook
+```
+
+Storybook [http://localhost:6006](http://localhost:6006) adresinde çalışacaktır.
+
+Tüm story'ler `apps/storybook/src/stories/` dizininde bulunur ve Pegasus teması ile render edilir.
+
 ## 📝 Komutlar
 
 ```bash
-pnpm dev          # Geliştirme modu
-pnpm build        # Production build
-pnpm lint         # Lint kontrolü
-pnpm check-types  # TypeScript type check
+pnpm dev              # Geliştirme modu
+pnpm build            # Production build
+pnpm lint             # Lint kontrolü
+pnpm check-types      # TypeScript type check
+pnpm storybook        # Storybook dev server (http://localhost:6006)
+pnpm build-storybook  # Storybook production build
 ```
 
 ## 🔄 CI/CD

@@ -6,6 +6,7 @@ This directory contains documentation specifically designed for AI assistants (C
 
 - **`mui-reference.md`** - Material UI v7 usage patterns and project-specific MUI configuration
 - **`project-context.md`** - Project structure, conventions, and development guidelines
+- **`README.md`** - This file - overview of AI documentation
 
 ## Purpose
 
@@ -26,6 +27,7 @@ When working on this project:
 3. Check existing code patterns before suggesting new approaches
 4. Use theme system and brand colors from palette
 5. Follow monorepo structure and import patterns
+6. Use Storybook for component development and testing (`apps/storybook/`)
 
 ## For Developers
 

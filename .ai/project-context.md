@@ -21,9 +21,13 @@ This document provides AI assistants with essential context about the project st
 ```
 pegasus-web-next/
 ├── apps/
-│   └── web/                    # Main Next.js application
-│       ├── app/                # Next.js App Router pages
-│       └── public/             # Static assets
+│   ├── web/                    # Main Next.js application
+│   │   ├── app/                # Next.js App Router pages
+│   │   └── public/             # Static assets
+│   └── storybook/              # Storybook component showcase
+│       ├── src/
+│       │   └── stories/        # Story files
+│       └── .storybook/         # Storybook configuration
 ├── packages/
 │   ├── ui/                     # Shared UI component library
 │   │   ├── src/
@@ -59,6 +63,14 @@ pegasus-web-next/
 - Palette: Brand colors (Pegasus Airlines)
 - Typography: Font configurations
 - Components: Default props for MUI components
+
+### `apps/storybook/`
+
+- Storybook component showcase
+- Story files: `src/stories/*.stories.ts`
+- Configuration: `.storybook/`
+- Uses `PegasusThemeProvider` for theming
+- Accessible at http://localhost:6006
 
 ## Development Guidelines
 
@@ -109,10 +121,12 @@ import { Button } from "@mui/material";
 ## Common Commands
 
 ```bash
-pnpm dev          # Start development server
-pnpm build        # Build all packages
-pnpm lint         # Run ESLint
-pnpm check-types  # TypeScript type checking
+pnpm dev              # Start development server
+pnpm build            # Build all packages
+pnpm lint             # Run ESLint
+pnpm check-types      # TypeScript type checking
+pnpm storybook        # Start Storybook dev server
+pnpm build-storybook  # Build Storybook for production
 ```
 
 ## AI Assistant Guidelines
@@ -125,6 +139,8 @@ When helping with this project:
 4. **Respect TypeScript** - provide proper types
 5. **Use theme system** - don't hardcode colors/spacing
 6. **Check MUI docs** - reference `.ai/mui-reference.md`
+7. **Create Storybook stories** - when adding new components, create stories in `apps/storybook/src/stories/`
+8. **Use PegasusThemeProvider** - all Storybook stories are wrapped with the theme provider
 
 ## Brand Guidelines
 

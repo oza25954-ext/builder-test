@@ -22,7 +22,9 @@ This project uses **Material UI v7** for all UI components. This document provid
 
 - Provider component: `PegasusThemeProvider`
 - Location: `packages/ui/src/providers/PegasusThemeProvider.tsx`
-- Usage: Wrap app with `PegasusThemeProvider` in `apps/web/app/layout.tsx`
+- Usage:
+  - Wrap app with `PegasusThemeProvider` in `apps/web/app/layout.tsx`
+  - Used in Storybook via `@storybook/addon-themes` in `.storybook/preview.ts`
 
 ### Brand Colors (Pegasus Airlines)
 
@@ -61,6 +63,14 @@ This project uses **Material UI v7** for all UI components. This document provid
 - `CssBaseline` - Included in theme provider
 - Layout components (Header, Footer, PageContainer)
 
+## Storybook Integration
+
+- Storybook location: `apps/storybook/`
+- Theme: All stories use `PegasusThemeProvider` via `@storybook/addon-themes`
+- Story files: `apps/storybook/src/stories/*.stories.ts`
+- Configuration: `.storybook/preview.ts` - uses `withThemeFromJSXProvider`
+- Commands: `pnpm storybook` (dev), `pnpm build-storybook` (build)
+
 ## Best Practices for AI Assistants
 
 1. **Always check MUI docs first**: https://mui.com/material-ui/llms.txt
@@ -76,3 +86,4 @@ This project uses **Material UI v7** for all UI components. This document provid
 3. Use theme colors from palette
 4. Export from `packages/ui/src/index.ts`
 5. Add to appropriate component directory
+6. Create Storybook stories in `apps/storybook/src/stories/` for visual testing
