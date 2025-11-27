@@ -20,5 +20,6 @@ CI workflow şu kontrolleri yapar:
 ### Self-hosted Runner
 
 Workflow'lar self-hosted runner üzerinde çalışır:
+
 - Etiketler: `self-hosted`, `Linux`, `X64`
 - Gereksinimler: Node.js 20, pnpm 10.23.0
