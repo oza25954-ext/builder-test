@@ -52,3 +52,13 @@ GitHub Actions ile CI/CD pipeline yapılandırılmıştır.
 - **Deploy**: `main` branch'e push edildiğinde otomatik deploy
 
 Detaylı bilgi için [.github/workflows/README.md](.github/workflows/README.md) dosyasına bakın.
+
+## 🤖 AI Assistant Support
+
+This project includes AI-friendly documentation for better code assistance with Cursor, VS Code Copilot, and GitHub Copilot.
+
+- **[AI Documentation](.ai/README.md)** - Complete AI assistant context
+- **[MUI Reference](.ai/mui-reference.md)** - Material UI patterns and usage
+- **[Project Context](.ai/project-context.md)** - Project structure and conventions
+
+AI assistants can reference these files for better understanding of the codebase, MUI usage, and project patterns.
