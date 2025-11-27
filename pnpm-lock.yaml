@@ -63,9 +63,6 @@ importers:
       storybook:
         specifier: ^10.1.0
         version: 10.1.0(@testing-library/dom@10.4.1)(prettier@3.7.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
-      typescript:
-        specifier: ^5
-        version: 5.9.3
       vite:
         specifier: ^7.2.4
         version: 7.2.4(@types/node@20.19.25)(jiti@2.6.1)(lightningcss@1.30.2)
