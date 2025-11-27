@@ -7,7 +7,7 @@
   "sideEffects": false,
   "scripts": {
     "dev": "tsc -w -p tsconfig.json",
-    "lint": "eslint . --max-warnings 0",
+    "lint": "pnpm exec eslint . --max-warnings 0",
     "build": "tsc -p tsconfig.json",
     "generate:component": "turbo gen react-component",
     "check-types": "tsc --noEmit"
