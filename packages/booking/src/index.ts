@@ -1,5 +1,7 @@
 // Components
 export { BookingCard } from "./components/BookingCard";
+export { BookingPageClient } from "./components/BookingPageClient";
+export { BookingDetailClient } from "./components/BookingDetailClient";
 
 // Hooks
 export { useBooking } from "./hooks/useBooking";

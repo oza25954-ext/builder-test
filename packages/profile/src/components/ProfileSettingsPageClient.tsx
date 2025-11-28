@@ -1,6 +1,7 @@
 "use client";
 
-import { ProfileSettings, useProfileSettings } from "@pegasus/profile";
+import { ProfileSettings } from "./ProfileSettings";
+import { useProfileSettings } from "../hooks/useProfileSettings";
 import { Button } from "@pegasus/ui";
 import { useState } from "react";
 
@@ -62,3 +63,4 @@ export function ProfileSettingsPageClient() {
     </>
   );
 }
+

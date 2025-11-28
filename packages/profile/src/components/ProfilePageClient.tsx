@@ -1,7 +1,8 @@
 "use client";
 
 import { PageContainer, Button } from "@pegasus/ui";
-import { ProfileCard, useProfile } from "@pegasus/profile";
+import { ProfileCard } from "./ProfileCard";
+import { useProfile } from "../hooks/useProfile";
 import Link from "next/link";
 
 export function ProfilePageClient() {
@@ -53,3 +54,4 @@ export function ProfilePageClient() {
     </PageContainer>
   );
 }
+

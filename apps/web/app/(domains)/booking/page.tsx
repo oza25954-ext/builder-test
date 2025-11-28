@@ -1,4 +1,4 @@
-import { BookingPageClient } from "./BookingPageClient";
+import { BookingPageClient } from "@pegasus/booking";
 
 export default function BookingPage() {
   return <BookingPageClient />;

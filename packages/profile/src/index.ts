@@ -1,6 +1,8 @@
 // Components
 export { ProfileCard } from "./components/ProfileCard";
 export { ProfileSettings } from "./components/ProfileSettings";
+export { ProfilePageClient } from "./components/ProfilePageClient";
+export { ProfileSettingsPageClient } from "./components/ProfileSettingsPageClient";
 
 // Hooks
 export { useProfile } from "./hooks/useProfile";

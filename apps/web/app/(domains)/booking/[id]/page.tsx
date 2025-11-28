@@ -1,4 +1,4 @@
-import { BookingDetailClient } from "./BookingDetailClient";
+import { BookingDetailClient } from "@pegasus/booking";
 
 type BookingDetailPageProps = {
   params: {

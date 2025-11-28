@@ -1,7 +1,8 @@
 "use client";
 
 import { PageContainer, Button } from "@pegasus/ui";
-import { BookingCard, useBooking } from "@pegasus/booking";
+import { BookingCard } from "./BookingCard";
+import { useBooking } from "../hooks/useBooking";
 
 export function BookingPageClient() {
   const { bookings, loading, error } = useBooking();

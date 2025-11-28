@@ -1,7 +1,7 @@
 "use client";
 
 import { PageContainer, Button } from "@pegasus/ui";
-import { useBookingDetail } from "@pegasus/booking";
+import { useBookingDetail } from "../hooks/useBookingDetail";
 
 type BookingDetailClientProps = {
   id: string;
