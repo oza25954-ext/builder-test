@@ -25,7 +25,13 @@ export default function RootLayout({
     <html lang="tr">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <PegasusThemeProvider>
-          <AppLayout>{children}</AppLayout>
+          <AppLayout
+            headerProps={{
+              logoUrl: "/",
+            }}
+          >
+            {children}
+          </AppLayout>
         </PegasusThemeProvider>
       </body>
     </html>

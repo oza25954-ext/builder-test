@@ -2,6 +2,7 @@
 
 import { AppBar, Toolbar, Box, Select, MenuItem, Button } from "@mui/material";
 import { styled } from "@mui/material/styles";
+import Link from "next/link";
 
 export type HeaderProps = {
   logo?: React.ReactNode;
@@ -68,6 +69,7 @@ const StyledSelect = styled(Select)(() => ({}));
 const LoyaltyButton = styled(Button)(() => ({}));
 
 export const Header = ({
+  logoUrl,
   onLogoClick,
   onLanguageChange,
   onCurrencyChange,
@@ -106,7 +108,7 @@ export const Header = ({
   };
 
   const renderLogo = () => {
-    return (
+    const logoElement = (
       <LogoImage onClick={onLogoClick}>
         <img
           src={"/logo-pegasus.svg"}
@@ -115,12 +117,25 @@ export const Header = ({
         />
       </LogoImage>
     );
+
+    // If logoUrl is provided, wrap with Link, otherwise use onClick handler
+    if (logoUrl) {
+      return (
+        <Link href={logoUrl} style={{ textDecoration: "none", display: "flex" }}>
+          {logoElement}
+        </Link>
+      );
+    }
+
+    return logoElement;
   };
 
   return (
     <StyledAppBar position="sticky">
       <StyledToolbar>
-        <LogoContainer onClick={onLogoClick}>{renderLogo()}</LogoContainer>
+        <LogoContainer onClick={!logoUrl ? onLogoClick : undefined}>
+          {renderLogo()}
+        </LogoContainer>
 
         <RightSection>
           {showLoyaltyProgram && (
