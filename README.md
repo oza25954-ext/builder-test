@@ -1,48 +1,54 @@
 # Pegasus Web Next
 
-Pegasus Airlines web uygulaması - Next.js ve Turborepo monorepo yapısında geliştirilmiştir.
+Next.js 16 ve Turborepo ile geliştirilmiş Pegasus Airlines web uygulaması.
 
-## 🚀 Teknoloji Stack
+## 🚀 Teknolojiler
 
-- Next.js 16
-- React 19
-- Material-UI v7
-- Turborepo
-- pnpm 10.23.0
-- TypeScript
+- **Next.js 16** (App Router)
+- **React 19**
+- **Material-UI v7**
+- **TypeScript**
+- **Turborepo** (Monorepo)
+- **pnpm 10.23.0**
 
-## 📦 Proje Yapısı
+## 📂 Proje Yapısı
 
 ```
 pegasus-web-next/
 ├── apps/
-│   ├── web/          # Ana Next.js uygulaması (App Router)
-│   │   └── app/
-│   │       └── (domains)/  # Route groups - Domain bazlı sayfalar
-│   │           └── booking/
-│   └── storybook/    # Storybook component showcase
+│   ├── web/                    # Ana uygulama (Next.js)
+│   └── storybook/              # UI Component showcase
+│
 └── packages/
-    ├── shared/
-    │   └── ui/       # Shared UI component library
+    ├── shared/ui/              # Ortak UI bileşenleri
     ├── domains/
-    │   ├── booking/  # Booking domain package
-    │   │   └── src/
-    │   │       ├── components/
-    │   │       ├── hooks/
-    │   │       ├── services/
-    │   │       └── types/
-    │   └── profile/  # Profile domain package
-    │       └── src/
-    │           ├── components/
-    │           ├── hooks/
-    │           ├── services/
-    │           └── types/
+    │   ├── booking/            # Rezervasyon modülü
+    │   └── profile/            # Profil modülü
     └── config/
-        ├── eslint/   # ESLint configuration
-        └── typescript/ # TypeScript configuration
+        ├── eslint/             # ESLint ayarları
+        └── typescript/         # TypeScript ayarları
 ```
 
-## 🛠️ Kurulum
+## 🏗️ Mimari
+
+### Domain-Driven Design
+
+Her domain kendi package'ında bağımsız geliştirilir:
+
+```
+packages/domains/{domain}/
+├── components/     # UI bileşenleri
+├── hooks/          # React hooks
+├── services/       # API servisleri
+└── types/          # TypeScript tipleri
+```
+
+### Mevcut Domain'ler
+
+- **Booking** - Rezervasyon işlemleri
+- **Profile** - Kullanıcı profil yönetimi
+
+## 🚀 Hızlı Başlangıç
 
 ```bash
 # Bağımlılıkları yükle
@@ -52,80 +58,59 @@ pnpm install
 pnpm dev
 ```
 
-Uygulama [http://localhost:3000](http://localhost:3000) adresinde çalışacaktır.
-
-## 🏗️ Domain Bazlı Mimari
-
-Proje, domain bazlı modüler yapı kullanmaktadır:
-
-- **Route Groups**: `app/(domains)/` - Domain bazlı sayfalar organize edilir
-- **Domain Packages**: `packages/domains/{domain}/` - Her domain kendi package'ında
-  - Component'ler
-  - Hook'lar
-  - Servisler
-  - Type tanımlamaları
-
-### Domain Packages
-
-#### Booking Domain
-
-- `packages/domains/booking/` - Booking domain package
-  - Components: `BookingCard`
-  - Hooks: `useBooking`, `useBookingDetail`
-  - Services: `bookingApi`
-- `app/(domains)/booking/` - Booking sayfaları
-  - `/booking` - Rezervasyon listesi
-  - `/booking/[id]` - Rezervasyon detayı
-
-#### Profile Domain
-
-- `packages/domains/profile/` - Profile domain package
-  - Components: `ProfileCard`, `ProfileSettings`
-  - Hooks: `useProfile`, `useProfileSettings`
-  - Services: `profileApi`
-- `app/(domains)/profile/` - Profile sayfaları
-  - `/profile` - Profil sayfası
-  - `/profile/settings` - Profil ayarları
-
-## 📚 Storybook
-
-Proje, UI component'lerini görselleştirmek ve test etmek için Storybook kullanmaktadır.
-
-```bash
-# Storybook dev server'ı başlat
-pnpm storybook
-```
-
-Storybook [http://localhost:6006](http://localhost:6006) adresinde çalışacaktır.
-
-Tüm story'ler `apps/storybook/src/stories/` dizininde bulunur ve Pegasus teması ile render edilir.
+Uygulama: http://localhost:3000
 
 ## 📝 Komutlar
 
 ```bash
-pnpm dev              # Geliştirme modu
+pnpm dev              # Development server
 pnpm build            # Production build
-pnpm lint             # Lint kontrolü
-pnpm check-types      # TypeScript type check
-pnpm storybook        # Storybook dev server (http://localhost:6006)
-pnpm build-storybook  # Storybook production build
+pnpm lint             # ESLint
+pnpm check-types      # TypeScript kontrolü
+pnpm format           # Prettier formatla
+pnpm storybook        # Storybook (http://localhost:6006)
 ```
 
-## 🔄 CI/CD
+## 🔒 Kod Kalitesi
 
-GitHub Actions ile CI/CD pipeline yapılandırılmıştır.
+### Pre-commit Hooks (Lefthook + lint-staged)
 
-- **CI**: Lint, type-check ve build
-- **Deploy**: `main` branch'e push edildiğinde otomatik deploy
+Her commit öncesi otomatik çalışır:
 
-Detaylı bilgi için [.github/workflows/README.md](.github/workflows/README.md) dosyasına bakın.
+✅ Prettier formatı  
+✅ ESLint kontrolü  
+✅ TypeScript tip kontrolü
 
-## 🤖 AI Assistant Support
+```bash
+# Hook'ları manuel yükle
+pnpm lefthook install
 
-This project includes AI-friendly documentation for better code assistance with Cursor, VS Code Copilot, and GitHub Copilot.
+# Acil durumda atla (önerilmez)
+git commit --no-verify
+```
 
-- **[AI Documentation](.ai/README.md)** - Complete AI assistant context
-- **[MUI Reference](.ai/mui-reference.md)** - Material UI patterns and usage
-- **[Project Context](.ai/project-context.md)** - Project structure and conventions
+### CI/CD Pipeline
 
-AI assistants can reference these files for better understanding of the codebase, MUI usage, and project patterns.
+Her push/PR'da GitHub Actions çalışır:
+
+1. Format kontrolü
+2. Lint
+3. Type check
+4. Build
+
+## 📚 Storybook
+
+UI bileşenlerini görselleştirin:
+
+```bash
+pnpm storybook
+```
+
+http://localhost:6006
+
+---
+
+**Geliştirme Notları:**
+- Material UI v7 bileşenleri `@pegasus/ui` üzerinden kullanılır
+- Yeni domain eklerken `packages/domains/` altında package oluşturun
+- Tüm commit'ler otomatik lint/format kontrolünden geçer
