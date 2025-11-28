@@ -8,13 +8,22 @@
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types",
     "storybook": "turbo run storybook",
-    "build-storybook": "turbo run build-storybook"
+    "build-storybook": "turbo run build-storybook",
+    "prepare": "lefthook install"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "prettier --write",
+      "bash -c 'pnpm exec turbo lint check-types --filter=...[HEAD]'"
+    ]
   },
   "devDependencies": {
+    "eslint": "^9.39.1",
+    "lefthook": "^2.0.4",
+    "lint-staged": "^16.2.7",
     "prettier": "^3.7.1",
     "turbo": "^2.6.1",
-    "typescript": "5.9.3",
-    "eslint": "^9.39.1"
+    "typescript": "5.9.3"
   },
   "packageManager": "pnpm@10.23.0",
   "engines": {
