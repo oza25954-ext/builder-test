@@ -1,8 +1,7 @@
 {
-  "extends": "@pegasus/typescript-config/react-library.json",
+  "extends": "../typescript-config/react-library.json",
   "compilerOptions": {
     "noEmit": true
   },
   "include": ["src"]
 }
-
