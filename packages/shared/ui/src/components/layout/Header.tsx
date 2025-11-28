@@ -1,8 +1,15 @@
 "use client";
 
-import { AppBar, Toolbar, Box, Select, MenuItem, Button } from "@mui/material";
+import {
+  AppBar,
+  Toolbar,
+  Box,
+  Select,
+  MenuItem,
+  Button,
+  Link,
+} from "@mui/material";
 import { styled } from "@mui/material/styles";
-import Link from "next/link";
 
 export type HeaderProps = {
   logo?: React.ReactNode;
@@ -121,7 +128,10 @@ export const Header = ({
     // If logoUrl is provided, wrap with Link, otherwise use onClick handler
     if (logoUrl) {
       return (
-        <Link href={logoUrl} style={{ textDecoration: "none", display: "flex" }}>
+        <Link
+          href={logoUrl}
+          style={{ textDecoration: "none", display: "flex" }}
+        >
           {logoElement}
         </Link>
       );
