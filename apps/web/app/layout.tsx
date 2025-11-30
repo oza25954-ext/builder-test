@@ -1,4 +1,4 @@
-import { PegasusThemeProvider, AppLayout } from "@pegasus/ui";
+import { PegasusThemeProvider, AppLayout } from "@pegasus/design-system";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 

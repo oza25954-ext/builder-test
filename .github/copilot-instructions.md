@@ -10,15 +10,15 @@ Pegasus Web Next is a Next.js 16 monorepo application using Material UI v7, buil
 
 ### Material UI Usage
 - Use Material UI v7 components as base
-- Customize through theme in `packages/ui/src/theme/`
-- Import from `@pegasus/ui`, not `@mui/material` directly
+- Customize through theme in `packages/design-system/src/theme/`
+- Import from `@pegasus/design-system`, not `@mui/material` directly
 - Reference: `.ai/mui-reference.md` and https://mui.com/material-ui/llms.txt
 
 ### Project Structure
-- Components: `packages/ui/src/components/`
-- Theme: `packages/ui/src/theme/`
+- Components: `packages/design-system/src/components/`
+- Theme: `packages/design-system/src/theme/`
 - Main app: `apps/web/`
-- Import pattern: `import { Component } from "@pegasus/ui"`
+- Import pattern: `import { Component } from "@pegasus/design-system"`
 
 ### Brand Colors
 - Primary: `#fdb813` (Yellow/Gold)
@@ -28,8 +28,8 @@ Pegasus Web Next is a Next.js 16 monorepo application using Material UI v7, buil
 ### Component Development
 1. Extend MUI components, don't create from scratch
 2. Use TypeScript with proper types
-3. Follow existing patterns in `packages/ui/src/components/`
-4. Export from `packages/ui/src/index.ts`
+3. Follow existing patterns in `packages/design-system/src/components/`
+4. Export from `packages/design-system/src/index.ts`
 
 ## Reference Files
 
@@ -42,7 +42,7 @@ For detailed information, see:
 
 ```typescript
 // ✅ Correct component pattern
-import { Button } from "@pegasus/ui";
+import { Button } from "@pegasus/design-system";
 import type { ButtonProps } from "@mui/material";
 
 export type CustomButtonProps = ButtonProps & {

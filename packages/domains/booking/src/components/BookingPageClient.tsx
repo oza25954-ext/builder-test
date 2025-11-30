@@ -1,6 +1,6 @@
 "use client";
 
-import { PageContainer, Button } from "@pegasus/ui";
+import { PageContainer, Button } from "@pegasus/design-system";
 import { BookingCard } from "./BookingCard";
 import { useBooking } from "../hooks/useBooking";
 
@@ -52,4 +52,3 @@ export function BookingPageClient() {
     </PageContainer>
   );
 }
-

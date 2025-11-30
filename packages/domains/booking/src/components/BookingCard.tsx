@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@pegasus/ui";
+import { Button } from "@pegasus/design-system";
 import { Card, CardContent, Typography, Chip, Box } from "@mui/material";
 import Link from "next/link";
 import type { Booking } from "../types/booking.types";
@@ -44,7 +44,12 @@ export const BookingCard = ({
   return (
     <Card>
       <CardContent>
-        <Box display="flex" justifyContent="space-between" alignItems="flex-start" mb={2}>
+        <Box
+          display="flex"
+          justifyContent="space-between"
+          alignItems="flex-start"
+          mb={2}
+        >
           <Box>
             <Typography variant="h6" component="h3">
               {flightNumber}
@@ -74,4 +79,3 @@ export const BookingCard = ({
     </Card>
   );
 };
-

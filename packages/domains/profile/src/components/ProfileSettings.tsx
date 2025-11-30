@@ -10,7 +10,7 @@ import {
   FormControl,
   InputLabel,
 } from "@mui/material";
-import { PageContainer } from "@pegasus/ui";
+import { PageContainer } from "@pegasus/design-system";
 import type { ProfileSettings as ProfileSettingsType } from "../types/profile.types";
 
 type ProfileSettingsProps = {
@@ -24,7 +24,7 @@ export const ProfileSettings = ({
 }: ProfileSettingsProps) => {
   const handleNotificationChange = (
     key: keyof ProfileSettingsType["notifications"],
-    value: boolean
+    value: boolean,
   ) => {
     if (onSettingsChange) {
       onSettingsChange({

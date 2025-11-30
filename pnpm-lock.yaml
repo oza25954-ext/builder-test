@@ -29,9 +29,9 @@ importers:
 
   apps/storybook:
     dependencies:
-      '@pegasus/ui':
+      '@pegasus/design-system':
         specifier: workspace:*
-        version: link:../../packages/shared/ui
+        version: link:../../packages/design-system
       next:
         specifier: 16.0.5
         version: 16.0.5(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
@@ -78,12 +78,12 @@ importers:
       '@pegasus/booking':
         specifier: workspace:*
         version: link:../../packages/domains/booking
+      '@pegasus/design-system':
+        specifier: workspace:*
+        version: link:../../packages/design-system
       '@pegasus/profile':
         specifier: workspace:*
         version: link:../../packages/domains/profile
-      '@pegasus/ui':
-        specifier: workspace:*
-        version: link:../../packages/shared/ui
       next:
         specifier: ^16.0.5
         version: 16.0.5(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
@@ -148,14 +148,54 @@ importers:
 
   packages/config/typescript: {}
 
+  packages/design-system:
+    dependencies:
+      '@emotion/cache':
+        specifier: ^11.14.0
+        version: 11.14.0
+      '@emotion/react':
+        specifier: ^11.14.0
+        version: 11.14.0(@types/react@19.2.7)(react@19.2.0)
+      '@emotion/styled':
+        specifier: ^11.14.1
+        version: 11.14.1(@emotion/react@11.14.0(@types/react@19.2.7)(react@19.2.0))(@types/react@19.2.7)(react@19.2.0)
+      '@mui/material':
+        specifier: ^7.3.5
+        version: 7.3.5(@emotion/react@11.14.0(@types/react@19.2.7)(react@19.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.7)(react@19.2.0))(@types/react@19.2.7)(react@19.2.0))(@types/react@19.2.7)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+      '@mui/material-nextjs':
+        specifier: ^7.3.5
+        version: 7.3.5(@emotion/cache@11.14.0)(@emotion/react@11.14.0(@types/react@19.2.7)(react@19.2.0))(@types/react@19.2.7)(next@16.0.5(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(react@19.2.0)
+      react:
+        specifier: ^19.2.0
+        version: 19.2.0
+      react-dom:
+        specifier: ^19.2.0
+        version: 19.2.0(react@19.2.0)
+    devDependencies:
+      '@pegasus/eslint-config':
+        specifier: workspace:*
+        version: link:../config/eslint
+      '@pegasus/typescript-config':
+        specifier: workspace:*
+        version: link:../config/typescript
+      '@types/node':
+        specifier: ^24.10.1
+        version: 24.10.1
+      '@types/react':
+        specifier: 19.2.7
+        version: 19.2.7
+      '@types/react-dom':
+        specifier: 19.2.3
+        version: 19.2.3(@types/react@19.2.7)
+
   packages/domains/booking:
     dependencies:
       '@mui/material':
         specifier: ^7.3.5
         version: 7.3.5(@emotion/react@11.14.0(@types/react@19.2.7)(react@19.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.7)(react@19.2.0))(@types/react@19.2.7)(react@19.2.0))(@types/react@19.2.7)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
-      '@pegasus/ui':
+      '@pegasus/design-system':
         specifier: workspace:*
-        version: link:../../shared/ui
+        version: link:../../design-system
       react:
         specifier: ^19.2.0
         version: 19.2.0
@@ -184,9 +224,9 @@ importers:
       '@mui/material':
         specifier: ^7.3.5
         version: 7.3.5(@emotion/react@11.14.0(@types/react@19.2.7)(react@19.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.7)(react@19.2.0))(@types/react@19.2.7)(react@19.2.0))(@types/react@19.2.7)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
-      '@pegasus/ui':
+      '@pegasus/design-system':
         specifier: workspace:*
-        version: link:../../shared/ui
+        version: link:../../design-system
       react:
         specifier: ^19.2.0
         version: 19.2.0
@@ -209,46 +249,6 @@ importers:
       next:
         specifier: ^16.0.5
         version: 16.0.5(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
-
-  packages/shared/ui:
-    dependencies:
-      '@emotion/cache':
-        specifier: ^11.14.0
-        version: 11.14.0
-      '@emotion/react':
-        specifier: ^11.14.0
-        version: 11.14.0(@types/react@19.2.7)(react@19.2.0)
-      '@emotion/styled':
-        specifier: ^11.14.1
-        version: 11.14.1(@emotion/react@11.14.0(@types/react@19.2.7)(react@19.2.0))(@types/react@19.2.7)(react@19.2.0)
-      '@mui/material':
-        specifier: ^7.3.5
-        version: 7.3.5(@emotion/react@11.14.0(@types/react@19.2.7)(react@19.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.7)(react@19.2.0))(@types/react@19.2.7)(react@19.2.0))(@types/react@19.2.7)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
-      '@mui/material-nextjs':
-        specifier: ^7.3.5
-        version: 7.3.5(@emotion/cache@11.14.0)(@emotion/react@11.14.0(@types/react@19.2.7)(react@19.2.0))(@types/react@19.2.7)(next@16.0.5(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(react@19.2.0)
-      react:
-        specifier: ^19.2.0
-        version: 19.2.0
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.0(react@19.2.0)
-    devDependencies:
-      '@pegasus/eslint-config':
-        specifier: workspace:*
-        version: link:../../config/eslint
-      '@pegasus/typescript-config':
-        specifier: workspace:*
-        version: link:../../config/typescript
-      '@types/node':
-        specifier: ^24.10.1
-        version: 24.10.1
-      '@types/react':
-        specifier: 19.2.7
-        version: 19.2.7
-      '@types/react-dom':
-        specifier: 19.2.3
-        version: 19.2.3(@types/react@19.2.7)
 
 packages:
 

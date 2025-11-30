@@ -12,7 +12,7 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
-    "@pegasus/ui": "workspace:*",
+    "@pegasus/design-system": "workspace:*",
     "next": "16.0.5",
     "react": "19.2.0",
     "react-dom": "19.2.0"

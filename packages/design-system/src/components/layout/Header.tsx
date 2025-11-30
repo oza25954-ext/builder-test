@@ -99,7 +99,7 @@ export const Header = ({
   const handleLanguageChange = (
     event:
       | React.ChangeEvent<HTMLInputElement>
-      | (Event & { target: { value: unknown; name: string } })
+      | (Event & { target: { value: unknown; name: string } }),
   ) => {
     const value = (event.target as { value: string }).value;
     onLanguageChange?.(value);
@@ -108,7 +108,7 @@ export const Header = ({
   const handleCurrencyChange = (
     event:
       | React.ChangeEvent<HTMLInputElement>
-      | (Event & { target: { value: unknown; name: string } })
+      | (Event & { target: { value: unknown; name: string } }),
   ) => {
     const value = (event.target as { value: string }).value;
     onCurrencyChange?.(value);

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import { fn } from "storybook/test";
 
-import { Button } from "@pegasus/ui";
+import { Button } from "@pegasus/design-system";
 
 const meta = {
   title: "Example/Button",

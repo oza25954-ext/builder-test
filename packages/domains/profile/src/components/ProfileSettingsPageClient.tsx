@@ -2,7 +2,7 @@
 
 import { ProfileSettings } from "./ProfileSettings";
 import { useProfileSettings } from "../hooks/useProfileSettings";
-import { Button } from "@pegasus/ui";
+import { Button } from "@pegasus/design-system";
 import { useState } from "react";
 
 export function ProfileSettingsPageClient() {
@@ -63,4 +63,3 @@ export function ProfileSettingsPageClient() {
     </>
   );
 }
-

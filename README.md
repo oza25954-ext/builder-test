@@ -20,7 +20,7 @@ pegasus-web-next/
 │   └── storybook/              # UI Component showcase
 │
 └── packages/
-    ├── shared/ui/              # Ortak UI bileşenleri
+    ├── design-system/          # Design system (UI bileşenleri ve tema)
     ├── domains/
     │   ├── booking/            # Rezervasyon modülü
     │   └── profile/            # Profil modülü
@@ -111,6 +111,6 @@ http://localhost:6006
 ---
 
 **Geliştirme Notları:**
-- Material UI v7 bileşenleri `@pegasus/ui` üzerinden kullanılır
+- Material UI v7 bileşenleri `@pegasus/design-system` üzerinden kullanılır
 - Yeni domain eklerken `packages/domains/` altında package oluşturun
 - Tüm commit'ler otomatik lint/format kontrolünden geçer

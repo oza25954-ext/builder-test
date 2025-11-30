@@ -1,5 +1,5 @@
 {
-  "name": "@pegasus/ui",
+  "name": "@pegasus/design-system",
   "version": "0.0.0",
   "private": false,
   "main": "src/index.ts",

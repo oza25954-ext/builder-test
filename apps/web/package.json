@@ -11,7 +11,7 @@
     "check-types": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@pegasus/ui": "workspace:*",
+    "@pegasus/design-system": "workspace:*",
     "@pegasus/booking": "workspace:*",
     "@pegasus/profile": "workspace:*",
     "next": "^16.0.5",
