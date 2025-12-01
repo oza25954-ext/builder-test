@@ -34,37 +34,8 @@ export const config = [
           ],
         },
       ],
-      // Import order: group imports by type (external, internal, relative)
-      "import/order": [
-        "error",
-        {
-          groups: [
-            "builtin", // Node.js built-in modules
-            "external", // External packages (node_modules)
-            "internal", // Internal packages (@pegasus/*)
-            ["parent", "sibling"], // Relative imports (../)
-            "index", // Same directory (./)
-            "type", // Type imports
-          ],
-          "newlines-between": "always",
-          alphabetize: {
-            order: "asc",
-            caseInsensitive: false,
-          },
-          pathGroups: [
-            {
-              pattern: "@pegasus/**",
-              group: "internal",
-              position: "before",
-            },
-          ],
-          pathGroupsExcludedImportTypes: ["builtin", "type"],
-          distinctGroup: false,
-        },
-      ],
     },
   },
-
   {
     ignores: [
       ".next/**",

@@ -9,9 +9,7 @@ type BookingDetailPageProps = {
   }>;
 };
 
-export async function generateMetadata({
-  params,
-}: BookingDetailPageProps): Promise<Metadata> {
+export async function generateMetadata(): Promise<Metadata> {
   return getBookingDetailMetadata();
 }
 
