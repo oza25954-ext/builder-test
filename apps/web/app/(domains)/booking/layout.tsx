@@ -1,9 +1,6 @@
-import type { Metadata } from "next";
+import { getBookingListMetadata } from "./metadata";
 
-export const metadata: Metadata = {
-  title: "Rezervasyonlarım - Pegasus Airlines",
-  description: "Rezervasyonlarınızı görüntüleyin ve yönetin",
-};
+export const metadata = getBookingListMetadata();
 
 export default function BookingLayout({
   children,
@@ -12,4 +9,3 @@ export default function BookingLayout({
 }>) {
   return <>{children}</>;
 }
-

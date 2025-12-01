@@ -1,21 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import type { UserProfile } from "@pegasus/domain-profile";
-
-/**
- * Mock profile data
- * TODO: Replace with real database/API calls
- */
-const mockProfile: UserProfile = {
-  id: "1",
-  firstName: "Ahmet",
-  lastName: "Yılmaz",
-  email: "ahmet.yilmaz@example.com",
-  phone: "+90 555 123 4567",
-  dateOfBirth: "1990-01-15",
-  nationality: "TR",
-  avatar: "https://i.pravatar.cc/150?img=12",
-};
+import { getProfile, updateProfile } from "@pegasus/domain-profile";
 
 /**
  * GET /api/profile
@@ -23,10 +8,8 @@ const mockProfile: UserProfile = {
  */
 export async function GET() {
   try {
-    // TODO: Add authentication check
-    // TODO: Fetch from database using user ID from session/token
-
-    return NextResponse.json(mockProfile, { status: 200 });
+    const profile = await getProfile();
+    return NextResponse.json(profile, { status: 200 });
   } catch (error) {
     console.error("Error fetching profile:", error);
     return NextResponse.json(
@@ -43,20 +26,7 @@ export async function GET() {
 export async function PUT(request: NextRequest) {
   try {
     const body = await request.json();
-
-    // TODO: Add authentication check
-    // TODO: Validate profile data
-    // TODO: Update in database
-
-    const updatedProfile: UserProfile = {
-      ...mockProfile,
-      ...body,
-      id: mockProfile.id, // Ensure ID doesn't change
-    };
-
-    // Update mock data
-    Object.assign(mockProfile, updatedProfile);
-
+    const updatedProfile = await updateProfile(body);
     return NextResponse.json(updatedProfile, { status: 200 });
   } catch (error) {
     console.error("Error updating profile:", error);

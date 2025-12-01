@@ -12,6 +12,14 @@ export {
   useLazyGetSettingsQuery,
 } from "./api/profileApi";
 
+// API Handlers (for Next.js API routes)
+export {
+  getProfile,
+  updateProfile,
+  getSettings,
+  updateSettings,
+} from "./api/handlers";
+
 // UI Components
 export { ProfileCard } from "./ui/components/ProfileCard";
 export { ProfileForm } from "./ui/components/ProfileForm";

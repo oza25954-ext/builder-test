@@ -13,6 +13,15 @@ export {
   useLazyGetBookingByIdQuery,
 } from "./api/bookingApi";
 
+// API Handlers (for Next.js API routes)
+export {
+  getBookings,
+  getBookingById,
+  createBooking,
+  updateBooking,
+  cancelBooking,
+} from "./api/handlers";
+
 // UI Components
 export { BookingCard } from "./ui/components/BookingCard";
 

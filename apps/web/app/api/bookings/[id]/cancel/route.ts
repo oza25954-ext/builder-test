@@ -1,43 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import type { Booking } from "@pegasus/domain-booking";
-
-/**
- * Mock booking data
- * TODO: Replace with real database/API calls
- */
-const mockBookings: Booking[] = [
-  {
-    id: "1",
-    flightNumber: "PC1234",
-    origin: "IST",
-    destination: "AMS",
-    date: "2025-02-15",
-    status: "confirmed",
-    passengerName: "Ahmet Yılmaz",
-    seatNumber: "12A",
-  },
-  {
-    id: "2",
-    flightNumber: "PC5678",
-    origin: "AMS",
-    destination: "IST",
-    date: "2025-02-20",
-    status: "pending",
-    passengerName: "Ahmet Yılmaz",
-    seatNumber: "15B",
-  },
-  {
-    id: "3",
-    flightNumber: "PC9012",
-    origin: "IST",
-    destination: "LHR",
-    date: "2025-03-01",
-    status: "confirmed",
-    passengerName: "Ahmet Yılmaz",
-    seatNumber: "8C",
-  },
-];
+import { cancelBooking } from "@pegasus/domain-booking";
 
 /**
  * POST /api/bookings/:id/cancel
@@ -49,29 +12,14 @@ export async function POST(
 ) {
   try {
     const { id } = await params;
+    const success = await cancelBooking(id);
 
-    // TODO: Add authentication check
-    // TODO: Update in database
-    // TODO: Check cancellation policy
-
-    const bookingIndex = mockBookings.findIndex((b) => b.id === id);
-
-    if (bookingIndex === -1) {
-      return NextResponse.json({ error: "Booking not found" }, { status: 404 });
-    }
-
-    const booking = mockBookings[bookingIndex];
-
-    if (booking?.status === "cancelled") {
+    if (!success) {
       return NextResponse.json(
-        { error: "Booking is already cancelled" },
-        { status: 400 },
+        { error: "Booking not found or already cancelled" },
+        { status: 404 },
       );
     }
-
-    // Update booking status
-    booking!.status = "cancelled";
-    mockBookings[bookingIndex] = booking!;
 
     return NextResponse.json(
       { message: "Booking cancelled successfully" },

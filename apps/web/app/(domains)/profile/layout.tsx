@@ -1,9 +1,6 @@
-import type { Metadata } from "next";
+import { getProfileMetadata } from "./metadata";
 
-export const metadata: Metadata = {
-  title: "Profilim - Pegasus Airlines",
-  description: "Profil bilgilerinizi görüntüleyin ve düzenleyin",
-};
+export const metadata = getProfileMetadata();
 
 export default function ProfileLayout({
   children,
