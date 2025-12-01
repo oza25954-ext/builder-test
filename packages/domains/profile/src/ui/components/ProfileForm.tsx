@@ -11,7 +11,8 @@ import {
   InputLabel,
   PageContainer,
 } from "@pegasus/design-system";
-import type { ProfileSettings as ProfileSettingsType } from "../../core/models/UserProfile";
+
+import type { ProfileSettings as ProfileSettingsType } from "../../models/UserProfile";
 
 type ProfileFormProps = {
   settings: ProfileSettingsType;

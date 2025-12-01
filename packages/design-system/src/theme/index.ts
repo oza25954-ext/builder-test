@@ -1,7 +1,8 @@
 import { createTheme, ThemeOptions } from "@mui/material/styles";
+
+import { components } from "./components";
 import { palette } from "./palette";
 import { typography } from "./typography";
-import { components } from "./components";
 
 const baseOptions: ThemeOptions = {
   palette,

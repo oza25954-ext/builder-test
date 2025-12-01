@@ -6,6 +6,7 @@ Next.js 16 ve Turborepo ile geliştirilmiş Pegasus Airlines web uygulaması.
 
 - **Next.js 16** (App Router)
 - **React 19**
+- **Redux Toolkit** + **RTK Query** (State Management)
 - **Material-UI v7**
 - **TypeScript**
 - **Turborepo** (Monorepo)
@@ -20,10 +21,11 @@ pegasus-web-next/
 │   └── storybook/              # UI Component showcase
 │
 └── packages/
+    ├── data-infra/             # Redux store & RTK Query (state management)
     ├── design-system/          # Design system (UI bileşenleri ve tema)
     ├── domains/
-    │   ├── booking/            # Rezervasyon modülü
-    │   └── profile/            # Profil modülü
+    │   ├── booking/            # Rezervasyon modülü (RTK Query endpoints)
+    │   └── profile/            # Profil modülü (RTK Query endpoints)
     └── config/
         ├── eslint/             # ESLint ayarları
         └── typescript/         # TypeScript ayarları
@@ -31,22 +33,41 @@ pegasus-web-next/
 
 ## 🏗️ Mimari
 
-### Domain-Driven Design
+### Domain-Driven Design + RTK Query
 
 Her domain kendi package'ında bağımsız geliştirilir:
 
 ```
 packages/domains/{domain}/
-├── components/     # UI bileşenleri
-├── hooks/          # React hooks
-├── services/       # API servisleri
-└── types/          # TypeScript tipleri
+├── core/
+│   ├── models/         # TypeScript types
+│   └── api/            # RTK Query endpoints (baseApi.injectEndpoints)
+└── ui/
+    ├── components/     # UI bileşenleri
+    ├── hooks/          # React hooks (RTK Query wrappers)
+    └── screens/        # Page components
 ```
 
 ### Mevcut Domain'ler
 
-- **Booking** - Rezervasyon işlemleri
-- **Profile** - Kullanıcı profil yönetimi
+- **Booking** - Rezervasyon işlemleri (RTK Query)
+- **Profile** - Kullanıcı profil yönetimi (RTK Query)
+
+### State Management (@pegasus/data-infra)
+
+**RTK Query** - Server state
+
+- Automatic caching & invalidation
+- Optimistic updates
+- Cross-domain data sharing
+- Type-safe hooks
+
+**Redux Slices** - Global client state
+
+- auth: Authentication state
+- ui: Theme, language, currency preferences
+
+Detaylı dokümantasyon: `packages/data-infra/README.md`
 
 ## 🚀 Hızlı Başlangıç
 

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import {
   Button,
   Card,
@@ -8,8 +10,8 @@ import {
   Chip,
   Box,
 } from "@pegasus/design-system";
-import Link from "next/link";
-import type { Booking } from "../../core/models/Booking";
+
+import type { Booking } from "../../models/Booking";
 
 type BookingCardProps = Booking;
 

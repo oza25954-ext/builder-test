@@ -1,11 +1,14 @@
 import { BookingDetailScreen } from "@pegasus/domain-booking";
 
 type BookingDetailPageProps = {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 };
 
-export default function BookingDetailPage({ params }: BookingDetailPageProps) {
-  return <BookingDetailScreen id={params.id} />;
+export default async function BookingDetailPage({
+  params,
+}: BookingDetailPageProps) {
+  const { id } = await params;
+  return <BookingDetailScreen id={id} />;
 }

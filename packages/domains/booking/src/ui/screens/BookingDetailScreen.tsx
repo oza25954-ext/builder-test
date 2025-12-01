@@ -1,6 +1,18 @@
 "use client";
 
-import { PageContainer, Button } from "@pegasus/design-system";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+
+import {
+  PageContainer,
+  Button,
+  Card,
+  CardContent,
+  Typography,
+  Chip,
+} from "@pegasus/design-system";
+
+import { useCancelBookingMutation } from "../../api/bookingApi";
 import { useBookingDetail } from "../hooks/useBookingDetail";
 
 type BookingDetailScreenProps = {
@@ -8,11 +20,33 @@ type BookingDetailScreenProps = {
 };
 
 export function BookingDetailScreen({ id }: BookingDetailScreenProps) {
+  const router = useRouter();
   const { booking, loading, error } = useBookingDetail(id);
+  const [cancelBooking, { isLoading: isCancelling }] =
+    useCancelBookingMutation();
+  const [showCancelConfirm, setShowCancelConfirm] = useState(false);
+
+  const handleCancel = async () => {
+    if (!showCancelConfirm) {
+      setShowCancelConfirm(true);
+      return;
+    }
+
+    try {
+      await cancelBooking(id).unwrap();
+      router.push("/booking");
+    } catch (err) {
+      console.error("Failed to cancel booking:", err);
+      setShowCancelConfirm(false);
+    }
+  };
 
   if (loading) {
     return (
       <PageContainer>
+        <Typography variant="h4" component="h1" gutterBottom>
+          Rezervasyon Detayı
+        </Typography>
         <p>Yükleniyor...</p>
       </PageContainer>
     );
@@ -21,53 +55,161 @@ export function BookingDetailScreen({ id }: BookingDetailScreenProps) {
   if (error || !booking) {
     return (
       <PageContainer>
-        <p>Hata: {error || "Rezervasyon bulunamadı"}</p>
+        <Typography variant="h4" component="h1" gutterBottom>
+          Rezervasyon Detayı
+        </Typography>
+        <p style={{ color: "error" }}>
+          Hata: {error || "Rezervasyon bulunamadı"}
+        </p>
       </PageContainer>
     );
   }
 
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case "confirmed":
+        return "success";
+      case "pending":
+        return "warning";
+      case "cancelled":
+        return "error";
+      default:
+        return "default";
+    }
+  };
+
+  const getStatusLabel = (status: string) => {
+    switch (status) {
+      case "confirmed":
+        return "Onaylandı";
+      case "pending":
+        return "Beklemede";
+      case "cancelled":
+        return "İptal Edildi";
+      default:
+        return status;
+    }
+  };
+
   return (
     <PageContainer>
-      <h1>Rezervasyon Detayı</h1>
-      <div style={{ marginTop: "24px" }}>
-        <p>
-          <strong>Rezervasyon ID:</strong> {booking.id}
-        </p>
-        <p>
-          <strong>Uçuş Numarası:</strong> {booking.flightNumber}
-        </p>
-        <p>
-          <strong>Kalkış:</strong> {booking.origin}
-        </p>
-        <p>
-          <strong>Varış:</strong> {booking.destination}
-        </p>
-        <p>
-          <strong>Tarih:</strong> {booking.date}
-        </p>
-        <p>
-          <strong>Kalkış Saati:</strong> {booking.departureTime}
-        </p>
-        <p>
-          <strong>Varış Saati:</strong> {booking.arrivalTime}
-        </p>
-        <p>
-          <strong>Süre:</strong> {booking.duration}
-        </p>
-        <p>
-          <strong>Fiyat:</strong> {booking.price} {booking.currency}
-        </p>
-        <p>
-          <strong>Durum:</strong> {booking.status}
-        </p>
-      </div>
+      <Typography variant="h4" component="h1" gutterBottom>
+        Rezervasyon Detayı
+      </Typography>
+
+      <Card style={{ marginTop: "24px" }}>
+        <CardContent>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              marginBottom: "24px",
+            }}
+          >
+            <Typography variant="h5" component="h2">
+              {booking.flightNumber}
+            </Typography>
+            <Chip
+              label={getStatusLabel(booking.status)}
+              color={getStatusColor(booking.status)}
+            />
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
+              gap: "24px",
+            }}
+          >
+            <div>
+              <Typography variant="body2" color="textSecondary" gutterBottom>
+                Kalkış
+              </Typography>
+              <Typography variant="h6">{booking.origin}</Typography>
+              <Typography variant="body2" color="textSecondary">
+                {booking.departureTime}
+              </Typography>
+            </div>
+
+            <div>
+              <Typography variant="body2" color="textSecondary" gutterBottom>
+                Varış
+              </Typography>
+              <Typography variant="h6">{booking.destination}</Typography>
+              <Typography variant="body2" color="textSecondary">
+                {booking.arrivalTime}
+              </Typography>
+            </div>
+
+            <div>
+              <Typography variant="body2" color="textSecondary" gutterBottom>
+                Tarih
+              </Typography>
+              <Typography variant="body1">{booking.date}</Typography>
+            </div>
+
+            <div>
+              <Typography variant="body2" color="textSecondary" gutterBottom>
+                Süre
+              </Typography>
+              <Typography variant="body1">{booking.duration}</Typography>
+            </div>
+
+            {booking.passengerName && (
+              <div>
+                <Typography variant="body2" color="textSecondary" gutterBottom>
+                  Yolcu Adı
+                </Typography>
+                <Typography variant="body1">{booking.passengerName}</Typography>
+              </div>
+            )}
+
+            {booking.seatNumber && (
+              <div>
+                <Typography variant="body2" color="textSecondary" gutterBottom>
+                  Koltuk Numarası
+                </Typography>
+                <Typography variant="body1">{booking.seatNumber}</Typography>
+              </div>
+            )}
+
+            <div>
+              <Typography variant="body2" color="textSecondary" gutterBottom>
+                Fiyat
+              </Typography>
+              <Typography variant="h6">
+                {booking.price} {booking.currency}
+              </Typography>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
       <div style={{ marginTop: "24px", display: "flex", gap: "16px" }}>
         <Button variant="contained" color="primary">
           Bilet İndir
         </Button>
-        <Button variant="outlined" color="secondary">
-          İptal Et
-        </Button>
+        {booking.status !== "cancelled" && (
+          <Button
+            variant="outlined"
+            color={showCancelConfirm ? "error" : "secondary"}
+            onClick={handleCancel}
+            disabled={isCancelling}
+          >
+            {showCancelConfirm ? "İptali Onayla" : "İptal Et"}
+          </Button>
+        )}
+        {showCancelConfirm && (
+          <Button
+            variant="text"
+            onClick={() => setShowCancelConfirm(false)}
+            disabled={isCancelling}
+          >
+            Vazgeç
+          </Button>
+        )}
       </div>
     </PageContainer>
   );

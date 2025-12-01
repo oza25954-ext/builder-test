@@ -1,5 +1,25 @@
-// Core exports (pure TypeScript, no React/MUI)
-export * from "./core";
+// Models
+export type { UserProfile, ProfileSettings } from "./models/UserProfile";
 
-// UI exports (React components, hooks, screens)
-export * from "./ui";
+// RTK Query API
+export {
+  profileApi,
+  useGetProfileQuery,
+  useUpdateProfileMutation,
+  useGetSettingsQuery,
+  useUpdateSettingsMutation,
+  useLazyGetProfileQuery,
+  useLazyGetSettingsQuery,
+} from "./api/profileApi";
+
+// UI Components
+export { ProfileCard } from "./ui/components/ProfileCard";
+export { ProfileForm } from "./ui/components/ProfileForm";
+
+// UI Hooks
+export { useProfile } from "./ui/hooks/useProfile";
+export { useProfileSettings } from "./ui/hooks/useProfileSettings";
+
+// UI Screens
+export { ProfileScreen } from "./ui/screens/ProfileScreen";
+export { ProfileSettingsScreen } from "./ui/screens/ProfileSettingsScreen";

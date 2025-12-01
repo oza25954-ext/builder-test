@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
+
 import { PageContainer, Button } from "@pegasus/design-system";
+
 import { ProfileCard } from "../components/ProfileCard";
 import { useProfile } from "../hooks/useProfile";
-import Link from "next/link";
 
 export function ProfileScreen() {
   const { profile, loading, error } = useProfile();

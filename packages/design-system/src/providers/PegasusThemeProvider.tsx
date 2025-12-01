@@ -1,9 +1,10 @@
 "use client";
 
 import { CssBaseline, ThemeProvider } from "@mui/material";
-import { ReactNode } from "react";
-import { pegasusTheme } from "../theme";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
+import { ReactNode } from "react";
+
+import { pegasusTheme } from "../theme";
 
 type PegasusThemeProviderProps = {
   children: ReactNode;

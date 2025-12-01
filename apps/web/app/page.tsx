@@ -1,5 +1,6 @@
-import { Button, PageContainer } from "@pegasus/design-system";
 import Link from "next/link";
+
+import { Button, PageContainer } from "@pegasus/design-system";
 
 export default function Home() {
   return (

@@ -2,8 +2,9 @@
 
 import { Box } from "@mui/material";
 import { styled } from "@mui/material/styles";
-import { Header, HeaderProps } from "./Header";
+
 import { Footer, FooterProps } from "./Footer";
+import { Header, HeaderProps } from "./Header";
 
 export type AppLayoutProps = {
   children: React.ReactNode;

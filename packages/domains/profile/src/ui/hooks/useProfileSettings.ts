@@ -1,66 +1,36 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import type { ProfileSettings } from "../../core/models/UserProfile";
+import {
+  useGetSettingsQuery,
+  useUpdateSettingsMutation,
+} from "../../api/profileApi";
+
+import type { ProfileSettings } from "../../models/UserProfile";
+
+/**
+ * useProfileSettings Hook - RTK Query Wrapper
+ */
 
 export const useProfileSettings = () => {
-  const [settings, setSettings] = useState<ProfileSettings | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { data, isLoading, error, refetch } = useGetSettingsQuery();
+  const [updateSettingsMutation, { isLoading: isUpdating }] =
+    useUpdateSettingsMutation();
 
-  useEffect(() => {
-    const fetchSettings = async () => {
-      try {
-        setLoading(true);
-        // Simüle edilmiş API call
-        await new Promise((resolve) => setTimeout(resolve, 500));
-
-        const mockSettings: ProfileSettings = {
-          language: "tr",
-          currency: "TRY",
-          notifications: {
-            email: true,
-            sms: false,
-            push: true,
-          },
-          preferences: {
-            seatPreference: "window",
-          },
-        };
-
-        setSettings(mockSettings);
-        setError(null);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Bir hata oluştu");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchSettings();
-  }, []);
-
-  const updateSettings = async (updatedSettings: Partial<ProfileSettings>) => {
-    if (!settings) return;
-
+  const updateSettings = async (settings: Partial<ProfileSettings>) => {
     try {
-      setLoading(true);
-      // Simüle edilmiş API call
-      await new Promise((resolve) => setTimeout(resolve, 500));
-
-      setSettings({ ...settings, ...updatedSettings });
-      setError(null);
+      await updateSettingsMutation(settings).unwrap();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Güncelleme başarısız");
-    } finally {
-      setLoading(false);
+      console.error("Failed to update settings:", err);
+      throw err;
     }
   };
 
   return {
-    settings,
-    loading,
-    error,
+    settings: data ?? null,
+    loading: isLoading,
+    error: error ? "Ayarlar yüklenirken hata oluştu" : null,
+    refetch,
     updateSettings,
+    isUpdating,
   };
 };

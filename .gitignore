@@ -13,6 +13,9 @@ coverage
 out/
 build
 
+# Build outputs
+dist/
+
 # Storybook
 storybook-static
 

@@ -1,6 +1,9 @@
-import { PegasusThemeProvider, AppLayout } from "@pegasus/design-system";
-import type { Metadata } from "next";
 import localFont from "next/font/local";
+
+import { StoreProvider } from "@pegasus/data-infra/provider";
+import { AppLayout, PegasusThemeProvider } from "@pegasus/design-system";
+
+import type { Metadata } from "next";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -24,15 +27,17 @@ export default function RootLayout({
   return (
     <html lang="tr">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        <PegasusThemeProvider>
-          <AppLayout
-            headerProps={{
-              logoUrl: "/",
-            }}
-          >
-            {children}
-          </AppLayout>
-        </PegasusThemeProvider>
+        <StoreProvider>
+          <PegasusThemeProvider>
+            <AppLayout
+              headerProps={{
+                logoUrl: "/",
+              }}
+            >
+              {children}
+            </AppLayout>
+          </PegasusThemeProvider>
+        </StoreProvider>
       </body>
     </html>
   );

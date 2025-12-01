@@ -7,7 +7,8 @@ import {
   Card,
   CardContent,
 } from "@pegasus/design-system";
-import type { UserProfile } from "../../core/models/UserProfile";
+
+import type { UserProfile } from "../../models/UserProfile";
 
 type ProfileCardProps = {
   profile: UserProfile;
