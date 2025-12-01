@@ -1,35 +1,32 @@
 {
   "name": "@pegasus/design-system",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": false,
-  "main": "src/index.ts",
-  "types": "src/index.ts",
+  "description": "Pegasus Airlines Design System with Material-UI",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "sideEffects": false,
   "scripts": {
-    "dev": "tsc -w -p tsconfig.json",
-    "lint": "pnpm exec eslint . --max-warnings 0",
-    "build": "tsc -p tsconfig.json",
-    "generate:component": "turbo gen react-component",
-    "check-types": "tsc --noEmit"
+    "lint": "eslint . --max-warnings 0",
+    "check-types": "tsc --noEmit",
+    "clean": "rm -rf .turbo node_modules"
+  },
+  "dependencies": {
+    "@emotion/cache": "11.14.0",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/material": "7.3.5",
+    "@mui/material-nextjs": "7.3.5"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
     "@pegasus/eslint-config": "workspace:*",
-    "@pegasus/typescript-config": "workspace:*",
-    "@types/node": "^24.10.1",
-    "@types/react": "19.2.7",
-    "@types/react-dom": "19.2.3"
-  },
-  "dependencies": {
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "@mui/material": "^7.3.5",
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
-    "@mui/material-nextjs": "^7.3.5",
-    "@emotion/cache": "^11.14.0"
-  },
-  "peerDependencies": {
-    "react": "^19",
-    "react-dom": " ^19"
+    "@pegasus/typescript-config": "workspace:*"
   }
 }

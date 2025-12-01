@@ -73,21 +73,27 @@ pnpm storybook        # Storybook (http://localhost:6006)
 
 ## 🔒 Kod Kalitesi
 
-### Pre-commit Hooks (Lefthook + lint-staged)
+### Pre-commit Hooks (Lefthook)
 
-Her commit öncesi otomatik çalışır:
+Her commit öncesi **sadece değiştirdiğin dosyalar** için otomatik çalışır:
 
-✅ Prettier formatı  
-✅ ESLint kontrolü  
-✅ TypeScript tip kontrolü
+✅ Prettier formatı (auto-fix)  
+✅ ESLint kontrolü (auto-fix)
 
 ```bash
-# Hook'ları manuel yükle
+# Hook'lar otomatik yüklenir (pnpm install ile)
+# Manuel yüklemek için:
 pnpm lefthook install
 
-# Acil durumda atla (önerilmez)
+# Acil durumda atla (önerilmez):
 git commit --no-verify
 ```
+
+**Avantajlar:**
+
+- ⚡ Hızlı: Sadece değiştirilen dosyalar kontrol edilir
+- 🔧 Otomatik düzeltme: Prettier ve ESLint sorunları düzeltir
+- 📦 Basit: lint-staged gerekmez, lefthook yeterli
 
 ### CI/CD Pipeline
 
@@ -108,9 +114,98 @@ pnpm storybook
 
 http://localhost:6006
 
+## 📦 Dependency Yönetimi
+
+### Best Practices
+
+Projede **industry-standard** dependency yapısı kullanılmaktadır:
+
+#### **dependencies** (Runtime gerekli)
+
+Production'da çalışırken kullanılan paketler:
+
+```json
+// ✅ Final Applications (apps/*)
+"dependencies": {
+  "react": "19.2.0",
+  "next": "16.0.5",
+  "@pegasus/design-system": "workspace:*"
+}
+
+// ✅ Shared Libraries (packages/*)
+"dependencies": {
+  "@mui/material": "7.3.5",
+  "@emotion/react": "11.14.0"
+}
+```
+
+#### **devDependencies** (Sadece development)
+
+Build, test, lint için gerekli paketler:
+
+```json
+"devDependencies": {
+  "typescript": "5.9.3",
+  "@types/react": "19.2.7",
+  "storybook": "10.1.0",
+  "@pegasus/eslint-config": "workspace:*"
+}
+```
+
+#### **peerDependencies** (Parent sağlar)
+
+Paylaşılan kütüphanelerde, tek instance olması gereken paketler:
+
+```json
+// ✅ Shared Libraries ONLY
+"peerDependencies": {
+  "react": "^19.2.0",         // Singleton gerekli (Hooks)
+  "react-dom": "^19.2.0"
+}
+```
+
+### Dependency Kuralları
+
+| Package Type               | react/react-dom  | next             | typescript      |
+| -------------------------- | ---------------- | ---------------- | --------------- |
+| **apps/web**               | dependencies     | dependencies     | devDependencies |
+| **apps/storybook**         | dependencies     | devDependencies  | devDependencies |
+| **packages/design-system** | peerDependencies | -                | devDependencies |
+| **packages/domains/\***    | peerDependencies | peerDependencies | devDependencies |
+| **root**                   | -                | -                | devDependencies |
+
+### Version Yönetimi
+
+- **Exact versions** kullanılır (örn: `19.2.0`, `^19.2.0` değil)
+- Tüm workspace'lerde aynı version garantisi için `pnpm-lock.yaml` kullanılır
+- Ortak dev tools (TypeScript, @types/\*) root'ta tanımlanır
+
+### Yeni Dependency Eklerken
+
+```bash
+# Production runtime gerekli ise:
+cd apps/web
+pnpm add package-name
+
+# Sadece development için:
+pnpm add -D package-name
+
+# Shared library'de (peerDep olarak):
+cd packages/design-system
+# dependencies'e ekleme, peerDependencies'e ekle
+```
+
+### ⚠️ Önemli Notlar
+
+1. **apps/** → **dependencies** (final application, react'i SAĞLAR)
+2. **packages/** → **peerDependencies** (shared library, react'i BEKLER)
+3. **React/Next** → Exact version kullan (Hooks tutarlılığı için)
+4. **TypeScript** → Root'ta, tüm workspace paylaşır
+
 ---
 
 **Geliştirme Notları:**
+
 - Material UI v7 bileşenleri `@pegasus/design-system` üzerinden kullanılır
 - Yeni domain eklerken `packages/domains/` altında package oluşturun
 - Tüm commit'ler otomatik lint/format kontrolünden geçer

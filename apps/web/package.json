@@ -1,28 +1,27 @@
 {
-  "name": "web",
+  "name": "@pegasus/web",
   "version": "0.1.0",
   "type": "module",
   "private": true,
+  "description": "Pegasus Airlines main web application",
   "scripts": {
     "dev": "next dev --port 3000",
     "build": "next build",
     "start": "next start",
-    "lint": "pnpm exec eslint --max-warnings 0",
-    "check-types": "next typegen && tsc --noEmit"
+    "lint": "eslint . --max-warnings 0",
+    "check-types": "tsc --noEmit",
+    "clean": "rm -rf .next .turbo node_modules"
   },
   "dependencies": {
     "@pegasus/design-system": "workspace:*",
     "@pegasus/domain-booking": "workspace:*",
     "@pegasus/domain-profile": "workspace:*",
-    "next": "^16.0.5",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "next": "16.0.5",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
   },
   "devDependencies": {
     "@pegasus/eslint-config": "workspace:*",
-    "@pegasus/typescript-config": "workspace:*",
-    "@types/node": "^24.10.1",
-    "@types/react": "19.2.7",
-    "@types/react-dom": "19.2.3"
+    "@pegasus/typescript-config": "workspace:*"
   }
 }

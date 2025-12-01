@@ -27,6 +27,11 @@ export const config = [
     },
   },
   {
-    ignores: ["dist/**"],
+    ignores: [
+      ".next/**",
+      ".turbo/**",
+      "node_modules/**",
+      "storybook-static/**",
+    ],
   },
 ];

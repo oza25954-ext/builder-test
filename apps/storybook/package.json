@@ -1,15 +1,14 @@
 {
-  "name": "storybook",
+  "name": "@pegasus/storybook",
   "version": "0.1.0",
   "private": true,
+  "description": "Pegasus Design System Storybook",
   "scripts": {
-    "dev": "pnpm storybook",
-    "dev:nextjs": "next dev",
-    "build:nextjs": "next build",
-    "start:nextjs": "next start",
-    "lint:nextjs": "eslint",
+    "dev": "storybook dev -p 6006",
+    "build": "storybook build",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "clean": "rm -rf storybook-static .turbo node_modules"
   },
   "dependencies": {
     "@pegasus/design-system": "workspace:*",
@@ -22,11 +21,8 @@
     "@pegasus/typescript-config": "workspace:*",
     "@storybook/addon-themes": "^10.1.0",
     "@storybook/nextjs-vite": "^10.1.0",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
     "eslint-plugin-storybook": "^10.1.0",
-    "storybook": "^10.1.0",
+    "storybook": "10.1.0",
     "vite": "^7.2.4"
   }
 }
