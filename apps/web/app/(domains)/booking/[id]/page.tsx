@@ -1,4 +1,4 @@
-import { BookingDetailClient } from "@pegasus/booking";
+import { BookingDetailScreen } from "@pegasus/domain-booking";
 
 type BookingDetailPageProps = {
   params: {
@@ -7,5 +7,5 @@ type BookingDetailPageProps = {
 };
 
 export default function BookingDetailPage({ params }: BookingDetailPageProps) {
-  return <BookingDetailClient id={params.id} />;
+  return <BookingDetailScreen id={params.id} />;
 }

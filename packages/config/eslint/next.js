@@ -52,6 +52,19 @@ export const nextJsConfig = [
       ...pluginReactHooks.configs.recommended.rules,
       // React scope no longer necessary with new JSX transform.
       "react/react-in-jsx-scope": "off",
+      // Prevent direct MUI imports - use @pegasus/design-system instead
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["@mui/*"],
+              message:
+                "Direct MUI imports are not allowed. Please use @pegasus/design-system instead. Example: import { Button } from '@pegasus/design-system'",
+            },
+          ],
+        },
+      ],
     },
   },
 ];

@@ -1,22 +1,37 @@
-# @pegasus/booking
+# @pegasus/domain-booking
 
 Booking domain package - Rezervasyon yönetimi için component'ler, hook'lar ve servisler.
 
 ## 📦 İçerik
 
-- **Components**: `BookingCard` - Rezervasyon kartı component'i
-- **Hooks**: `useBooking`, `useBookingDetail` - Rezervasyon verilerini yöneten hook'lar
+### Core (Pure TypeScript, no React/MUI)
+
+- **Models**: `Booking`, `BookingDetail`, `BookingStatus` - TypeScript tip tanımlamaları
 - **Services**: `bookingApi` - API servis fonksiyonları
-- **Types**: `Booking`, `BookingDetail`, `BookingStatus` - TypeScript tip tanımlamaları
+
+### UI (React Components)
+
+- **Screens**:
+  - `BookingScreen` - Rezervasyon listesi ekranı
+  - `BookingDetailScreen` - Rezervasyon detay ekranı
+- **Components**:
+  - `BookingCard` - Rezervasyon kartı component'i
+- **Hooks**:
+  - `useBooking` - Rezervasyon listesini yöneten hook
+  - `useBookingDetail` - Rezervasyon detayını yöneten hook
 
 ## 🚀 Kullanım
 
 ```typescript
-import { BookingCard, useBooking } from "@pegasus/booking";
+// Core exports (models, services)
+import { Booking, bookingApi } from "@pegasus/domain-booking";
+
+// UI exports (components, hooks, screens)
+import { BookingCard, BookingScreen, useBooking } from "@pegasus/domain-booking";
 
 export default function BookingPage() {
   const { bookings, loading } = useBooking();
-  
+
   return (
     <div>
       {bookings.map(booking => (
@@ -30,13 +45,20 @@ export default function BookingPage() {
 ## 📝 Yapı
 
 ```
-packages/booking/
+packages/domains/booking/
 ├── src/
-│   ├── components/      # React component'leri
-│   ├── hooks/           # Custom React hook'ları
-│   ├── services/        # API servis fonksiyonları
-│   ├── types/           # TypeScript tip tanımlamaları
-│   └── index.ts         # Public API export'ları
+│   ├── core/
+│   │   ├── models/          # Booking, BookingDetail, BookingStatus
+│   │   ├── services/        # bookingApi
+│   │   ├── validation/      # bookingSchema (gelecekte)
+│   │   ├── value-objects/   # BookingId vs. (gelecekte)
+│   │   └── index.ts
+│   ├── ui/
+│   │   ├── screens/          # BookingScreen, BookingDetailScreen
+│   │   ├── components/       # BookingCard
+│   │   ├── hooks/            # useBooking, useBookingDetail
+│   │   └── index.ts
+│   └── index.ts
 └── package.json
 ```
 
@@ -52,4 +74,3 @@ pnpm lint
 # Build
 pnpm build
 ```
-

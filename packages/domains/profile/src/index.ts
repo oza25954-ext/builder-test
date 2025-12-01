@@ -1,16 +1,5 @@
-// Components
-export { ProfileCard } from "./components/ProfileCard";
-export { ProfileSettings } from "./components/ProfileSettings";
-export { ProfilePageClient } from "./components/ProfilePageClient";
-export { ProfileSettingsPageClient } from "./components/ProfileSettingsPageClient";
+// Core exports (pure TypeScript, no React/MUI)
+export * from "./core";
 
-// Hooks
-export { useProfile } from "./hooks/useProfile";
-export { useProfileSettings } from "./hooks/useProfileSettings";
-
-// Services
-export { profileApi } from "./services/profileApi";
-
-// Types
-export type { UserProfile } from "./types/profile.types";
-// ProfileSettings type is available from "./types/profile.types" or use ProfileSettings component
+// UI exports (React components, hooks, screens)
+export * from "./ui";

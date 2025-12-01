@@ -1,5 +1,5 @@
 {
-  "name": "@pegasus/booking",
+  "name": "@pegasus/domain-booking",
   "version": "1.0.0",
   "private": true,
   "main": "./src/index.ts",

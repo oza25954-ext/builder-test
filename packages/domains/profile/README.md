@@ -1,29 +1,41 @@
-# @pegasus/profile
+# @pegasus/domain-profile
 
 Profile domain package - Kullanıcı profili ve ayarlar için component'ler, hook'lar ve servisler.
 
 ## 📦 İçerik
 
-- **Components**: 
+### Core (Pure TypeScript, no React/MUI)
+
+- **Models**: `UserProfile`, `ProfileSettings` - TypeScript tip tanımlamaları
+- **Services**: `profileApi` - API servis fonksiyonları
+
+### UI (React Components)
+
+- **Screens**:
+  - `ProfileScreen` - Ana profil ekranı
+  - `ProfileSettingsScreen` - Profil ayarları ekranı
+- **Components**:
   - `ProfileCard` - Kullanıcı profil kartı component'i
-  - `ProfileSettings` - Profil ayarları component'i
-- **Hooks**: 
+  - `ProfileForm` - Profil ayarları formu component'i
+- **Hooks**:
   - `useProfile` - Kullanıcı profil verilerini yöneten hook
   - `useProfileSettings` - Profil ayarlarını yöneten hook
-- **Services**: `profileApi` - API servis fonksiyonları
-- **Types**: `UserProfile`, `ProfileSettings` - TypeScript tip tanımlamaları
 
 ## 🚀 Kullanım
 
 ```typescript
-import { ProfileCard, useProfile } from "@pegasus/profile";
+// Core exports (models, services)
+import { UserProfile, profileApi } from "@pegasus/domain-profile";
+
+// UI exports (components, hooks, screens)
+import { ProfileCard, ProfileScreen, useProfile } from "@pegasus/domain-profile";
 
 export default function ProfilePage() {
   const { profile, loading } = useProfile();
-  
+
   if (loading) return <div>Yükleniyor...</div>;
   if (!profile) return <div>Profil bulunamadı</div>;
-  
+
   return <ProfileCard profile={profile} />;
 }
 ```
@@ -31,13 +43,20 @@ export default function ProfilePage() {
 ## 📝 Yapı
 
 ```
-packages/profile/
+packages/domains/profile/
 ├── src/
-│   ├── components/      # React component'leri
-│   ├── hooks/           # Custom React hook'ları
-│   ├── services/        # API servis fonksiyonları
-│   ├── types/           # TypeScript tip tanımlamaları
-│   └── index.ts         # Public API export'ları
+│   ├── core/
+│   │   ├── models/          # UserProfile, ProfileSettings
+│   │   ├── services/         # profileApi
+│   │   ├── validation/       # profileSchema (gelecekte)
+│   │   ├── value-objects/    # LoyaltyId vs. (gelecekte)
+│   │   └── index.ts
+│   ├── ui/
+│   │   ├── screens/          # ProfileScreen, ProfileSettingsScreen
+│   │   ├── components/       # ProfileCard, ProfileForm
+│   │   ├── hooks/            # useProfile, useProfileSettings
+│   │   └── index.ts
+│   └── index.ts
 └── package.json
 ```
 
@@ -53,4 +72,3 @@ pnpm lint
 # Build
 pnpm build
 ```
-

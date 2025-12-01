@@ -12,8 +12,8 @@
   },
   "dependencies": {
     "@pegasus/design-system": "workspace:*",
-    "@pegasus/booking": "workspace:*",
-    "@pegasus/profile": "workspace:*",
+    "@pegasus/domain-booking": "workspace:*",
+    "@pegasus/domain-profile": "workspace:*",
     "next": "^16.0.5",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"

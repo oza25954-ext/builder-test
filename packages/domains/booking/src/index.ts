@@ -1,15 +1,5 @@
-// Components
-export { BookingCard } from "./components/BookingCard";
-export { BookingPageClient } from "./components/BookingPageClient";
-export { BookingDetailClient } from "./components/BookingDetailClient";
+// Core exports (pure TypeScript, no React/MUI)
+export * from "./core";
 
-// Hooks
-export { useBooking } from "./hooks/useBooking";
-export { useBookingDetail } from "./hooks/useBookingDetail";
-
-// Services
-export { bookingApi } from "./services/bookingApi";
-
-// Types
-export type { Booking, BookingDetail, BookingStatus } from "./types/booking.types";
-
+// UI exports (React components, hooks, screens)
+export * from "./ui";

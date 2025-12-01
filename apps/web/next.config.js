@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  transpilePackages: ["@pegasus/design-system", "@pegasus/booking", "@pegasus/profile"],
+  transpilePackages: [
+    "@pegasus/design-system",
+    "@pegasus/domain-booking",
+    "@pegasus/domain-profile",
+  ],
 };
 
 export default nextConfig;

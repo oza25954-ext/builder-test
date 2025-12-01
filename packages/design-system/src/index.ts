@@ -1,9 +1,36 @@
 export * from "./theme";
 export * from "./providers/PegasusThemeProvider";
 
+// Form components
 export * from "./components/form/TextField";
+export * from "./components/form/Switch";
+export * from "./components/form/FormControlLabel";
+export * from "./components/form/Select";
+export * from "./components/form/MenuItem";
+export * from "./components/form/FormControl";
+export * from "./components/form/InputLabel";
+
+// Layout components
 export * from "./components/layout/PageContainer";
 export * from "./components/layout/Header";
 export * from "./components/layout/Footer";
 export * from "./components/layout/AppLayout";
+
+// Button components
 export * from "./components/button/Button";
+
+// Card components
+export * from "./components/card/Card";
+export * from "./components/card/CardContent";
+
+// Typography
+export * from "./components/typography/Typography";
+
+// Chip
+export * from "./components/chip/Chip";
+
+// Box
+export * from "./components/box/Box";
+
+// Avatar
+export * from "./components/avatar/Avatar";

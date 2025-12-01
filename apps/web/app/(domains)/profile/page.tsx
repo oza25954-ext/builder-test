@@ -1,5 +1,5 @@
-import { ProfilePageClient } from "@pegasus/profile";
+import { ProfileScreen } from "@pegasus/domain-profile";
 
 export default function ProfilePage() {
-  return <ProfilePageClient />;
+  return <ProfileScreen />;
 }

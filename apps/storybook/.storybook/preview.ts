@@ -1,6 +1,6 @@
 import type { Preview } from "@storybook/nextjs-vite";
 import { withThemeFromJSXProvider } from "@storybook/addon-themes";
-import { PegasusThemeProvider } from "@pegasus/ui";
+import { PegasusThemeProvider } from "@pegasus/design-system";
 
 const preview: Preview = {
   parameters: {
