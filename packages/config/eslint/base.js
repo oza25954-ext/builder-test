@@ -20,6 +20,15 @@ export const config = [
     },
     rules: {
       "turbo/no-undeclared-env-vars": "warn",
+      // Allow unused variables that start with underscore
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        {
+          varsIgnorePattern: "^_",
+          argsIgnorePattern: "^_",
+          caughtErrorsIgnorePattern: "^_",
+        },
+      ],
       // Restrict relative imports: only allow 2-level (../../) within same package
       // 3+ levels require absolute imports for cross-package imports
       "no-restricted-imports": [

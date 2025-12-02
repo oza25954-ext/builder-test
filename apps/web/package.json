@@ -17,7 +17,7 @@
     "@pegasus/design-system": "workspace:*",
     "@pegasus/domain-booking": "workspace:*",
     "@pegasus/domain-profile": "workspace:*",
-    "next": "16.0.5",
+    "next": "16.0.6",
     "react": "19.2.0",
     "react-dom": "19.2.0"
   },

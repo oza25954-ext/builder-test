@@ -47,3 +47,7 @@ export {
   selectGlobalLoading,
   selectNotification,
 } from "./slices/uiSlice";
+
+// Utils
+export { logger } from "./utils/logger";
+export { validateEnv, getEnvConfig, getEnvVar } from "./utils/env";

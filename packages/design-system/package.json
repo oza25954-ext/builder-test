@@ -1,14 +1,22 @@
 {
   "name": "@pegasus/design-system",
   "version": "0.1.0",
-  "private": false,
+  "private": true,
   "description": "Pegasus Airlines Design System with Material-UI",
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
   },
   "sideEffects": false,
+  "files": [
+    "src",
+    "package.json",
+    "README.md"
+  ],
   "scripts": {
     "lint": "eslint . --max-warnings 0",
     "check-types": "tsc --noEmit",
