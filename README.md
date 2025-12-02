@@ -21,7 +21,7 @@ pegasus-web-next/
 │   └── storybook/              # UI Component showcase
 │
 └── packages/
-    ├── data-infra/             # Redux store & RTK Query (state management)
+    ├── data-access/            # RTK Query server state management
     ├── design-system/          # Design system (UI bileşenleri ve tema)
     ├── domains/
     │   ├── booking/            # Rezervasyon modülü (RTK Query endpoints)
@@ -53,21 +53,17 @@ packages/domains/{domain}/
 - **Booking** - Rezervasyon işlemleri (RTK Query)
 - **Profile** - Kullanıcı profil yönetimi (RTK Query)
 
-### State Management (@pegasus/data-infra)
+### State Management (@pegasus/data-access)
 
-**RTK Query** - Server state
+**RTK Query** - Server state management
 
 - Automatic caching & invalidation
 - Optimistic updates
 - Cross-domain data sharing
 - Type-safe hooks
+- Standalone package (no client state)
 
-**Redux Slices** - Global client state
-
-- auth: Authentication state
-- ui: Theme, language, currency preferences
-
-Detaylı dokümantasyon: `packages/data-infra/README.md`
+Detaylı dokümantasyon: `packages/data-access/README.md`
 
 ## 🚀 Hızlı Başlangıç
 

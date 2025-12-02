@@ -22,7 +22,7 @@
     "clean": "rm -rf .turbo node_modules"
   },
   "dependencies": {
-    "@pegasus/data-infra": "workspace:*",
+    "@pegasus/data-access": "workspace:*",
     "@pegasus/design-system": "workspace:*"
   },
   "peerDependencies": {

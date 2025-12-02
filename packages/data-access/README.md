@@ -1,15 +1,15 @@
-# @pegasus/data-infra
+# @pegasus/data-access
 
-Redux Toolkit and RTK Query infrastructure for Pegasus monorepo.
+RTK Query server state management for Pegasus monorepo.
 
 ## Purpose
 
-Central data layer providing:
+Standalone RTK Query package providing:
 
 - RTK Query baseApi for domain-specific endpoint injection
-- Redux store configuration
-- Global state slices (auth, UI)
+- Redux store configuration (RTK Query only, no client state)
 - Type-safe hooks
+- Centralized cache tag management
 
 ## Usage
 
@@ -19,7 +19,7 @@ Inject endpoints into baseApi:
 
 ```typescript
 // packages/domains/booking/src/core/api/bookingApi.ts
-import { baseApi, CACHE_TAGS } from "@pegasus/data-infra";
+import { baseApi, CACHE_TAGS } from "@pegasus/data-access";
 import type { Booking } from "../models/Booking";
 
 export const bookingApi = baseApi.injectEndpoints({
@@ -39,7 +39,7 @@ export const { useGetBookingsQuery } = bookingApi;
 Wrap with StoreProvider:
 
 ```typescript
-import { StoreProvider } from "@pegasus/data-infra/provider";
+import { StoreProvider } from "@pegasus/data-access/provider";
 
 export default function RootLayout({ children }) {
   return (
@@ -50,20 +50,23 @@ export default function RootLayout({ children }) {
 }
 ```
 
-### Using Typed Hooks
+### Using RTK Query Hooks
 
 ```typescript
-import { useAppSelector, useAppDispatch } from "@pegasus/data-infra/hooks";
-import { selectCurrency, setCurrency } from "@pegasus/data-infra";
+import { useGetBookingsQuery } from "@pegasus/domain-booking";
 
 function MyComponent() {
-  const currency = useAppSelector(selectCurrency);
-  const dispatch = useAppDispatch();
+  const { data: bookings, isLoading, error } = useGetBookingsQuery();
+
+  if (isLoading) return <div>Loading...</div>;
+  if (error) return <div>Error occurred</div>;
 
   return (
-    <button onClick={() => dispatch(setCurrency("EUR"))}>
-      Current: {currency}
-    </button>
+    <div>
+      {bookings?.map((booking) => (
+        <div key={booking.id}>{booking.id}</div>
+      ))}
+    </div>
   );
 }
 ```
@@ -101,32 +104,20 @@ createBooking: builder.mutation({
 }),
 ```
 
-### Via Global State
-
-Shared state across all domains:
-
-```typescript
-// Any domain can read/write global UI state
-import { useAppSelector } from "@pegasus/data-infra/hooks";
-import { selectLanguage } from "@pegasus/data-infra";
-
-const language = useAppSelector(selectLanguage);
-```
-
 ## Architecture
 
 ```
-@pegasus/data-infra/
+@pegasus/data-access/
 ├── api/
 │   ├── baseApi.ts     # RTK Query base configuration
 │   └── tags.ts        # Centralized cache tags
 ├── store/
-│   ├── store.ts       # Redux store factory
+│   ├── store.ts       # Redux store factory (RTK Query only)
 │   ├── hooks.ts       # Typed hooks
 │   └── provider.tsx   # StoreProvider component
-└── slices/
-    ├── authSlice.ts   # Global auth state
-    └── uiSlice.ts     # Global UI state
+└── utils/
+    ├── env.ts         # Environment utilities
+    └── logger.ts      # Logging utilities
 ```
 
 ## Cache Tags
@@ -137,24 +128,21 @@ All available tags defined in `src/api/tags.ts`:
 - PROFILE, PROFILE_SETTINGS
 - USER, FLIGHT, PASSENGER (for future domains)
 
-## Global State Slices
+## Authentication
 
-### Auth Slice
+Token management is handled via localStorage:
 
-```typescript
-import { setCredentials, logout, selectCurrentUser } from "@pegasus/data-infra";
-```
+- Token is read from `localStorage.getItem("pegasus_auth_token")`
+- Automatically included in Authorization header
+- On 401 errors, token is automatically cleared
 
-### UI Slice
+## Language Header
 
-```typescript
-import {
-  setCurrency,
-  setLanguage,
-  setTheme,
-  selectCurrency,
-} from "@pegasus/data-infra";
-```
+Language preference is read from localStorage:
+
+- Default: `"tr"`
+- Can be set via `localStorage.setItem("pegasus_language", "en")`
+- Automatically included in Accept-Language header
 
 ## Best Practices
 
@@ -162,7 +150,7 @@ import {
 2. **Cache tags** - Use CACHE_TAGS constants, not hardcoded strings
 3. **Optimistic updates** - Use onQueryStarted for better UX
 4. **Cross-domain invalidation** - Invalidate related domain tags
-5. **Type safety** - Always use typed hooks (useAppSelector, not useSelector)
+5. **Type safety** - Always use typed hooks from RTK Query
 
 ## Redux DevTools
 

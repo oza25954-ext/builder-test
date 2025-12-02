@@ -1,14 +1,12 @@
 import { configureStore } from "@reduxjs/toolkit";
 
 import { baseApi } from "../api/baseApi";
-import { authSlice } from "../slices/authSlice";
-import { uiSlice } from "../slices/uiSlice";
 
 /**
  * Redux Store Factory
  *
  * Next.js App Router pattern: create new store instance per request.
- * Store combines RTK Query API + global state slices.
+ * Store only contains RTK Query API for server state management.
  */
 
 export const makeStore = () => {
@@ -16,10 +14,6 @@ export const makeStore = () => {
     reducer: {
       // RTK Query API reducer
       [baseApi.reducerPath]: baseApi.reducer,
-
-      // Global state slices
-      auth: authSlice.reducer,
-      ui: uiSlice.reducer,
     },
 
     middleware: (getDefaultMiddleware) =>

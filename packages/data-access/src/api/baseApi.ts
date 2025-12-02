@@ -1,15 +1,14 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-import type { RootState } from "../store/store";
 import { logger } from "../utils/logger";
 import { CACHE_TAG_TYPES } from "./tags";
 
 /**
- * Base RTK Query API - 2025 Best Practices
+ * Base RTK Query API - Standalone Server State Management
  *
  * Features:
- * - Automatic token management from auth state
- * - Language header injection from UI state
+ * - Automatic token management from localStorage
+ * - Language header injection (default: tr)
  * - Centralized error handling
  * - Domain-agnostic configuration
  * - Next.js App Router compatible
@@ -22,16 +21,9 @@ export const baseApi = createApi({
     const baseQueryResult = await fetchBaseQuery({
       baseUrl: process.env.NEXT_PUBLIC_API_URL || "/api",
 
-      prepareHeaders: (headers, { getState }) => {
-        const state = getState() as RootState;
-        const token = state.auth?.token;
-
-        if (token) {
-          headers.set("Authorization", `Bearer ${token}`);
-        }
-
-        // Fallback: localStorage (client-side only)
-        if (!token && typeof window !== "undefined") {
+      prepareHeaders: (headers) => {
+        // Token from localStorage (client-side only)
+        if (typeof window !== "undefined") {
           const localToken = localStorage.getItem("pegasus_auth_token");
           if (localToken) {
             headers.set("Authorization", `Bearer ${localToken}`);
@@ -42,8 +34,11 @@ export const baseApi = createApi({
         headers.set("Content-Type", "application/json");
         headers.set("Accept", "application/json");
 
-        // Language from UI state
-        const language = state.ui?.selectedLanguage || "tr";
+        // Language header (default: tr, can be overridden by domains)
+        const language =
+          (typeof window !== "undefined" &&
+            localStorage.getItem("pegasus_language")) ||
+          "tr";
         headers.set("Accept-Language", language);
 
         return headers;
@@ -68,13 +63,15 @@ export const baseApi = createApi({
         endpoint: typeof args === "string" ? args : args.url || "unknown",
       });
 
-      // Handle 401 Unauthorized - could trigger logout
+      // Handle 401 Unauthorized
       if (error.status === 401) {
         logger.warn("Unauthorized request - token may be invalid", {
           endpoint: typeof args === "string" ? args : args.url,
         });
-        // Note: Logout action can be dispatched here if needed
-        // api.dispatch(logout());
+        // Note: Can clear token from localStorage if needed
+        if (typeof window !== "undefined") {
+          localStorage.removeItem("pegasus_auth_token");
+        }
       }
 
       // Handle 403 Forbidden

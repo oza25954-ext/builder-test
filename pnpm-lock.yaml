@@ -75,9 +75,9 @@ importers:
 
   apps/web:
     dependencies:
-      '@pegasus/data-infra':
+      '@pegasus/data-access':
         specifier: workspace:*
-        version: link:../../packages/data-infra
+        version: link:../../packages/data-access
       '@pegasus/design-system':
         specifier: workspace:*
         version: link:../../packages/design-system
@@ -142,7 +142,7 @@ importers:
 
   packages/config/typescript: {}
 
-  packages/data-infra:
+  packages/data-access:
     dependencies:
       '@reduxjs/toolkit':
         specifier: 2.11.0
@@ -197,9 +197,9 @@ importers:
 
   packages/domains/booking:
     dependencies:
-      '@pegasus/data-infra':
+      '@pegasus/data-access':
         specifier: workspace:*
-        version: link:../../data-infra
+        version: link:../../data-access
       '@pegasus/design-system':
         specifier: workspace:*
         version: link:../../design-system
@@ -222,9 +222,9 @@ importers:
 
   packages/domains/profile:
     dependencies:
-      '@pegasus/data-infra':
+      '@pegasus/data-access':
         specifier: workspace:*
-        version: link:../../data-infra
+        version: link:../../data-access
       '@pegasus/design-system':
         specifier: workspace:*
         version: link:../../design-system

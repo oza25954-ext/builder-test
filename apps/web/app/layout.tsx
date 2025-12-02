@@ -1,6 +1,6 @@
 import localFont from "next/font/local";
 
-import { StoreProvider } from "@pegasus/data-infra/provider";
+import { StoreProvider } from "@pegasus/data-access/provider";
 import { AppLayout, PegasusThemeProvider } from "@pegasus/design-system";
 
 import type { Metadata } from "next";

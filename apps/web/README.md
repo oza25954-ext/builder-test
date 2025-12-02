@@ -12,7 +12,7 @@ Bu uygulama, monorepo'daki domain paketlerini (`@pegasus/domain-booking`, `@pega
 
 Uygulama, monorepo'daki paketleri kullanır:
 
-- **`@pegasus/data-infra`** - Redux store ve RTK Query yapılandırması
+- **`@pegasus/data-access`** - RTK Query server state management
 - **`@pegasus/design-system`** - UI bileşenleri ve tema
 - **`@pegasus/domain-booking`** - Rezervasyon domain'i (RTK Query endpoints, hooks, components)
 - **`@pegasus/domain-profile`** - Profil domain'i (RTK Query endpoints, hooks, components)
@@ -42,7 +42,7 @@ apps/web/
 
 ### State Management
 
-Uygulama, `@pegasus/data-infra` paketinden gelen `StoreProvider` ile Redux store'u yönetir:
+Uygulama, `@pegasus/data-access` paketinden gelen `StoreProvider` ile Redux store'u yönetir:
 
 ```tsx
 // app/layout.tsx
@@ -150,16 +150,15 @@ Domain paketlerinden gelen RTK Query hooks'ları doğrudan kullanılabilir:
 const { data, isLoading, error, refetch } = useGetBookingsQuery();
 ```
 
-### Global State
+### Server State Management
 
-Redux slices ile global state yönetimi:
+RTK Query ile server state yönetimi:
 
 ```tsx
-import { useAppSelector, useAppDispatch } from "@pegasus/data-infra/hooks";
-import { selectCurrency, setCurrency } from "@pegasus/data-infra";
+// RTK Query hooks domain paketlerinden gelir
+import { useGetBookingsQuery } from "@pegasus/domain-booking";
 
-const currency = useAppSelector(selectCurrency);
-const dispatch = useAppDispatch();
+const { data, isLoading, error } = useGetBookingsQuery();
 ```
 
 ## 🛠️ Geliştirme
@@ -183,7 +182,7 @@ Development modunda Redux DevTools browser extension ile store'u inceleyebilirsi
 ## 📚 Daha Fazla Bilgi
 
 - **Monorepo README**: `/README.md` - Genel mimari ve kurulum
-- **Data Infra**: `/packages/data-infra/README.md` - RTK Query kullanımı
+- **Data Access**: `/packages/data-access/README.md` - RTK Query kullanımı
 - **Design System**: `/packages/design-system/README.md` - UI bileşenleri
 - **Domain Packages**: `/packages/domains/*/README.md` - Domain-specific dokümantasyon
 

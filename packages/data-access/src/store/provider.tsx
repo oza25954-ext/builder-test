@@ -27,7 +27,6 @@ export function StoreProvider({ children }: StoreProviderProps) {
       process.env.NODE_ENV === "development" &&
       typeof window !== "undefined"
     ) {
-      // eslint-disable-next-line react-hooks/immutability
       (window as unknown as { __REDUX_STORE__: AppStore }).__REDUX_STORE__ =
         storeRef.current;
     }
