@@ -1,5 +1,5 @@
 "use client";
-import { useRef } from "react";
+import { useEffect, useMemo } from "react";
 import { Provider } from "react-redux";
 
 import { makeStore, type AppStore } from "./store";
@@ -16,21 +16,19 @@ interface StoreProviderProps {
 }
 
 export function StoreProvider({ children }: StoreProviderProps) {
-  const storeRef = useRef<AppStore | null>(null);
+  // Create store instance once using useMemo
+  const store = useMemo<AppStore>(() => makeStore(), []);
 
-  if (!storeRef.current) {
-    // Create store instance once
-    storeRef.current = makeStore();
-
-    // Development: expose store for Redux DevTools
+  // Development: expose store for Redux DevTools
+  useEffect(() => {
     if (
       process.env.NODE_ENV === "development" &&
       typeof window !== "undefined"
     ) {
       (window as unknown as { __REDUX_STORE__: AppStore }).__REDUX_STORE__ =
-        storeRef.current;
+        store;
     }
-  }
+  }, [store]);
 
-  return <Provider store={storeRef.current}>{children}</Provider>;
+  return <Provider store={store}>{children}</Provider>;
 }
