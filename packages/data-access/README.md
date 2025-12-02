@@ -7,8 +7,8 @@ RTK Query server state management for Pegasus monorepo.
 Standalone RTK Query package providing:
 
 - RTK Query baseApi for domain-specific endpoint injection
-- Redux store configuration (RTK Query only, no client state)
-- Type-safe hooks
+- Minimal Redux store (RTK Query only, no client state)
+- StoreProvider component (required for RTK Query)
 - Centralized cache tag management
 
 ## Usage
@@ -111,13 +111,9 @@ createBooking: builder.mutation({
 ├── api/
 │   ├── baseApi.ts     # RTK Query base configuration
 │   └── tags.ts        # Centralized cache tags
-├── store/
-│   ├── store.ts       # Redux store factory (RTK Query only)
-│   ├── hooks.ts       # Typed hooks
-│   └── provider.tsx   # StoreProvider component
-└── utils/
-    ├── env.ts         # Environment utilities
-    └── logger.ts      # Logging utilities
+└── store/
+    ├── store.ts       # Minimal Redux store (RTK Query only)
+    └── provider.tsx   # StoreProvider component
 ```
 
 ## Cache Tags
@@ -150,7 +146,7 @@ Language preference is read from localStorage:
 2. **Cache tags** - Use CACHE_TAGS constants, not hardcoded strings
 3. **Optimistic updates** - Use onQueryStarted for better UX
 4. **Cross-domain invalidation** - Invalidate related domain tags
-5. **Type safety** - Always use typed hooks from RTK Query
+5. **Use RTK Query hooks** - Use hooks directly from domain packages (e.g., `useGetBookingsQuery`)
 
 ## Redux DevTools
 

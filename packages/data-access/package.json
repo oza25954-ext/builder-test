@@ -13,10 +13,6 @@
     "./provider": {
       "types": "./src/store/provider.tsx",
       "default": "./src/store/provider.tsx"
-    },
-    "./hooks": {
-      "types": "./src/store/hooks.ts",
-      "default": "./src/store/hooks.ts"
     }
   },
   "sideEffects": false,

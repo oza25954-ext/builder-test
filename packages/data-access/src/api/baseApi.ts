@@ -1,6 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-import { logger } from "../utils/logger";
 import { CACHE_TAG_TYPES } from "./tags";
 
 /**
@@ -55,20 +54,16 @@ export const baseApi = createApi({
     // Centralized error handling
     if (baseQueryResult.error) {
       const error = baseQueryResult.error;
-
-      // Log error using centralized logger
-      logger.error("RTK Query request failed", error, {
-        status: error.status,
-        data: error.data,
-        endpoint: typeof args === "string" ? args : args.url || "unknown",
-      });
+      const endpoint = typeof args === "string" ? args : args.url || "unknown";
 
       // Handle 401 Unauthorized
       if (error.status === 401) {
-        logger.warn("Unauthorized request - token may be invalid", {
-          endpoint: typeof args === "string" ? args : args.url,
-        });
-        // Note: Can clear token from localStorage if needed
+        if (process.env.NODE_ENV === "development") {
+          console.warn("Unauthorized request - token may be invalid", {
+            endpoint,
+          });
+        }
+        // Clear token from localStorage
         if (typeof window !== "undefined") {
           localStorage.removeItem("pegasus_auth_token");
         }
@@ -76,9 +71,11 @@ export const baseApi = createApi({
 
       // Handle 403 Forbidden
       if (error.status === 403) {
-        logger.warn("Forbidden request - insufficient permissions", {
-          endpoint: typeof args === "string" ? args : args.url,
-        });
+        if (process.env.NODE_ENV === "development") {
+          console.warn("Forbidden request - insufficient permissions", {
+            endpoint,
+          });
+        }
       }
 
       // Handle 500+ Server errors
@@ -87,11 +84,13 @@ export const baseApi = createApi({
         typeof error.status === "number" &&
         error.status >= 500
       ) {
-        logger.error("Server error occurred", error, {
-          status: error.status,
-          endpoint: typeof args === "string" ? args : args.url,
-        });
-        // Could trigger global error notification
+        if (process.env.NODE_ENV === "development") {
+          console.error("Server error occurred", {
+            status: error.status,
+            endpoint,
+            error,
+          });
+        }
       }
     }
 
