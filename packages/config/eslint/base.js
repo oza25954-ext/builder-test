@@ -47,10 +47,15 @@ export const config = [
   },
   {
     ignores: [
-      ".next/**",
-      ".turbo/**",
-      "node_modules/**",
-      "storybook-static/**",
+      "**/node_modules/**",
+      "**/.next/**",
+      "**/.turbo/**",
+      "**/storybook-static/**",
+      "**/dist/**",
+      "**/build/**",
+      "**/*.config.js",
+      "**/*.config.mjs",
+      "**/pnpm-lock.yaml",
     ],
   },
 ];
