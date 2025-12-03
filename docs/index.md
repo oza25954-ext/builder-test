@@ -106,7 +106,7 @@ Her push/PR'da GitHub Actions çalışır:
 ## 📚 Dökümanlar
 
 - [Mimari Detayları](./architecture.html)
-- [GitHub Repository](https://github.com/PGS/pegasus-web-next)
+- [GitHub Repository](https://flypgs.ghe.com/PGS/pegasus-web-next)
 
 ## 📦 Dependency Yönetimi
 

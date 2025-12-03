@@ -3,4 +3,4 @@ title: Pegasus Web Next
 description: Next.js 16 ve Turborepo ile geliştirilmiş modern Pegasus Airlines web uygulaması
 show_downloads: true
 github:
-  repository_url: https://github.com/PGS/pegasus-web-next
+  repository_url: https://flypgs.ghe.com/PGS/pegasus-web-next

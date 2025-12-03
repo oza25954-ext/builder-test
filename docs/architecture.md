@@ -172,4 +172,4 @@ updateProfile: builder.mutation({
 
 ---
 
-[← Ana Sayfa](./index.html) | [GitHub](https://github.com/PGS/pegasus-web-next)
+[← Ana Sayfa](./index.html) | [GitHub](https://flypgs.ghe.com/PGS/pegasus-web-next)
