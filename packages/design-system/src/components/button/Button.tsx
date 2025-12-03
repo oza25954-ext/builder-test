@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Button as MUIButton,
   ButtonProps as MUIButtonProps,

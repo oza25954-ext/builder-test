@@ -1,5 +1,3 @@
-"use client";
-
 import { Card as MUICard, CardProps as MUICardProps } from "@mui/material";
 
 export type CardProps = MUICardProps;

@@ -1,0 +1,23 @@
+"use client";
+
+import {
+  AppRouterCacheProvider,
+  PegasusThemeProvider,
+} from "@pegasus/design-system";
+import { ReactNode } from "react";
+
+type ProvidersProps = {
+  children: ReactNode;
+};
+
+/**
+ * Next.js App Router providers wrapper
+ * Combines AppRouterCacheProvider and PegasusThemeProvider
+ */
+export function Providers({ children }: ProvidersProps) {
+  return (
+    <AppRouterCacheProvider>
+      <PegasusThemeProvider>{children}</PegasusThemeProvider>
+    </AppRouterCacheProvider>
+  );
+}

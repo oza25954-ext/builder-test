@@ -1,6 +1,9 @@
 export * from "./theme";
 export * from "./providers/PegasusThemeProvider";
 
+// Next.js integration
+export { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
+
 // Form components
 export * from "./components/form/TextField";
 export * from "./components/form/Switch";

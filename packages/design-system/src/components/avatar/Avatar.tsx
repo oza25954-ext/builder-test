@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Avatar as MUIAvatar,
   AvatarProps as MUIAvatarProps,

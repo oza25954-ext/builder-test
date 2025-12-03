@@ -1,5 +1,3 @@
-"use client";
-
 import {
   MenuItem as MUIMenuItem,
   MenuItemProps as MUIMenuItemProps,

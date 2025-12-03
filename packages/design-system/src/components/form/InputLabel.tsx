@@ -1,5 +1,3 @@
-"use client";
-
 import {
   InputLabel as MUIInputLabel,
   InputLabelProps as MUIInputLabelProps,

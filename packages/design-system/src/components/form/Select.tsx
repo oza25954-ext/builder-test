@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Select as MUISelect,
   SelectProps as MUISelectProps,

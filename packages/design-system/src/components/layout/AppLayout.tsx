@@ -1,5 +1,3 @@
-"use client";
-
 import { Box } from "@mui/material";
 import { styled } from "@mui/material/styles";
 
@@ -9,6 +7,7 @@ import { Header, HeaderProps } from "./Header";
 export type AppLayoutProps = {
   children: React.ReactNode;
   headerProps?: HeaderProps;
+  header?: React.ReactNode;
   footerProps?: FooterProps;
   showHeader?: boolean;
   showFooter?: boolean;
@@ -29,13 +28,14 @@ const MainContent = styled(Box)({
 export const AppLayout = ({
   children,
   headerProps,
+  header,
   footerProps,
   showHeader = true,
   showFooter = true,
 }: AppLayoutProps) => {
   return (
     <LayoutContainer>
-      {showHeader && <Header {...headerProps} />}
+      {showHeader && (header || <Header {...headerProps} />)}
       <MainContent>{children}</MainContent>
       {showFooter && <Footer {...footerProps} />}
     </LayoutContainer>

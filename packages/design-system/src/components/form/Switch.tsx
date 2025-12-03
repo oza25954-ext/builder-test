@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Switch as MUISwitch,
   SwitchProps as MUISwitchProps,

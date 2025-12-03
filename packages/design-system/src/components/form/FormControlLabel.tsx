@@ -1,5 +1,3 @@
-"use client";
-
 import {
   FormControlLabel as MUIFormControlLabel,
   FormControlLabelProps as MUIFormControlLabelProps,

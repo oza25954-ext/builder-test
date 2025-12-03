@@ -1,5 +1,3 @@
-"use client";
-
 import { Box, Container, Typography, Link, Stack } from "@mui/material";
 import { styled } from "@mui/material/styles";
 

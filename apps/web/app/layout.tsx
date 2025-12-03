@@ -1,7 +1,9 @@
 import localFont from "next/font/local";
 
 import { StoreProvider } from "@pegasus/data-access/provider";
-import { AppLayout, PegasusThemeProvider } from "@pegasus/design-system";
+
+import { AppLayoutClient } from "../components/AppLayoutClient";
+import { Providers } from "../components/Providers";
 
 import type { Metadata } from "next";
 
@@ -28,15 +30,9 @@ export default function RootLayout({
     <html lang="tr">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <StoreProvider>
-          <PegasusThemeProvider>
-            <AppLayout
-              headerProps={{
-                logoUrl: "/",
-              }}
-            >
-              {children}
-            </AppLayout>
-          </PegasusThemeProvider>
+          <Providers>
+            <AppLayoutClient>{children}</AppLayoutClient>
+          </Providers>
         </StoreProvider>
       </body>
     </html>

@@ -1,5 +1,3 @@
-"use client";
-
 import {
   CardContent as MUICardContent,
   CardContentProps as MUICardContentProps,

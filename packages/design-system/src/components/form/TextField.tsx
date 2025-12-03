@@ -1,5 +1,3 @@
-"use client";
-
 import { TextField as MUITextField, TextFieldProps } from "@mui/material";
 
 export type PegasusTextFieldProps = TextFieldProps;

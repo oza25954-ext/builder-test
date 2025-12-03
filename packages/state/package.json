@@ -1,0 +1,29 @@
+{
+  "name": "@pegasus/state",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zustand client state management for Pegasus",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "sideEffects": false,
+  "files": [
+    "src",
+    "package.json"
+  ],
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "check-types": "tsc --noEmit",
+    "clean": "rm -rf .turbo node_modules"
+  },
+  "dependencies": {
+    "zustand": "^5.0.9"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@pegasus/eslint-config": "workspace:*",
+    "@pegasus/typescript-config": "workspace:*"
+  }
+}

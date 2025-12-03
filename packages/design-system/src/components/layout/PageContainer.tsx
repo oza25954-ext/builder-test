@@ -1,5 +1,3 @@
-"use client";
-
 import { Container, ContainerProps } from "@mui/material";
 
 export type PageContainerProps = ContainerProps & {
