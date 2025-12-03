@@ -1,3 +1,5 @@
+[![CI](https://flypgs.ghe.com/PGS/pegasus-web-next/actions/workflows/ci.yml/badge.svg)](https://flypgs.ghe.com/PGS/pegasus-web-next/actions/workflows/ci.yml)
+
 # Pegasus Web Next
 
 Next.js 16 ve Turborepo ile geliştirilmiş Pegasus Airlines web uygulaması.
