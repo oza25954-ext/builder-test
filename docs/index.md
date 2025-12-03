@@ -88,7 +88,7 @@ pnpm storybook        # Storybook (http://localhost:6006)
 
 ## 🔒 Kod Kalitesi
 
-### Pre-commit Hooks (Lefthook)
+### Pre-commit Hooks (Husky + lint-staged)
 
 Her commit öncesi **sadece değiştirdiğin dosyalar** için otomatik çalışır:
 

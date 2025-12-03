@@ -90,7 +90,7 @@ pnpm storybook        # Storybook (http://localhost:6006)
 
 ## 🔒 Kod Kalitesi
 
-### Pre-commit Hooks (Lefthook)
+### Pre-commit Hooks (Husky + lint-staged)
 
 Her commit öncesi **sadece değiştirdiğin dosyalar** için otomatik çalışır:
 
@@ -99,8 +99,7 @@ Her commit öncesi **sadece değiştirdiğin dosyalar** için otomatik çalış�
 
 ```bash
 # Hook'lar otomatik yüklenir (pnpm install ile)
-# Manuel yüklemek için:
-pnpm lefthook install
+# prepare script sayesinde husky otomatik kurulur
 
 # Acil durumda atla (önerilmez):
 git commit --no-verify
@@ -108,9 +107,9 @@ git commit --no-verify
 
 **Avantajlar:**
 
-- ⚡ Hızlı: Sadece değiştirilen dosyalar kontrol edilir
+- ⚡ Hızlı: Sadece değiştirilen dosyalar kontrol edilir (lint-staged)
 - 🔧 Otomatik düzeltme: Prettier ve ESLint sorunları düzeltir
-- 📦 Basit: lint-staged gerekmez, lefthook yeterli
+- 📦 Industry standard: Husky + lint-staged yaygın kullanılan araçlar
 
 ### CI/CD Pipeline
 
