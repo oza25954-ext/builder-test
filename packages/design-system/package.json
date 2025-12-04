@@ -30,8 +30,8 @@
     "@mui/material-nextjs": "7.3.6"
   },
   "peerDependencies": {
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
   },
   "devDependencies": {
     "@pegasus/eslint-config": "workspace:*",

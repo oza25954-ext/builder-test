@@ -177,8 +177,8 @@ Paylaşılan kütüphanelerde, tek instance olması gereken paketler:
 ```json
 // ✅ Shared Libraries ONLY
 "peerDependencies": {
-  "react": "^19.2.0",         // Singleton gerekli (Hooks)
-  "react-dom": "^19.2.0"
+  "react": "^19.2.1",         // Singleton gerekli (Hooks)
+  "react-dom": "^19.2.1"
 }
 ```
 
