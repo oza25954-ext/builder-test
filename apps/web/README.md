@@ -70,7 +70,7 @@ cd apps/web
 pnpm dev
 ```
 
-Uygulama: [http://localhost:3000](http://localhost:3000)
+Uygulama: [http://localhost:4000](http://localhost:4000)
 
 ### Build
 
@@ -85,7 +85,7 @@ pnpm start
 ## 📝 Komutlar
 
 ```bash
-pnpm dev              # Development server (port 3000)
+pnpm dev              # Development server (port 4000)
 pnpm build            # Production build
 pnpm start            # Production server
 pnpm lint             # ESLint kontrolü

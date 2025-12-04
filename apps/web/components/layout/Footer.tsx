@@ -1,5 +1,12 @@
-import { Box, Container, Typography, Link, Stack } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import {
+  Box,
+  Container,
+  Typography,
+  Link,
+  Stack,
+  styled,
+} from "@pegasus/design-system";
+import Image from "next/image";
 
 export type FooterLink = {
   label: string;
@@ -92,10 +99,12 @@ export const Footer = ({
     <StyledFooter as="footer">
       <FooterContainer maxWidth="lg">
         <LogoContainer>
-          <img
+          <Image
             src="/logo-pegasus.svg"
             alt="Pegasus Airlines"
             style={{ height: "20px", width: "auto" }}
+            width={120}
+            height={24}
           />
         </LogoContainer>
 

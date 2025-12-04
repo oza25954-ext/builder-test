@@ -1,6 +1,6 @@
 "use client";
 
-import { AppLayout } from "@pegasus/design-system";
+import { AppLayout } from "./layout/AppLayout";
 
 import { HeaderWithState } from "./HeaderWithState";
 

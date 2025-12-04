@@ -4,9 +4,21 @@ import { config } from "@pegasus/eslint-config/react-internal";
 export default [
   ...config,
   {
-    // Design system package is allowed to import MUI directly
     rules: {
-      "no-restricted-imports": "off",
+      // Design system package is allowed to import MUI directly
+      // But framework-specific imports are forbidden to maintain framework-agnostic design
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["next/*"],
+              message:
+                "Framework-specific imports are not allowed in @pegasus/design-system. This package must remain framework-agnostic. Framework-specific code should be in the application layer (apps/web).",
+            },
+          ],
+        },
+      ],
     },
   },
 ];

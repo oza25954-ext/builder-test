@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import {
   AppBar,
   Toolbar,
@@ -6,8 +8,8 @@ import {
   MenuItem,
   Button,
   Link,
-} from "@mui/material";
-import { styled } from "@mui/material/styles";
+  styled,
+} from "@pegasus/design-system";
 
 export type HeaderProps = {
   logo?: React.ReactNode;
@@ -54,6 +56,11 @@ const LogoImage = styled(Box)({
   display: "flex",
   alignItems: "center",
   height: 24,
+  "& > span": {
+    display: "flex",
+    alignItems: "center",
+    height: "100%",
+  },
   "& img": {
     height: "100%",
     width: "auto",
@@ -115,10 +122,12 @@ export const Header = ({
   const renderLogo = () => {
     const logoElement = (
       <LogoImage onClick={onLogoClick}>
-        <img
-          src={"/logo-pegasus.svg"}
+        <Image
+          src="/logo-pegasus.svg"
           alt="Pegasus Airlines"
-          style={{ height: "24px", width: "auto" }}
+          width={120}
+          height={24}
+          style={{ height: "24px", width: "auto", objectFit: "contain" }}
         />
       </LogoImage>
     );

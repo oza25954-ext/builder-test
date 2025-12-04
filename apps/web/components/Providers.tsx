@@ -1,9 +1,7 @@
 "use client";
 
-import {
-  AppRouterCacheProvider,
-  PegasusThemeProvider,
-} from "@pegasus/design-system";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
+import { PegasusThemeProvider } from "@pegasus/design-system";
 import { ReactNode } from "react";
 
 type ProvidersProps = {

@@ -1,8 +1,7 @@
+import { styled } from "@mui/material/styles";
+
 export * from "./theme";
 export * from "./providers/PegasusThemeProvider";
-
-// Next.js integration
-export { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 
 // Form components
 export * from "./components/form/TextField";
@@ -15,9 +14,13 @@ export * from "./components/form/InputLabel";
 
 // Layout components
 export * from "./components/layout/PageContainer";
-export * from "./components/layout/Header";
-export * from "./components/layout/Footer";
-export * from "./components/layout/AppLayout";
+export * from "./components/layout/Container";
+
+// AppBar components
+export * from "./components/appbar/AppBar";
+
+// Toolbar components
+export * from "./components/toolbar/Toolbar";
 
 // Button components
 export * from "./components/button/Button";
@@ -38,9 +41,17 @@ export * from "./components/box/Box";
 // Avatar
 export * from "./components/avatar/Avatar";
 
+// Link
+export * from "./components/link/Link";
+
+// Stack
+export * from "./components/stack/Stack";
+
 // Loading components
 export * from "./components/loading/LoadingSpinner";
 export * from "./components/loading/PageLoading";
 
 // Error components
 export * from "./components/error/ErrorDisplay";
+
+export { styled };

@@ -5,7 +5,7 @@
   "private": true,
   "description": "Pegasus Airlines main web application",
   "scripts": {
-    "dev": "next dev --port 3000",
+    "dev": "next dev --port 4000",
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --max-warnings 0",
@@ -13,14 +13,15 @@
     "clean": "rm -rf .next .turbo node_modules"
   },
   "dependencies": {
+    "@mui/material-nextjs": "7.3.6",
     "@pegasus/data-access": "workspace:*",
     "@pegasus/design-system": "workspace:*",
     "@pegasus/domain-booking": "workspace:*",
     "@pegasus/domain-profile": "workspace:*",
     "@pegasus/state": "workspace:*",
-    "next": "16.0.7",
-    "react": "19.2.1",
-    "react-dom": "19.2.1"
+    "next": "^16.0.7",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
   },
   "devDependencies": {
     "@pegasus/eslint-config": "workspace:*",

@@ -1,5 +1,4 @@
-import { Box } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { Box, styled } from "@pegasus/design-system";
 
 import { Footer, FooterProps } from "./Footer";
 import { Header, HeaderProps } from "./Header";

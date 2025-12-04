@@ -1,6 +1,3 @@
-"use client";
-
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import {
@@ -17,10 +14,13 @@ import { useBookingDetail } from "../hooks/useBookingDetail";
 
 type BookingDetailScreenProps = {
   id: string;
+  onNavigate?: (path: string) => void;
 };
 
-export function BookingDetailScreen({ id }: BookingDetailScreenProps) {
-  const router = useRouter();
+export function BookingDetailScreen({
+  id,
+  onNavigate,
+}: BookingDetailScreenProps) {
   const { booking, loading, error } = useBookingDetail(id);
   const [cancelBooking, { isLoading: isCancelling }] =
     useCancelBookingMutation();
@@ -34,7 +34,11 @@ export function BookingDetailScreen({ id }: BookingDetailScreenProps) {
 
     try {
       await cancelBooking(id).unwrap();
-      router.push("/booking");
+      if (onNavigate) {
+        onNavigate("/booking");
+      } else if (typeof window !== "undefined") {
+        window.location.href = "/booking";
+      }
     } catch (err) {
       console.error("Failed to cancel booking:", err);
       setShowCancelConfirm(false);

@@ -1,6 +1,3 @@
-"use client";
-
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { PageContainer, Button, Typography } from "@pegasus/design-system";
@@ -8,8 +5,13 @@ import { PageContainer, Button, Typography } from "@pegasus/design-system";
 import { ProfileForm } from "../components/ProfileForm";
 import { useProfileSettings } from "../hooks/useProfileSettings";
 
-export function ProfileSettingsScreen() {
-  const router = useRouter();
+type ProfileSettingsScreenProps = {
+  onNavigate?: (path: string) => void;
+};
+
+export function ProfileSettingsScreen({
+  onNavigate,
+}: ProfileSettingsScreenProps = {}) {
   const { settings, loading, error, updateSettings, isUpdating } =
     useProfileSettings();
   // Initialize local settings with lazy initializer - only runs once on mount
@@ -56,7 +58,11 @@ export function ProfileSettingsScreen() {
     setSaveError(null);
     try {
       await updateSettings(localSettings);
-      router.push("/profile");
+      if (onNavigate) {
+        onNavigate("/profile");
+      } else if (typeof window !== "undefined") {
+        window.location.href = "/profile";
+      }
     } catch (error) {
       console.error("Error saving settings:", error);
       setSaveError("Ayarlar kaydedilirken hata oluştu");
@@ -64,7 +70,11 @@ export function ProfileSettingsScreen() {
   };
 
   const handleCancel = () => {
-    router.push("/profile");
+    if (onNavigate) {
+      onNavigate("/profile");
+    } else if (typeof window !== "undefined") {
+      window.location.href = "/profile";
+    }
   };
 
   return (

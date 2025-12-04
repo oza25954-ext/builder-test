@@ -7,7 +7,7 @@ import {
   type Language,
   type Currency,
 } from "@pegasus/state";
-import { Header } from "@pegasus/design-system";
+import { Header } from "./layout/Header";
 
 interface HeaderWithStateProps {
   logoUrl?: string;

@@ -1,7 +1,9 @@
-import { BookingDetailScreen } from "@pegasus/domain-booking";
-import type { Metadata } from "next";
+"use client";
 
-import { getBookingDetailMetadata } from "../metadata";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+
+import { BookingDetailScreen } from "@pegasus/domain-booking";
 
 type BookingDetailPageProps = {
   params: Promise<{
@@ -9,13 +11,21 @@ type BookingDetailPageProps = {
   }>;
 };
 
-export async function generateMetadata(): Promise<Metadata> {
-  return getBookingDetailMetadata();
-}
+export default function BookingDetailPage({ params }: BookingDetailPageProps) {
+  const router = useRouter();
+  const [id, setId] = useState<string | null>(null);
 
-export default async function BookingDetailPage({
-  params,
-}: BookingDetailPageProps) {
-  const { id } = await params;
-  return <BookingDetailScreen id={id} />;
+  useEffect(() => {
+    params.then((resolvedParams) => {
+      setId(resolvedParams.id);
+    });
+  }, [params]);
+
+  if (!id) {
+    return <div>Yükleniyor...</div>;
+  }
+
+  return (
+    <BookingDetailScreen id={id} onNavigate={(path) => router.push(path)} />
+  );
 }

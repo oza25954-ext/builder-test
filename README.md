@@ -145,8 +145,9 @@ Production'da çalışırken kullanılan paketler:
 ```json
 // ✅ Final Applications (apps/*)
 "dependencies": {
-  "react": "19.2.0",
-  "next": "16.0.5",
+  "next": "^16.0.7",
+  "react": "^19.2.1",
+  "react-dom": "^19.2.1"
   "@pegasus/design-system": "workspace:*"
 }
 

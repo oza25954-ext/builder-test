@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import type { ComponentType, ReactNode } from "react";
 
 import {
   Button,
@@ -13,7 +11,9 @@ import {
 
 import type { Booking } from "../../models/Booking";
 
-type BookingCardProps = Booking;
+type BookingCardProps = Booking & {
+  LinkComponent?: ComponentType<{ href: string; children: ReactNode }>;
+};
 
 export const BookingCard = ({
   id,
@@ -22,6 +22,7 @@ export const BookingCard = ({
   destination,
   date,
   status,
+  LinkComponent,
 }: BookingCardProps) => {
   const getStatusColor = (): "success" | "warning" | "error" | "default" => {
     switch (status) {
@@ -75,14 +76,28 @@ export const BookingCard = ({
         <Typography variant="body2" color="text.secondary" mb={2}>
           Tarih: {date}
         </Typography>
-        <Button
-          variant="outlined"
-          size="small"
-          component={Link}
-          href={`/booking/${id}`}
-        >
-          Detayları Gör
-        </Button>
+        {LinkComponent ? (
+          <Button
+            variant="outlined"
+            size="small"
+            component={LinkComponent}
+            href={`/booking/${id}`}
+          >
+            Detayları Gör
+          </Button>
+        ) : (
+          <Button
+            variant="outlined"
+            size="small"
+            onClick={() => {
+              if (typeof window !== "undefined") {
+                window.location.href = `/booking/${id}`;
+              }
+            }}
+          >
+            Detayları Gör
+          </Button>
+        )}
       </CardContent>
     </Card>
   );

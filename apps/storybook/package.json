@@ -5,16 +5,18 @@
   "description": "Pegasus Design System Storybook",
   "scripts": {
     "dev": "storybook dev -p 6006",
+    "dev:app": "next dev --port 4001",
     "build": "storybook build",
+    "build:app": "next build",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "clean": "rm -rf storybook-static .turbo node_modules"
   },
   "dependencies": {
     "@pegasus/design-system": "workspace:*",
-    "next": "16.0.7",
-    "react": "19.2.1",
-    "react-dom": "19.2.1"
+    "next": "^16.0.7",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
   },
   "devDependencies": {
     "@pegasus/eslint-config": "workspace:*",
@@ -22,7 +24,7 @@
     "@storybook/addon-themes": "^10.1.4",
     "@storybook/nextjs-vite": "^10.1.4",
     "eslint-plugin-storybook": "^10.1.4",
-    "storybook": "10.1.4",
+    "storybook": "^10.1.4",
     "vite": "^7.2.6"
   }
 }

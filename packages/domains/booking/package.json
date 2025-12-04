@@ -26,7 +26,6 @@
     "@pegasus/design-system": "workspace:*"
   },
   "peerDependencies": {
-    "next": "^16.0.6",
     "react": "^19.2.1",
     "react-dom": "^19.2.1"
   },

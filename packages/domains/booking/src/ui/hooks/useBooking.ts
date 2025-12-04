@@ -1,5 +1,3 @@
-"use client";
-
 import { useGetBookingsQuery } from "../../api/bookingApi";
 
 /**
