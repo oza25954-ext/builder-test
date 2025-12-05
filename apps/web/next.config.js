@@ -1,3 +1,4 @@
+/* eslint-env node */
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   transpilePackages: [
@@ -5,6 +6,6 @@ const nextConfig = {
     "@pegasus/domain-booking",
     "@pegasus/domain-profile",
   ],
+  ...(process.env.NEXTJS_STANDALONE === "true" && { output: "standalone" }),
 };
-
 export default nextConfig;

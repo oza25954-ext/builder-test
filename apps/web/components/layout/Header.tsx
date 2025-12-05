@@ -67,6 +67,22 @@ const LogoImage = styled(Box)({
   },
 });
 
+const NextBadge = styled(Box)(({ theme }) => ({
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  padding: theme.spacing(0.25, 0.75),
+  backgroundColor: theme.palette.mode === "dark" ? "#000000" : "#000000",
+  color: "#ffffff",
+  borderRadius: "4px",
+  fontSize: "10px",
+  fontWeight: 600,
+  letterSpacing: "0.5px",
+  marginLeft: theme.spacing(0.5),
+  lineHeight: 1,
+  height: "18px",
+}));
+
 const RightSection = styled(Box)(({ theme }) => ({
   display: "flex",
   alignItems: "center",
@@ -121,15 +137,18 @@ export const Header = ({
 
   const renderLogo = () => {
     const logoElement = (
-      <LogoImage onClick={onLogoClick}>
-        <Image
-          src="/logo-pegasus.svg"
-          alt="Pegasus Airlines"
-          width={120}
-          height={24}
-          style={{ height: "24px", width: "auto", objectFit: "contain" }}
-        />
-      </LogoImage>
+      <Box sx={{ display: "flex", alignItems: "center" }}>
+        <LogoImage onClick={onLogoClick}>
+          <Image
+            src="/logo-pegasus.svg"
+            alt="Pegasus Airlines"
+            width={120}
+            height={24}
+            style={{ height: "24px", width: "auto", objectFit: "contain" }}
+          />
+        </LogoImage>
+        <NextBadge>Next</NextBadge>
+      </Box>
     );
 
     // If logoUrl is provided, wrap with Link, otherwise use onClick handler
