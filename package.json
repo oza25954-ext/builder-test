@@ -12,7 +12,10 @@
     "storybook": "turbo run storybook",
     "build-storybook": "turbo run build-storybook",
     "clean": "turbo run clean && rm -rf node_modules .turbo",
-    "prepare": "husky"
+    "prepare": "husky",
+    "ncu:check": "ncu --workspaces --root",
+    "ncu:update": "ncu --workspaces --root --upgrade",
+    "ncu:interactive": "ncu --workspaces --root --interactive"
   },
   "devDependencies": {
     "@types/node": "24.10.1",
@@ -21,8 +24,9 @@
     "eslint": "^9.39.1",
     "husky": "^9.1.7",
     "lint-staged": "^16.2.7",
+    "npm-check-updates": "^19.1.2",
     "prettier": "^3.7.4",
-    "turbo": "^2.6.2",
+    "turbo": "^2.6.3",
     "typescript": "5.9.3"
   },
   "packageManager": "pnpm@10.24.0",
