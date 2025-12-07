@@ -8,13 +8,23 @@ RUN corepack enable && corepack prepare pnpm@10.24.0 --activate
 FROM base AS deps
 WORKDIR /app
 
-# Copy package files and workspace structure
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+# Copy lock file first for better caching
+# If lock file doesn't change, Docker will use cache for the install step
+COPY pnpm-lock.yaml ./
+
+# Copy package files (package.json files are needed for install)
+COPY package.json pnpm-workspace.yaml ./
 COPY apps/web/package.json ./apps/web/
+
+# Copy packages directory (needed for monorepo dependency resolution)
+# This includes all package.json files in packages and subdirectories
 COPY packages ./packages
 
-# Install dependencies (without frozen-lockfile to allow lockfile updates if needed)
-RUN pnpm install --no-frozen-lockfile
+# Install dependencies
+# Using frozen-lockfile for reproducible builds and better cache usage
+# Docker cache will be used if pnpm-lock.yaml hasn't changed
+# This layer will be cached unless lock file or package.json files change
+RUN pnpm install --frozen-lockfile
 
 # Builder stage
 FROM base AS builder
