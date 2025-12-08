@@ -16,7 +16,9 @@
     "ncu:check": "ncu --workspaces --root",
     "ncu:update": "ncu --workspaces --root --upgrade",
     "ncu:interactive": "ncu --workspaces --root --interactive",
-    "docker": "docker-compose -f docker/docker-compose.yml up --build"
+    "docker": "docker-compose -f docker/next/docker-compose.yml up --build",
+    "docker:legacy": "docker-compose -f docker/legacy/docker-compose.yml up --build",
+    "docker:hybrid": "docker-compose -f docker/hybrid/docker-compose.yml up --build"
   },
   "devDependencies": {
     "@types/node": "24.10.1",

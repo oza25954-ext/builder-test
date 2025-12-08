@@ -40,8 +40,10 @@ COPY . .
 
 # Build arguments
 ARG NEXT_PUBLIC_API_URL
+ARG HYBRID_MODE
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 ENV NODE_ENV=production
+ENV HYBRID_MODE=$HYBRID_MODE
 
 # Build the application
 RUN NEXTJS_STANDALONE=true pnpm build --filter=@pegasus/web 

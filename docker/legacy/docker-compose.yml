@@ -1,0 +1,12 @@
+services:
+  web:
+    platform: linux/amd64
+    build:
+      context: /Users/macstudio/Projects/pegasus-web
+      dockerfile: /Users/macstudio/Projects/pegasus-web-next/docker/legacy/Dockerfile
+      args:
+        - BUILD_ENV=${BUILD_ENV:-local}
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
