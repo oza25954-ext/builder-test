@@ -22,4 +22,4 @@ CI workflow şu kontrolleri yapar:
 Workflow'lar self-hosted runner üzerinde çalışır:
 
 - Etiketler: `self-hosted`, `Linux`, `X64`
-- Gereksinimler: Node.js 22, pnpm 10.24.0
+- Gereksinimler: Node.js 22, pnpm 10.25.0
