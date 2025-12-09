@@ -26,8 +26,9 @@ RUN echo "=== Creating Nexus registry .npmrc ===" && \
     echo "//nexus.commencis.com/repository/npm-group/:always-auth=true" >> /root/.npmrc
 
 # Install dependencies with cache mount for faster subsequent builds
-# Using BuildKit cache mount to persist npm cache between builds
+# Using BuildKit cache mount to persist npm cache and node_modules between builds
 RUN --mount=type=cache,target=/root/.npm \
+    --mount=type=cache,target=/app/node_modules \
     echo "=== Starting npm install (skipping scripts) ===" && \
     npm install --legacy-peer-deps --no-audit --no-fund --ignore-scripts --prefer-offline && \
     echo "=== Rebuilding node-sass ===" && \
@@ -51,13 +52,17 @@ ENV API_URL=${API_URL}
 
 # Build the application only if dist doesn't exist or FORCE_BUILD is true
 # Optimized build flags: --no-source-map (faster), --progress (show progress), --bail (stop on error)
-RUN if [ -d "dist" ] && [ -n "$(ls -A dist 2>/dev/null)" ] && [ "$FORCE_BUILD" != "true" ]; then \
+# Using BuildKit cache mount for webpack cache to speed up subsequent builds
+RUN --mount=type=cache,target=/app/.webpack-cache \
+    if [ -d "dist" ] && [ -n "$(ls -A dist 2>/dev/null)" ] && [ "$FORCE_BUILD" != "true" ]; then \
         echo "=== Using cached dist folder, skipping build ===" && \
         ls -la dist/ | head -10; \
     else \
         echo "=== Building application (FORCE_BUILD=$FORCE_BUILD) ===" && \
         npm run clean && \
         NODE_OPTIONS="--max-old-space-size=4096" \
+        WEBPACK_CACHE_DIR=/app/.webpack-cache \
+        UV_THREADPOOL_SIZE=$(nproc) \
         npx webpack -p --env=${BUILD_ENV} --no-source-map --progress --bail 2>&1 | tee /tmp/build.log || (cat /tmp/build.log && exit 1); \
     fi
 
