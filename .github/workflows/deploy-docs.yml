@@ -21,14 +21,10 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
-env:
-  PNPM_VERSION: 10.25.0
-  NODE_VERSION: 22
-
 jobs:
   build-and-deploy:
     name: Build and Deploy Docs
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64]
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -37,12 +33,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ inputs.branch }}
-
-      - name: Setup Node.js and pnpm
-        uses: ./.github/actions/setup-node-pnpm
-        with:
-          pnpm-version: ${{ env.PNPM_VERSION }}
-          node-version: ${{ env.NODE_VERSION }}
 
       - name: Setup Ruby for Jekyll
         uses: ruby/setup-ruby@v1
@@ -53,14 +43,11 @@ jobs:
 
       - name: Install Jekyll dependencies
         working-directory: docs
-        run: |
-          gem install bundler
-          bundle install --jobs 4 --retry 3
+        run: bundle install --jobs 4 --retry 3
 
       - name: Build Jekyll site
         working-directory: docs
-        run: |
-          bundle exec jekyll build --destination ../_site --verbose
+        run: bundle exec jekyll build --destination ../_site
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
