@@ -198,10 +198,10 @@ describe("Component", () => {
   it("handles user interaction", async () => {
     const handleClick = vi.fn();
     render(<Component onClick={handleClick} />);
-    
+
     const button = screen.getByRole("button");
     await userEvent.click(button);
-    
+
     expect(handleClick).toHaveBeenCalledTimes(1);
   });
 });

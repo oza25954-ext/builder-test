@@ -205,10 +205,10 @@ describe("Button", () => {
   it("handles click events", async () => {
     const handleClick = vi.fn();
     render(<Button onClick={handleClick}>Click me</Button>);
-    
+
     const button = screen.getByRole("button", { name: /click me/i });
     await userEvent.click(button);
-    
+
     expect(handleClick).toHaveBeenCalledTimes(1);
   });
 });
@@ -324,36 +324,40 @@ vi.mock("@pegasus/domain-booking", () => ({
 ### Best Practices
 
 1. **Test İsimlendirme**: Açıklayıcı test isimleri kullanın
+
    ```tsx
    it("should display error message when API call fails", () => {});
    ```
 
 2. **Arrange-Act-Assert Pattern**: Test yapısını net tutun
+
    ```tsx
    it("handles form submission", () => {
      // Arrange
      render(<Form />);
      const input = screen.getByLabelText(/email/i);
-     
+
      // Act
      fireEvent.change(input, { target: { value: "test@example.com" } });
      fireEvent.click(screen.getByRole("button", { name: /submit/i }));
-     
+
      // Assert
      expect(screen.getByText(/success/i)).toBeInTheDocument();
    });
    ```
 
 3. **User-Centric Testing**: Kullanıcı davranışını test edin
+
    ```tsx
    // ✅ DO: Kullanıcı ne görür/yapar?
    expect(screen.getByRole("button", { name: /submit/i })).toBeEnabled();
-   
+
    // ❌ DON'T: Implementation detayları
    expect(component.state.isLoading).toBe(false);
    ```
 
 4. **Async Operations**: `waitFor` ve `findBy` kullanın
+
    ```tsx
    it("loads data asynchronously", async () => {
      render(<DataComponent />);
@@ -377,6 +381,7 @@ Coverage raporu `coverage/` klasöründe oluşturulur. CI/CD pipeline'ında otom
 ### CI/CD Integration
 
 Testler CI pipeline'ında otomatik çalıştırılır:
+
 - Her push/PR'da tüm testler çalışır
 - Test başarısız olursa pipeline durur
 - Coverage raporu oluşturulur (opsiyonel)
