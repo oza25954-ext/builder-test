@@ -15,6 +15,7 @@ build
 
 # Build outputs
 dist/
+_site/
 
 # Storybook
 storybook-static
