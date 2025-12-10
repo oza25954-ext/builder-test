@@ -314,6 +314,7 @@ For detailed framework reference, see:
 - React Testing Library: `.ai/llms/react-testing-library.txt`
 - pnpm: `.ai/llms/pnpm.txt`
 - Redux Toolkit: `.ai/llms/redux-toolkit.txt`
+- Zustand: `.ai/llms/zustand.txt`
 - Storybook: `.ai/llms/storybook.txt`
 - TypeScript: `.ai/llms/typescript.txt`
 - Vitest: `.ai/llms/vitest.txt`
