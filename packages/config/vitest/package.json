@@ -1,0 +1,59 @@
+{
+  "name": "@pegasus/vitest-config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared Vitest configuration for Pegasus monorepo",
+  "main": "./vitest.config.ts",
+  "types": "./vitest.config.ts",
+  "exports": {
+    ".": {
+      "types": "./vitest.config.ts",
+      "default": "./vitest.config.ts"
+    },
+    "./base": {
+      "types": "./base.config.ts",
+      "default": "./base.config.ts"
+    },
+    "./react": {
+      "types": "./react.config.ts",
+      "default": "./react.config.ts"
+    },
+    "./nextjs": {
+      "types": "./nextjs.config.ts",
+      "default": "./nextjs.config.ts"
+    },
+    "./setup": {
+      "types": "./setup.tsx",
+      "default": "./setup.tsx"
+    }
+  },
+  "files": [
+    "*.ts",
+    "*.tsx",
+    "*.d.ts",
+    "package.json",
+    "README.md"
+  ],
+  "types": "./vitest.d.ts",
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "check-types": "tsc --noEmit",
+    "clean": "rm -rf .turbo node_modules"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.1.2",
+    "happy-dom": "^20.0.11",
+    "vitest": "^4.0.15"
+  },
+  "peerDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.0",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  },
+  "devDependencies": {
+    "@pegasus/eslint-config": "workspace:*",
+    "@pegasus/typescript-config": "workspace:*"
+  }
+}

@@ -19,6 +19,10 @@
   "scripts": {
     "lint": "eslint . --max-warnings 0",
     "check-types": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest run --coverage",
     "clean": "rm -rf .turbo node_modules"
   },
   "dependencies": {
@@ -31,6 +35,7 @@
   },
   "devDependencies": {
     "@pegasus/eslint-config": "workspace:*",
-    "@pegasus/typescript-config": "workspace:*"
+    "@pegasus/typescript-config": "workspace:*",
+    "@pegasus/vitest-config": "workspace:*"
   }
 }

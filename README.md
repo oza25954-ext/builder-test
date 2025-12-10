@@ -88,6 +88,10 @@ pnpm lint             # ESLint
 pnpm check-types      # TypeScript kontrolü
 pnpm format           # Prettier formatla
 pnpm storybook        # Storybook (http://localhost:6006)
+pnpm test             # Tüm testleri çalıştır
+pnpm test:watch       # Testleri watch mode'da çalıştır
+pnpm test:ui          # Vitest UI'ı aç
+pnpm test:coverage    # Coverage raporu oluştur
 ```
 
 ## 🔒 Kod Kalitesi
@@ -131,6 +135,81 @@ pnpm storybook
 ```
 
 http://localhost:6006
+
+## 🧪 Testing
+
+Proje **Vitest** ve **React Testing Library** kullanmaktadır.
+
+### Test Komutları
+
+```bash
+# Tüm testleri çalıştır
+pnpm test
+
+# Watch mode (geliştirme için)
+pnpm test:watch
+
+# Vitest UI (interaktif test arayüzü)
+pnpm test:ui
+
+# Coverage raporu
+pnpm test:coverage
+```
+
+### Test Dosyaları
+
+Test dosyaları `*.test.tsx` veya `*.spec.tsx` formatında olmalıdır:
+
+```
+packages/design-system/src/components/button/Button.test.tsx
+apps/web/components/layout/Header.test.tsx
+```
+
+### Test Yazma
+
+**Design System bileşenleri için:**
+
+```tsx
+import { describe, it, expect } from "vitest";
+import { render, screen } from "../../test-utils"; // Theme provider ile
+import { Button } from "./Button";
+
+describe("Button", () => {
+  it("renders button with text", () => {
+    render(<Button>Click me</Button>);
+    expect(
+      screen.getByRole("button", { name: /click me/i })
+    ).toBeInTheDocument();
+  });
+});
+```
+
+**Diğer bileşenler için:**
+
+```tsx
+import { describe, it, expect } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { MyComponent } from "./MyComponent";
+
+describe("MyComponent", () => {
+  it("renders correctly", () => {
+    render(<MyComponent />);
+    expect(screen.getByText("Hello")).toBeInTheDocument();
+  });
+});
+```
+
+### Test Utilities
+
+Design System paketinde `test-utils.tsx` dosyası MUI Theme Provider'ı içerir. MUI bileşenlerini test ederken bu utility'yi kullanın:
+
+```tsx
+import { render, screen } from "@pegasus/design-system/src/test-utils";
+```
+
+### Mock'lar
+
+Next.js router ve navigation mock'ları `vitest.setup.ts` dosyasında otomatik olarak yapılandırılmıştır.
 
 ## 📦 Dependency Yönetimi
 

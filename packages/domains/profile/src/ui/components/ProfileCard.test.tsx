@@ -1,0 +1,60 @@
+import { describe, it, expect } from "vitest";
+import { screen } from "@testing-library/react";
+import { ProfileCard } from "./ProfileCard";
+import { render as renderWithTheme } from "@pegasus/design-system/src/test-utils";
+
+describe("ProfileCard", () => {
+  const mockProfile = {
+    id: "1",
+    firstName: "John",
+    lastName: "Doe",
+    email: "john.doe@example.com",
+    phone: "+90 555 123 4567",
+    avatar: null,
+  };
+
+  it("renders profile information", () => {
+    renderWithTheme(<ProfileCard profile={mockProfile} />);
+    expect(screen.getByText("John Doe")).toBeInTheDocument();
+    expect(screen.getByText("john.doe@example.com")).toBeInTheDocument();
+    expect(screen.getByText("+90 555 123 4567")).toBeInTheDocument();
+  });
+
+  it("renders avatar with initials when avatar is not provided", () => {
+    renderWithTheme(<ProfileCard profile={mockProfile} />);
+    const avatar = screen.getByText("JD");
+    expect(avatar).toBeInTheDocument();
+  });
+
+  it("renders avatar with image when avatar is provided", () => {
+    const profileWithAvatar = {
+      ...mockProfile,
+      avatar: "https://example.com/avatar.jpg",
+    };
+    renderWithTheme(<ProfileCard profile={profileWithAvatar} />);
+    // Avatar component renders an img element when src is provided
+    const avatar = screen.getByRole("img", { hidden: true });
+    expect(avatar).toHaveAttribute("src", "https://example.com/avatar.jpg");
+  });
+
+  it("renders profile without phone number", () => {
+    const profileWithoutPhone = {
+      ...mockProfile,
+      phone: undefined,
+    };
+    renderWithTheme(<ProfileCard profile={profileWithoutPhone} />);
+    expect(screen.getByText("John Doe")).toBeInTheDocument();
+    expect(screen.getByText("john.doe@example.com")).toBeInTheDocument();
+    expect(screen.queryByText(/\+90 555/i)).not.toBeInTheDocument();
+  });
+
+  it("displays correct initials from first and last name", () => {
+    const profile = {
+      ...mockProfile,
+      firstName: "Jane",
+      lastName: "Smith",
+    };
+    renderWithTheme(<ProfileCard profile={profile} />);
+    expect(screen.getByText("JS")).toBeInTheDocument();
+  });
+});

@@ -1,4 +1,5 @@
 import { nextJsConfig } from "@pegasus/eslint-config/next-js";
+import { testConfig } from "@pegasus/eslint-config/react-testing";
 
 /** @type {import("eslint").Linter.Config[]} */
 export default [
@@ -20,4 +21,6 @@ export default [
       ],
     },
   },
+  // Override for test files
+  testConfig,
 ];

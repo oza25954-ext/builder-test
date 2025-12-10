@@ -25,6 +25,18 @@
         "src/**/*.stories.@(js|jsx|mjs|ts|tsx)"
       ],
       "outputs": ["storybook-static/**"]
+    },
+    "test": {
+      "env": ["NODE_ENV"],
+      "outputs": ["coverage/**"]
+    },
+    "test:watch": {
+      "cache": false,
+      "persistent": true
+    },
+    "test:coverage": {
+      "env": ["NODE_ENV"],
+      "outputs": ["coverage/**"]
     }
   }
 }
