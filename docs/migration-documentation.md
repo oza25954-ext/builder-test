@@ -1,4 +1,11 @@
+---
+layout: default
+title: Migration Documentation
+---
+
 # Pegasus Web Migration Strategy & Technical Documentation
+
+[← Ana Sayfa](./index.html) | [Mimari](./architecture.html) | [Implementation Plan](./implementation-plan.html)
 
 ## Executive Summary
 
@@ -992,3 +999,7 @@ NODE_ENV=production pnpm build
 **Last Updated**: December 2025  
 **Next Review**: March 2026  
 **Document Owner**: Development Team Lead
+
+---
+
+[← Ana Sayfa](./index.html) | [Mimari](./architecture.html) | [Implementation Plan](./implementation-plan.html)

@@ -105,7 +105,24 @@ Her push/PR'da GitHub Actions çalışır:
 
 ## 📚 Dökümanlar
 
-- [Mimari Detayları](./architecture.html)
+### Başlangıç
+
+- [Getting Started](./getting-started.html) - Kurulum, komutlar ve ilk adımlar
+
+### Geliştirme
+
+- [Development Guide](./development.html) - Geliştirme rehberi, kod kalitesi, Storybook
+- [Testing Guide](./testing.html) - Test yazma rehberi ve best practices
+- [Dependency Management](./dependencies.html) - Dependency yönetimi ve kuralları
+
+### Mimari
+
+- [Architecture](./architecture.html) - Mimari detayları ve Domain-Driven Design
+- [Migration Documentation](./migration-documentation.html) - Kapsamlı migration stratejisi ve teknik dokümantasyon
+- [Implementation Plan](./implementation-plan.html) - Detaylı implementasyon planı ve adım adım rehber
+
+### Dış Bağlantılar
+
 - [GitHub Repository](https://flypgs.ghe.com/PGS/pegasus-web-next)
 
 ## 📦 Dependency Yönetimi
