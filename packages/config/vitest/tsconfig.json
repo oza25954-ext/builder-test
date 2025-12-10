@@ -1,0 +1,7 @@
+{
+  "extends": "@pegasus/typescript-config/base.json",
+  "include": ["**/*.ts", "**/*.tsx"],
+  "compilerOptions": {
+    "jsx": "react-jsx"
+  }
+}

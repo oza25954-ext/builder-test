@@ -6,5 +6,8 @@
     "next-env.d.ts",
     "next.config.js",
     ".next/types/**/*.ts"
-  ]
+  ],
+  "compilerOptions": {
+    "types": ["vitest/globals", "@testing-library/jest-dom"]
+  }
 }

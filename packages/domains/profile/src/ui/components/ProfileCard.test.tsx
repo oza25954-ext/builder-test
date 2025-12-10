@@ -2,15 +2,15 @@ import { describe, it, expect } from "vitest";
 import { screen } from "@testing-library/react";
 import { ProfileCard } from "./ProfileCard";
 import { render as renderWithTheme } from "@pegasus/design-system/src/test-utils";
+import type { UserProfile } from "../../models/UserProfile";
 
 describe("ProfileCard", () => {
-  const mockProfile = {
+  const mockProfile: UserProfile = {
     id: "1",
     firstName: "John",
     lastName: "Doe",
     email: "john.doe@example.com",
     phone: "+90 555 123 4567",
-    avatar: null,
   };
 
   it("renders profile information", () => {
@@ -38,7 +38,7 @@ describe("ProfileCard", () => {
   });
 
   it("renders profile without phone number", () => {
-    const profileWithoutPhone = {
+    const profileWithoutPhone: UserProfile = {
       ...mockProfile,
       phone: undefined,
     };
@@ -49,7 +49,7 @@ describe("ProfileCard", () => {
   });
 
   it("displays correct initials from first and last name", () => {
-    const profile = {
+    const profile: UserProfile = {
       ...mockProfile,
       firstName: "Jane",
       lastName: "Smith",
