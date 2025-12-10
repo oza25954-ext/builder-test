@@ -15,51 +15,52 @@ env:
   NODE_VERSION: 22
 
 jobs:
-  ci:
-    name: CI Pipeline
+  quality-checks:
+    name: ${{ matrix.check }}
     runs-on: [self-hosted, Linux, X64]
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [lint, type-check, test, security-audit]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+      - name: Setup Node.js and pnpm
+        uses: ./.github/actions/setup-node-pnpm
         with:
-          version: ${{ env.PNPM_VERSION }}
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
+          pnpm-version: ${{ env.PNPM_VERSION }}
           node-version: ${{ env.NODE_VERSION }}
-          cache: pnpm
 
-      - name: Determine pnpm store path
-        id: pnpm-store
-        run: echo "PNPM_STORE_PATH=$(pnpm store path --silent)" >> "$GITHUB_ENV"
-
-      - name: Restore pnpm cache
-        id: pnpm-cache
-        uses: actions/cache@v4
-        with:
-          path: |
-            ${{ env.PNPM_STORE_PATH }}
-            node_modules
-            apps/*/node_modules
-            packages/*/node_modules
-          key: pnpm-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: pnpm-${{ runner.os }}-
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile --prefer-offline
-
-      - name: Run security audit
-        run: pnpm audit
-
-      - name: Run lint
+      - name: Run ${{ matrix.check }}
+        if: matrix.check == 'lint'
         run: pnpm lint
 
-      - name: Run type check
+      - name: Run ${{ matrix.check }}
+        if: matrix.check == 'type-check'
         run: pnpm check-types
+
+      - name: Run ${{ matrix.check }}
+        if: matrix.check == 'test'
+        run: pnpm test
+
+      - name: Run ${{ matrix.check }}
+        if: matrix.check == 'security-audit'
+        run: pnpm audit
+
+  build:
+    name: Build
+    runs-on: [self-hosted, Linux, X64]
+    needs: quality-checks
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js and pnpm
+        uses: ./.github/actions/setup-node-pnpm
+        with:
+          pnpm-version: ${{ env.PNPM_VERSION }}
+          node-version: ${{ env.NODE_VERSION }}
 
       - name: Restore Next.js cache
         uses: actions/cache@v4
@@ -70,7 +71,6 @@ jobs:
 
       - name: Build project
         run: pnpm build
-
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
