@@ -24,7 +24,7 @@ concurrency:
 jobs:
   build-and-deploy:
     name: Build and Deploy Docs
-    runs-on: [self-hosted, Linux, X64]
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
