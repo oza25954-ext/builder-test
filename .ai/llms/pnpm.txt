@@ -1,0 +1,422 @@
+# pnpm
+
+pnpm is a fast and disk space efficient package manager for JavaScript and Node.js projects. It uses content-addressable storage and symlinked node_modules structure to save disk space and improve installation speeds.
+
+## Core Commands
+
+### pnpm install
+
+Install all dependencies for a project with support for offline mode, frozen lockfiles, and workspace-aware installation.
+
+```bash
+# Basic installation
+pnpm install
+
+# Install in production mode (skip devDependencies)
+pnpm install --prod
+
+# Install with frozen lockfile (CI mode)
+pnpm install --frozen-lockfile
+
+# Install offline from store only
+pnpm install --offline
+
+# Update lockfile only without touching node_modules
+pnpm install --lockfile-only
+
+# Force reinstall all dependencies
+pnpm install --force
+
+# Filter installation in workspace
+pnpm install --filter @myapp/frontend
+
+# Example workflow in CI/CD
+cd /path/to/project
+pnpm install --frozen-lockfile --prefer-offline
+# Expected: All dependencies installed from lockfile without modifications
+```
+
+### pnpm add
+
+Add new dependencies to a project with support for multiple package sources and version specifications.
+
+```bash
+# Add production dependency
+pnpm add express
+
+# Add development dependency
+pnpm add -D typescript
+
+# Add optional dependency
+pnpm add -O sharp
+
+# Install specific version
+pnpm add react@18.2.0
+
+# Install from tag
+pnpm add next@canary
+
+# Install from JSR registry
+pnpm add jsr:@hono/hono@latest
+
+# Install from Git repository
+pnpm add kevva/is-positive#master
+pnpm add git+ssh://git@github.com:user/repo.git#v2.0.0
+
+# Install from local filesystem
+pnpm add ./packages/shared
+pnpm add ../my-library.tar.gz
+
+# Install from remote tarball
+pnpm add https://github.com/user/project/tarball/v1.0.0
+
+# Add to workspace root (normally disallowed)
+pnpm add lodash -w
+
+# Add with exact version pinning
+pnpm add react@18.2.0 --save-exact
+
+# Example: Setting up a new React project
+pnpm add react react-dom
+pnpm add -D @types/react @types/react-dom typescript
+pnpm add -D vite @vitejs/plugin-react
+# Expected: Dependencies added to package.json and installed in node_modules
+```
+
+### pnpm update
+
+Update dependencies to their latest versions based on specified ranges or patterns.
+
+```bash
+# Update all dependencies respecting semver ranges
+pnpm update
+
+# Update all dependencies to latest versions
+pnpm update --latest
+
+# Update specific package to latest v2
+pnpm up foo@2
+
+# Update all packages in a scope
+pnpm up "@babel/*"
+
+# Update all except specific package
+pnpm up "\!webpack"
+
+# Update in all workspace packages recursively
+pnpm update --recursive
+
+# Update only production dependencies
+pnpm update --prod
+
+# Interactive update with selection
+pnpm update --interactive
+
+# Update workspace packages to match workspace versions
+pnpm update --recursive --workspace
+
+# Example: Upgrading all testing dependencies
+pnpm update "@testing-library/*" vitest --latest
+# Expected: All testing libraries updated to latest versions, package.json ranges modified
+```
+
+### pnpm run
+
+Execute scripts defined in package.json with support for regex patterns and parallel execution in workspaces.
+
+```bash
+# Run single script
+pnpm run build
+
+# Shorthand for non-conflicting script names
+pnpm build
+
+# Run with arguments passed to script
+pnpm run test -- --coverage --watch
+
+# Run all scripts matching pattern
+pnpm run "/^test:.*/"
+
+# Run script in all workspace packages
+pnpm run --recursive build
+
+# Run scripts in parallel (ignore topology)
+pnpm run --parallel dev
+
+# Run with streaming output
+pnpm run --recursive --stream build
+
+# Run with aggregated output for CI
+pnpm run -r --parallel --aggregate-output test
+
+# Resume from specific package in workspace
+pnpm run --recursive build --resume-from @myapp/api
+
+# Generate execution report
+pnpm run -r test --report-summary
+
+# Example package.json scripts:
+# {
+#   "scripts": {
+#     "dev": "vite",
+#     "build": "tsc && vite build",
+#     "test": "vitest",
+#     "test:unit": "vitest run src/",
+#     "test:e2e": "playwright test"
+#   }
+# }
+
+# Example: Running all tests in a monorepo
+pnpm run --recursive --parallel "/^test:.*/" --aggregate-output
+# Expected: All test scripts across workspace packages run in parallel with organized output
+```
+
+### pnpm publish
+
+Publish packages to npm registry with support for workspace publishing and provenance.
+
+```bash
+# Publish current package
+pnpm publish
+
+# Publish with specific tag
+pnpm publish --tag next
+
+# Publish as public package
+pnpm publish --access public
+
+# Publish all workspace packages with new versions
+pnpm publish --recursive
+
+# Dry run to test publishing
+pnpm publish --dry-run
+
+# Publish without git checks
+pnpm publish --no-git-checks
+
+# Publish with 2FA one-time password
+pnpm publish --otp 123456
+
+# Publish with provenance from CI
+pnpm publish --provenance
+
+# Generate publish summary report
+pnpm publish -r --report-summary
+
+# Filter specific packages to publish
+pnpm publish --filter "./packages/core"
+
+# Example pnpm-workspace.yaml configuration:
+# gitChecks: false
+# publishBranch: production
+
+# Example: Publishing monorepo packages
+cd /workspace/root
+pnpm publish --recursive --access public --tag latest
+# Expected: All packages with unpublished versions are published to registry
+# Output example in pnpm-publish-summary.json:
+# {
+#   "publishedPackages": [
+#     {"name": "@myapp/core", "version": "2.0.0"},
+#     {"name": "@myapp/utils", "version": "1.5.3"}
+#   ]
+# }
+```
+
+## Workspace Management
+
+### pnpm-workspace.yaml
+
+Define monorepo workspace structure with package patterns and catalogs for shared dependency versions.
+
+```yaml
+# pnpm-workspace.yaml - Basic workspace configuration
+packages:
+  # Include specific package
+  - 'my-app'
+
+  # All packages in direct subdirectories
+  - 'packages/*'
+
+  # All packages in nested subdirectories
+  - 'apps/**'
+  - 'components/**'
+
+  # Exclude patterns
+  - '!**/test/**'
+  - '!**/__fixtures__/**'
+
+# Define catalogs for consistent dependency versions
+catalog:
+  # Default catalog
+  react: ^18.2.0
+  typescript: ^5.0.0
+  vite: ^5.0.0
+
+catalogs:
+  # Named catalogs for different dependency sets
+  react18:
+    react: ^18.2.0
+    react-dom: ^18.2.0
+    '@types/react': ^18.0.0
+
+  react17:
+    react: ^17.0.2
+    react-dom: ^17.0.2
+    '@types/react': ^17.0.0
+
+  testing:
+    vitest: ^1.0.0
+    '@testing-library/react': ^14.0.0
+    '@testing-library/jest-dom': ^6.0.0
+
+# Git and publishing configuration
+gitChecks: true
+publishBranch: main
+
+# Example project structure:
+# workspace-root/
+# ├── pnpm-workspace.yaml
+# ├── package.json
+# ├── packages/
+# │   ├── core/
+# │   │   └── package.json
+# │   ├── utils/
+# │   │   └── package.json
+# ├── apps/
+# │   ├── web/
+# │   │   └── package.json
+# │   └── mobile/
+# │       └── package.json
+```
+
+### Workspace Protocol
+
+Use workspace protocol to link and manage dependencies between packages in a monorepo.
+
+```json
+// packages/web/package.json
+{
+  "name": "@myapp/web",
+  "version": "1.0.0",
+  "dependencies": {
+    // Link to workspace package with any version
+    "@myapp/core": "workspace:*",
+
+    // Link to workspace package with version range
+    "@myapp/utils": "workspace:^1.0.0",
+
+    // Link to workspace package by relative path
+    "@myapp/shared": "workspace:../shared",
+
+    // Alias workspace package
+    "core-lib": "workspace:@myapp/core@*",
+
+    // Regular npm dependencies
+    "react": "catalog:react18",
+    "lodash": "^4.17.21"
+  }
+}
+```
+
+```bash
+# Installing workspace dependencies
+cd packages/web
+pnpm install
+
+# Add workspace dependency
+pnpm add @myapp/core --workspace
+
+# Update all workspace dependencies
+pnpm update --recursive --workspace
+
+# Example: Before publishing, workspace protocols are replaced
+# Input package.json:
+# {
+#   "dependencies": {
+#     "@myapp/core": "workspace:*"
+#   }
+# }
+#
+# After pnpm publish (if @myapp/core is version 2.1.0):
+# {
+#   "dependencies": {
+#     "@myapp/core": "2.1.0"
+#   }
+# }
+```
+
+## Installation Methods
+
+### Standalone Installation
+
+```bash
+# Windows (PowerShell)
+Invoke-WebRequest https://get.pnpm.io/install.ps1 -UseBasicParsing | Invoke-Expression
+
+# POSIX systems (Linux, macOS)
+curl -fsSL https://get.pnpm.io/install.sh | sh -
+
+# Or with wget
+wget -qO- https://get.pnpm.io/install.sh | sh -
+
+# Install specific version
+curl -fsSL https://get.pnpm.io/install.sh | env PNPM_VERSION=9.5.0 sh -
+
+# Verify installation
+pnpm --version
+# Expected: 10.18.2 (or installed version)
+```
+
+### Corepack Installation
+
+```bash
+# Update Corepack first
+npm install --global corepack@latest
+
+# Enable pnpm in Corepack
+corepack enable pnpm
+
+# Pin pnpm version in project
+cd /path/to/project
+corepack use pnpm@latest-10
+
+# This adds to package.json:
+# {
+#   "packageManager": "pnpm@10.18.2"
+# }
+
+# Corepack will automatically use the pinned version
+pnpm install
+# Expected: Corepack downloads and uses pnpm@10.18.2 for this project
+
+# Update pnpm version project-wide
+corepack use pnpm@10.20.0
+pnpm install
+```
+
+## Best Practices
+
+### Monorepo Management
+- Use `pnpm-workspace.yaml` to define workspace packages
+- Use `workspace:*` protocol for inter-package dependencies
+- Use catalogs for consistent dependency versions
+
+### CI/CD Integration
+- Use `--frozen-lockfile` to prevent lockfile modifications
+- Use `--prefer-offline` for faster installations
+- Cache pnpm store for faster subsequent runs
+
+### Performance
+- Use content-addressable storage for disk space efficiency
+- Use hard links and symlinks for faster installations
+- Use `--filter` for selective package operations
+
+### Security
+- Run `pnpm audit` to check for vulnerabilities
+- Use `pnpm audit --fix` to automatically fix issues
+- Use `pnpm update --latest` to update dependencies
+
+## Summary
+
+pnpm is a fast, disk-efficient package manager optimized for monorepo workflows. It uses a unique node_modules structure with symlinks to save disk space and improve installation speed. Workspace support, catalogs, and the workspace protocol make it ideal for managing large-scale monorepo projects. Key advantages include faster installations, reduced disk usage, and prevention of phantom dependencies through strict node_modules structure.

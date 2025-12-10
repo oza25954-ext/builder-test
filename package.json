@@ -9,6 +9,10 @@
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
     "check-types": "turbo run check-types",
+    "test": "turbo run test",
+    "test:watch": "turbo run test -- --watch",
+    "test:ui": "turbo run test -- --ui",
+    "test:coverage": "turbo run test -- --coverage",
     "storybook": "turbo run storybook",
     "build-storybook": "turbo run build-storybook",
     "clean": "turbo run clean && rm -rf node_modules .turbo",
@@ -21,16 +25,21 @@
     "docker:hybrid": "docker-compose -f docker/hybrid/docker-compose.yml up --build"
   },
   "devDependencies": {
-    "@types/node": "24.10.2",
+    "@types/node": "25.0.0",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
     "eslint": "^9.39.1",
     "husky": "^9.1.7",
     "lint-staged": "^16.2.7",
-    "npm-check-updates": "^19.1.2",
+    "npm-check-updates": "^19.2.0",
     "prettier": "^3.7.4",
     "turbo": "^2.6.3",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.0",
+    "@vitejs/plugin-react": "^5.1.2",
+    "happy-dom": "^20.0.11",
+    "vitest": "^4.0.15"
   },
   "packageManager": "pnpm@10.25.0",
   "engines": {

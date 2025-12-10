@@ -1,0 +1,1992 @@
+### Install ESLint Packages (npm, yarn, pnpm, bun)
+
+Source: https://eslint.org/docs/latest/use/getting-started
+
+Installs the necessary ESLint packages for the project. This command should be run using your preferred package manager.
+
+```npm
+npm install --save-dev eslint@latest @eslint/js@latest
+```
+
+```yarn
+yarn add --dev eslint@latest @eslint/js@latest
+```
+
+```pnpm
+pnpm add --save-dev eslint@latest @eslint/js@latest
+```
+
+```bun
+bun add --dev eslint@latest @eslint/js@latest
+```
+
+--------------------------------
+
+### Install ESLint with a Specific Shared Config (npm, yarn, pnpm, bun)
+
+Source: https://eslint.org/docs/latest/use/getting-started
+
+Commands to initialize ESLint configuration and apply a specific shared configuration from npm, such as 'eslint-config-xo'. This simplifies setup by importing pre-defined rule sets.
+
+```bash
+npm init @eslint/config@latest -- --config eslint-config-xo
+```
+
+```bash
+yarn create @eslint/config -- --config eslint-config-xo
+```
+
+```bash
+pnpm create @eslint/config@latest -- --config eslint-config-xo
+```
+
+```bash
+bun create @eslint/config@latest -- --config eslint-config-xo
+```
+
+--------------------------------
+
+### Install and Configure ESLint (npm, yarn, pnpm, bun)
+
+Source: https://eslint.org/docs/latest/use/getting-started
+
+Commands to initialize ESLint configuration using different package managers. This step creates the necessary configuration files for ESLint.
+
+```bash
+npm init @eslint/config@latest
+```
+
+```bash
+yarn create @eslint/config
+```
+
+```bash
+pnpm create @eslint/config@latest
+```
+
+```bash
+bun create @eslint/config@latest
+```
+
+--------------------------------
+
+### Create ESLint Configuration File
+
+Source: https://eslint.org/docs/latest/use/getting-started
+
+Creates the `eslint.config.js` file, which will contain your project's ESLint configuration. This is a basic setup step.
+
+```shell
+touch eslint.config.js
+```
+
+--------------------------------
+
+### Basic ESLint Configuration (JavaScript)
+
+Source: https://eslint.org/docs/latest/use/getting-started
+
+An example of an ESLint configuration file (`eslint.config.js`) that defines rules for browser environments and includes recommended JavaScript rules. It utilizes imports from 'eslint/config', 'globals', and '@eslint/js'.
+
+```javascript
+import { defineConfig } from "eslint/config";
+import globals from "globals";
+import js from "@eslint/js";
+
+export default defineConfig([
+	{ files: ["**/*.js"], languageOptions: { globals: globals.browser } },
+	{ files: ["**/*.js"], plugins: { js }, extends: ["js/recommended"] },
+]);
+```
+
+--------------------------------
+
+### ESLint Configuration with Custom Rules (JavaScript)
+
+Source: https://eslint.org/docs/latest/use/getting-started
+
+An example ESLint configuration file (`eslint.config.js`) that extends recommended JavaScript rules and customizes specific rules like 'no-unused-vars' and 'no-undef' to be warnings. This demonstrates fine-grained control over linting.
+
+```javascript
+import { defineConfig } from "eslint/config";
+import js from "@eslint/js";
+
+export default defineConfig([
+	{ files: ["**/*.js"], plugins: { js }, extends: ["js/recommended"] },
+
+	{
+		rules: {
+			"no-unused-vars": "warn",
+			"no-undef": "warn",
+		},
+	},
+]);
+```
+
+--------------------------------
+
+### Basic ESLint Configuration
+
+Source: https://eslint.org/docs/latest/use/getting-started
+
+Defines the initial configuration for ESLint, including files to lint, plugins to use, and basic rules like 'no-unused-vars' and 'no-undef'.
+
+```javascript
+import { defineConfig } from "eslint/config";
+import js from "@eslint/js";
+
+export default defineConfig([
+	{
+		files: ["**/*.js"],
+		plugins: {
+			js,
+		},
+		extends: ["js/recommended"],
+		rules: {
+			"no-unused-vars": "warn",
+			"no-undef": "warn",
+		},
+	},
+]);
+```
+
+--------------------------------
+
+### Install ESLint JavaScript Configuration (bun)
+
+Source: https://eslint.org/docs/latest/use/configure/migration-guide
+
+Installs the ESLint JavaScript configuration package as a development dependency using the bun package manager. This package provides recommended ESLint settings for JavaScript projects.
+
+```bash
+bun add --dev @eslint/js
+```
+
+--------------------------------
+
+### Install ESLint FlatCompat Package (bun)
+
+Source: https://eslint.org/docs/latest/use/configure/migration-guide
+
+Installs the '@eslint/eslintrc' package as a development dependency using bun. This package includes the FlatCompat utility, which is used to translate eslintrc style configurations into the new flat config format.
+
+```bash
+bun add --dev @eslint/eslintrc
+```
+
+--------------------------------
+
+### Lint Code with ESLint CLI (npm, yarn, pnpm, bun)
+
+Source: https://eslint.org/docs/latest/use/getting-started
+
+Executes ESLint to lint the specified project directory or files. This command uses different prefixes depending on the package manager.
+
+```npm
+npx eslint project-dir/ file.js
+```
+
+```yarn
+yarn dlx eslint project-dir/ file.js
+```
+
+```pnpm
+pnpm dlx eslint project-dir/ file.js
+```
+
+```bun
+bunx eslint project-dir/ file.js
+```
+
+--------------------------------
+
+### Install @eslint/js for Shared Configs (pnpm)
+
+Source: https://eslint.org/docs/latest/use/configure/migration-guide
+
+Command to install the `@eslint/js` package using pnpm, enabling the use of shared ESLint configurations such as 'eslint:recommended' in flat configuration files.
+
+```bash
+pnpm add --save-dev @eslint/js
+```
+
+--------------------------------
+
+### Install @eslint/js for Shared Configs (npm)
+
+Source: https://eslint.org/docs/latest/use/configure/migration-guide
+
+Command to install the `@eslint/js` package using npm, which provides access to predefined ESLint configurations like 'eslint:recommended' and 'eslint:all' for use with flat config files.
+
+```bash
+npm install --save-dev @eslint/js
+```
+
+--------------------------------
+
+### Run ESLint on a File (npm, yarn, pnpm, bun)
+
+Source: https://eslint.org/docs/latest/use/getting-started
+
+Commands to execute ESLint on a specific JavaScript file using various package managers. This is used to lint code and identify potential issues.
+
+```bash
+npx eslint yourfile.js
+```
+
+```bash
+yarn dlx eslint yourfile.js
+```
+
+```bash
+pnpm dlx eslint yourfile.js
+```
+
+```bash
+bunx eslint yourfile.js
+```
+
+--------------------------------
+
+### Install ESLint FlatCompat Package (npm)
+
+Source: https://eslint.org/docs/latest/use/configure/migration-guide
+
+Installs the '@eslint/eslintrc' package as a development dependency using npm. This package provides the FlatCompat utility for migrating existing eslintrc configurations to the flat config format.
+
+```bash
+npm install --save-dev @eslint/eslintrc
+```
+
+--------------------------------
+
+### Install ESLint FlatCompat Package (pnpm)
+
+Source: https://eslint.org/docs/latest/use/configure/migration-guide
+
+Installs the '@eslint/eslintrc' package as a development dependency using pnpm. This package enables the use of the FlatCompat utility, which aids in migrating from eslintrc to ESLint's flat configuration.
+
+```bash
+pnpm add --save-dev @eslint/eslintrc
+```
+
+--------------------------------
+
+### Install @eslint/js for Shared Configs (yarn)
+
+Source: https://eslint.org/docs/latest/use/configure/migration-guide
+
+Command to install the `@eslint/js` package using yarn, which is necessary for importing and using predefined ESLint configurations within a flat configuration setup.
+
+```bash
+yarn add --dev @eslint/js
+```
+
+--------------------------------
+
+### Migrate ESLint Config using bun
+
+Source: https://eslint.org/docs/latest/use/configure/migration-guide
+
+Command to migrate an ESLint configuration file using bun and the @eslint/migrate-config package. This generates a starting point for an `eslint.config.js` file.
+
+```bash
+bunx @eslint/migrate-config .eslintrc.json
+```
+
+--------------------------------
+
+### ESLint Basic Configuration (.eslintrc.js)
+
+Source: https://eslint.org/docs/latest/use/configure/migration-guide
+
+An example of an ESLint configuration file using the legacy eslintrc format. It extends the built-in 'eslint:recommended' configuration and customizes the 'semi' rule to warn when semicolons are missing.
+
+```javascript
+// .eslintrc.js
+
+module.exports = {
+	// ...other config
+	extends: "eslint:recommended",
+	rules: {
+		semi: ["warn", "always"],
+	},
+	// ...other config
+};
+
+```
+
+--------------------------------
+
+### Install ESLint FlatCompat Package (yarn)
+
+Source: https://eslint.org/docs/latest/use/configure/migration-guide
+
+Installs the '@eslint/eslintrc' package as a development dependency using yarn. This package is necessary for using the FlatCompat utility to convert eslintrc configurations to the flat config format.
+
+```bash
+yarn add --dev @eslint/eslintrc
+```
+
+--------------------------------
+
+### Migrate ESLint Config using npm
+
+Source: https://eslint.org/docs/latest/use/configure/migration-guide
+
+Command to migrate an ESLint configuration file using npm and the @eslint/migrate-config package. This generates a starting point for an `eslint.config.js` file.
+
+```bash
+npx @eslint/migrate-config .eslintrc.json
+```
+
+--------------------------------
+
+### Migrate ESLint Config using pnpm
+
+Source: https://eslint.org/docs/latest/use/configure/migration-guide
+
+Command to migrate an ESLint configuration file using pnpm and the @eslint/migrate-config package. This generates a starting point for an `eslint.config.js` file.
+
+```bash
+pnpm dlx @eslint/migrate-config .eslintrc.json
+```
+
+--------------------------------
+
+### Apply ESLint Processor to Text Files (JavaScript)
+
+Source: https://eslint.org/docs/latest/extend/custom-processors
+
+This configuration applies a custom processor to all .txt files. It imports an example plugin and references its processor using the 'example/processor-name' format. Ensure the 'eslint-plugin-example' is installed and configured correctly.
+
+```javascript
+import { defineConfig } from "eslint/config";
+import example from "eslint-plugin-example";
+
+export default defineConfig([
+	{
+		files: ["**/*.txt"], // apply processor to text files
+		plugins: {
+			example,
+		},
+		processor: "example/processor-name",
+	},
+	// ... other configs
+]);
+```
+
+--------------------------------
+
+### ESLint Shareable Config with SolidJS
+
+Source: https://eslint.org/docs/latest/use/core-concepts/glossary
+
+This example demonstrates how to configure ESLint to use recommended configurations from both ESLint core and the eslint-plugin-solid. It imports necessary functions and configurations and exports a defineConfig array containing both setups. This allows for consistent linting rules tailored for SolidJS projects.
+
+```javascript
+import { defineConfig } from "eslint/config";
+import js from "@eslint/js";
+import solid from "eslint-plugin-solid/configs/recommended";
+
+export default defineConfig([js.configs.recommended, solid]);
+
+```
+
+--------------------------------
+
+### Migrate ESLint Config using yarn
+
+Source: https://eslint.org/docs/latest/use/configure/migration-guide
+
+Command to migrate an ESLint configuration file using yarn and the @eslint/migrate-config package. This generates a starting point for an `eslint.config.js` file.
+
+```bash
+yarn dlx @eslint/migrate-config .eslintrc.json
+```
+
+--------------------------------
+
+### Example Prompts for ESLint MCP Server
+
+Source: https://eslint.org/docs/latest/use/mcp
+
+These are example prompts that can be used with an LLM integrated with the ESLint MCP server. They demonstrate how to request linting and fixing of code issues.
+
+```text
+Lint the current file and explain any issues found
+
+Lint and fix #file:index.js
+```
+
+--------------------------------
+
+### Flat Config with Plugin Processor Reference (JavaScript)
+
+Source: https://eslint.org/docs/latest/use/configure/migration-guide
+
+Configures ESLint using flat config ('eslint.config.js') to use a processor ('someProcessor') from a plugin ('eslint-plugin-someplugin'). This example imports the plugin and references its processor by name.
+
+```javascript
+// eslint.config.js
+import { defineConfig } from "eslint/config";
+import somePlugin from "eslint-plugin-someplugin";
+
+export default defineConfig([
+	{
+		plugins: { somePlugin },
+		processor: "somePlugin/someProcessor",
+	},
+]);
+```
+
+--------------------------------
+
+### ESLint FlatCompat for Migrating Configs (JavaScript)
+
+Source: https://eslint.org/docs/latest/use/configure/migration-guide
+
+An example demonstrating the use of ESLint's FlatCompat utility to convert an eslintrc-style configuration from an npm package ('eslint-config-my-config') into the flat config format. It sets up FlatCompat with the base directory and then uses its 'extends' method to include the configuration.
+
+```javascript
+import { defineConfig } from "eslint/config";
+import { FlatCompat } from "@eslint/eslintrc";
+import path from "path";
+import { fileURLToPath } from "url";
+
+// mimic CommonJS variables -- not needed if using CommonJS
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const compat = new FlatCompat({
+	baseDirectory: __dirname,
+});
+
+export default defineConfig([
+	// mimic ESLintRC-style extends
+	...compat.extends("eslint-config-my-config"),
+]);
+
+```
+
+--------------------------------
+
+### Install ESLint Dependencies
+
+Source: https://eslint.org/docs/latest/contribute/development-environment
+
+Installs all necessary project dependencies for ESLint development using different package managers. Requires an active internet connection.
+
+```bash
+cd eslint
+npm install
+```
+
+```bash
+cd eslint
+yarn add
+```
+
+```bash
+cd eslint
+pnpm add
+```
+
+```bash
+cd eslint
+bun add
+```
+
+--------------------------------
+
+### ESLint Flat Configuration (eslint.config.js)
+
+Source: https://eslint.org/docs/latest/use/configure/migration-guide
+
+An example of an ESLint configuration file using the modern flat config format. It imports and combines recommended settings from '@eslint/js', a local custom configuration, and an npm package configuration, while also defining a custom rule for semicolons.
+
+```javascript
+// eslint.config.js
+
+import { defineConfig } from "eslint/config";
+import js from "@eslint/js";
+import customConfig from "./custom-config.js";
+import myConfig from "eslint-config-my-config";
+
+export default defineConfig([
+	js.configs.recommended,
+	customConfig,
+	myConfig,
+	{
+		rules: {
+			semi: ["warn", "always"],
+		},
+		// ...other config
+	},
+]);
+
+```
+
+--------------------------------
+
+### Complete ESLint Integration Example (JavaScript)
+
+Source: https://eslint.org/docs/latest/integrate/integration-tutorial
+
+Provides a comprehensive JavaScript example for integrating ESLint. It includes functions to create an ESLint instance, lint and fix files, output results to the console, and a main 'lintFiles' function to orchestrate the process. This example requires the 'eslint' package.
+
+```javascript
+const { ESLint } = require("eslint");
+
+// Create an instance of ESLint with the configuration passed to the function
+function createESLintInstance(overrideConfig) {
+	return new ESLint({
+		overrideConfigFile: true,
+		overrideConfig,
+		fix: true,
+	});
+}
+
+// Lint the specified files and return the results
+async function lintAndFix(eslint, filePaths) {
+	const results = await eslint.lintFiles(filePaths);
+
+	// Apply automatic fixes and output fixed code
+	await ESLint.outputFixes(results);
+
+	return results;
+}
+
+// Log results to console if there are any problems
+function outputLintingResults(results) {
+	// Identify the number of problems found
+	const problems = results.reduce(
+		(acc, result) => acc + result.errorCount + result.warningCount,
+		0,
+	);
+
+	if (problems > 0) {
+		console.log("Linting errors found!");
+		console.log(results);
+	} else {
+		console.log("No linting errors found.");
+	}
+	return results;
+}
+
+// Put previous functions all together
+async function lintFiles(filePaths) {
+	// The ESLint configuration. Alternatively, you could load the configuration
+	// from an eslint.config.js file or just use the default config.
+	const overrideConfig = {
+		languageOptions: {
+			ecmaVersion: 2018,
+			sourceType: "commonjs",
+		},
+	
+rules: {
+			"no-console": "error",
+			"no-unused-vars": "warn",
+		},
+	};
+
+	const eslint = createESLintInstance(overrideConfig);
+	const results = await lintAndFix(eslint, filePaths);
+	return outputLintingResults(results);
+}
+
+// Export integration
+module.exports = { lintFiles };
+```
+
+--------------------------------
+
+### Hello World Example (JavaScript)
+
+Source: https://eslint.org/docs/latest/extend/code-path-analysis
+
+A simple 'Hello World!' console log statement in JavaScript. This serves as a basic example and does not involve complex code path analysis.
+
+```javascript
+console.log("Hello world!");
+
+```
+
+--------------------------------
+
+### Use ESLint Plugin Processor in Configuration (JavaScript)
+
+Source: https://eslint.org/docs/latest/extend/plugins
+
+This example shows how to apply a custom processor from an ESLint plugin in a configuration file. It involves importing the plugin, adding it to the `plugins` configuration with a namespace, and then specifying the processor using the `namespace/processor-name` format in the `processor` key.
+
+```javascript
+// eslint.config.js
+import { defineConfig } from "eslint/config";
+import example from "eslint-plugin-example";
+
+export default defineConfig([
+	{
+		files: ["**/*.txt"],
+		plugins: {
+			example,
+		},
+		processor: "example/processor-name",
+	},
+]);
+```
+
+--------------------------------
+
+### Example ESLint Debug Output
+
+Source: https://eslint.org/docs/latest/use/configure/debug
+
+This is an example of the console output when running ESLint with the `--debug` flag. It shows the process of loading configuration files and searching for specific patterns.
+
+```text
+eslint:eslint Using file patterns: bin/eslint.js +0ms
+eslint:eslint Searching for eslint.config.js +0ms
+eslint:eslint Loading config from C:\Users\nzakas\projects\eslint\eslint\eslint.config.js +5ms
+eslint:eslint Config file URL is file:///C:/Users/nzakas/projects/eslint/eslint/eslint.config.js +0ms
+```
+
+--------------------------------
+
+### Run All ESLint Unit Tests with npm test
+
+Source: https://eslint.org/docs/latest/contribute/tests
+
+Executes all unit tests for ESLint using Mocha. This command requires `npm install` to be run first to set up the development environment. It automatically starts Mocha and runs tests located in the `tests` directory.
+
+```shell
+npm test
+```
+
+--------------------------------
+
+### Use ESLint Plugin Configuration in Project (JavaScript)
+
+Source: https://eslint.org/docs/latest/extend/plugins
+
+This example shows how to integrate an ESLint plugin into a project's configuration file (`eslint.config.js`). It imports the necessary `defineConfig` function and the custom plugin, then specifies the files to lint and extends the plugin's 'recommended' configuration.
+
+```javascript
+// eslint.config.js
+import { defineConfig } from "eslint/config";
+import example from "eslint-plugin-example";
+
+export default defineConfig([
+	{
+		files: ["**/*.js"], // any patterns you want to apply the config to
+		plugins: {
+			example,
+		},
+		extends: ["example/recommended"],
+	},
+]);
+```
+
+--------------------------------
+
+### ESLint Ignore File Inclusion: Flat Config Example
+
+Source: https://eslint.org/docs/latest/use/configure/migration-guide
+
+Demonstrates how to include ignore patterns from a `.gitignore` file in the flat ESLint configuration using `@eslint/compat`. This replaces the functionality of the `--ignore-path` CLI flag.
+
+```javascript
+// eslint.config.js
+import { defineConfig } from "eslint/config";
+import { includeIgnoreFile } from "@eslint/compat";
+import { fileURLToPath } from "node:url";
+
+const gitignorePath = fileURLToPath(new URL(".gitignore", import.meta.url));
+
+export default defineConfig([
+	includeIgnoreFile(gitignorePath, "Imported .gitignore patterns"),
+	// other configs
+]);
+```
+
+--------------------------------
+
+### ESLint Flat Config with File-Specific Rules (eslint.config.js)
+
+Source: https://eslint.org/docs/latest/use/configure/migration-guide
+
+Illustrates how to apply specific configurations to certain files within the ESLint flat config system. This example merges a custom test configuration and applies it only to files matching the '**/*.test.js' glob pattern.
+
+```javascript
+// eslint.config.js
+
+import { defineConfig } from "eslint/config";
+import js from "@eslint/js";
+import customTestConfig from "./custom-test-config.js";
+
+export default defineConfig([
+	js.configs.recommended,
+	{
+		...customTestConfig,
+		files: ["**/*.test.js"],
+	},
+]);
+
+```
+
+--------------------------------
+
+### ESLint init-declarations: Correct TypeScript Examples
+
+Source: https://eslint.org/docs/latest/rules/init-declarations
+
+Presents correct TypeScript code for the init-declarations rule, demonstrating valid usage with 'never' and 'always' settings. Includes examples with declare statements and interfaces.
+
+```typescript
+/* eslint init-declarations: ["error", "never"] */
+
+declare const foo: number;
+
+declare namespace myLib {
+	let numberOfGreetings: number;
+}
+
+interface GreetingSettings {
+	greeting: string;
+	duration?: number;
+	color?: string;
+}
+```
+
+```typescript
+/* eslint init-declarations: ["error", "always"] */
+
+declare const foo: number;
+
+declare namespace myLib {
+	let numberOfGreetings: number;
+}
+
+interface GreetingSettings {
+	greeting: string;
+	duration?: number;
+	color?: string;
+}
+```
+
+--------------------------------
+
+### Use Processor Meta Object Directly (JavaScript)
+
+Source: https://eslint.org/docs/latest/extend/custom-processors
+
+This example demonstrates how to directly use a processor from an imported plugin without relying on the plugin's namespace. It accesses the processor via 'example.processors["processor-name"]'. The processor's meta object must be defined for proper handling in this scenario. Ensure 'eslint-plugin-example' is installed.
+
+```javascript
+import { defineConfig } from "eslint/config";
+import example from "eslint-plugin-example";
+
+export default defineConfig([
+	{
+		files: ["**/*.txt"],
+		processor: example.processors["processor-name"],
+	},
+	// ... other configs
+]);
+```
+
+--------------------------------
+
+### ESLint Globals Configuration: Flat Config Example
+
+Source: https://eslint.org/docs/latest/use/configure/migration-guide
+
+Illustrates how to define environment-specific globals in the flat ESLint configuration, replacing the `--env` CLI flag. It uses the `globals` package to include predefined sets like browser and node globals.
+
+```javascript
+// eslint.config.js
+import { defineConfig } from "eslint/config";
+import globals from "globals";
+
+export default defineConfig([
+	{
+		languageOptions: {
+			globals: {
+				...globals.browser,
+				...globals.node,
+			},
+		},
+	},
+]);
+```
+
+--------------------------------
+
+### ESLint Plugin with Meta Data (ESM/CommonJS)
+
+Source: https://eslint.org/docs/latest/extend/plugins
+
+Illustrates how to include essential meta information (name, version, namespace) within an ESLint plugin. This metadata aids in debugging, caching, and allows ESLint to correctly identify and utilize the plugin. Examples are provided for both ESM and CommonJS module systems.
+
+```javascript
+const plugin = {
+	meta: {
+		name: "eslint-plugin-example",
+		version: "1.2.3",
+		namespace: "example",
+	},
+	rules: {
+		// add rules here
+	},
+};
+
+// for ESM
+export default plugin;
+
+// OR for CommonJS
+module.exports = plugin;
+
+```
+
+--------------------------------
+
+### Install ESLint Package Dependency
+
+Source: https://eslint.org/docs/latest/integrate/integration-tutorial
+
+Installs the ESLint package as a project dependency using npm, yarn, pnpm, or bun. This makes the ESLint API available for use in the project.
+
+```bash
+npm install eslint
+```
+
+```bash
+yarn add eslint
+```
+
+```bash
+pnpm add eslint
+```
+
+```bash
+bun add eslint
+```
+
+--------------------------------
+
+### Extend ESLint with Shareable Configuration Package
+
+Source: https://eslint.org/docs/latest/use/configure/configuration-files
+
+This example shows how to integrate a shareable ESLint configuration package into your project. After installing the package (e.g., 'eslint-config-example') as a dependency, its exported configuration object or array can be directly included in the 'extends' array of your ESLint configuration file. Custom rules can be added in subsequent configuration objects.
+
+```javascript
+// eslint.config.js
+import exampleConfig from "eslint-config-example";
+import { defineConfig } from "eslint/config";
+
+export default defineConfig([
+	{
+		files: ["**/*.js"],
+		extends: [exampleConfig],
+		rules: {
+			"no-unused-vars": "warn",
+		},
+	},
+]);
+
+```
+
+--------------------------------
+
+### ESLint Ignore Patterns (.eslintignore)
+
+Source: https://eslint.org/docs/latest/use/configure/migration-guide
+
+An example of an '.eslintignore' file used with ESLint's legacy eslintrc configuration. It specifies files and directories that ESLint should ignore during linting, using glob patterns similar to .gitignore.
+
+```ignore
+# .eslintignore
+temp.js
+config/*
+
+```
+
+--------------------------------
+
+### Use ESLint Plugin Rule in Configuration (JavaScript)
+
+Source: https://eslint.org/docs/latest/extend/plugins
+
+This example demonstrates how to use a custom rule exported from an ESLint plugin in a configuration file. It involves importing the plugin, adding it to the `plugins` configuration with a namespace, and then referencing the rule using the `namespace/rule-name` format.
+
+```javascript
+// eslint.config.js
+import { defineConfig } from "eslint/config";
+import example from "eslint-plugin-example";
+
+export default defineConfig([
+	{
+		files: ["**/*.js"], // any patterns you want to apply the config to
+		plugins: {
+			example,
+		},
+		rules: {
+			"example/dollar-sign": "error",
+		},
+	},
+]);
+```
+
+--------------------------------
+
+### ESLint Code Path Example
+
+Source: https://eslint.org/docs/latest/extend/code-path-analysis
+
+An example illustrating how code paths are formed by control flow statements like `if`.
+
+```javascript
+if (a && b) {
+	foo();
+}
+bar();
+
+1  
+2  
+3  
+4  
+
+
+
+```
+
+--------------------------------
+
+### Correct Code Examples with Default Options
+
+Source: https://eslint.org/docs/latest/rules/space-unary-ops
+
+Presents examples of JavaScript code that conforms to the 'space-unary-ops' rule when configured with `{"words": true, "nonwords": false}`. These examples demonstrate correct spacing practices for various unary operators.
+
+```javascript
+/*eslint space-unary-ops: "error"*/
+
+// Word unary operator "typeof" is followed by a whitespace.
+typeof !foo;
+
+// Word unary operator "void" is followed by a whitespace.
+void {foo:0};
+
+// Word unary operator "new" is followed by a whitespace.
+new [foo][0];
+
+// Word unary operator "delete" is followed by a whitespace.
+delete (foo.bar);
+
+// Unary operator "++" is not followed by whitespace.
+++foo;
+
+// Unary operator "--" is not preceded by whitespace.
+foo--;
+
+// Unary operator "-" is not followed by whitespace.
+-foo;
+
+// Unary operator "+" is not followed by whitespace.
++"3";
+
+```
+
+```javascript
+/*eslint space-unary-ops: "error"*/
+
+function *foo() {
+    yield (0)
+}
+
+```
+
+```javascript
+/*eslint space-unary-ops: "error"*/
+
+async function foo() {
+    await (bar);
+}
+
+```
+
+--------------------------------
+
+### Install ESLint Yeoman Generator
+
+Source: https://eslint.org/docs/latest/contribute/development-environment
+
+Installs the ESLint-specific Yeoman generator globally, used for streamlining the development of new ESLint rules. This command uses various package managers.
+
+```bash
+npm install --global generator-eslint
+```
+
+```bash
+yarn global add generator-eslint
+```
+
+```bash
+pnpm add --global generator-eslint
+```
+
+```bash
+bun add --global generator-eslint
+```
+
+--------------------------------
+
+### Install Yeoman Generator
+
+Source: https://eslint.org/docs/latest/contribute/development-environment
+
+Installs Yeoman globally, a scaffolding tool used by ESLint for creating new rules. This command uses various package managers.
+
+```bash
+npm install --global yo
+```
+
+```bash
+yarn global add yo
+```
+
+```bash
+pnpm add --global yo
+```
+
+```bash
+bun add --global yo
+```
+
+--------------------------------
+
+### ESLint Plugin with Dynamic Meta Data (ESM)
+
+Source: https://eslint.org/docs/latest/extend/plugins
+
+Demonstrates an advanced method for setting plugin meta data (name and version) by dynamically reading them from the `package.json` file. This ensures the plugin's metadata stays synchronized with its npm package information. This example specifically uses the ESM module system and Node.js `fs` module.
+
+```javascript
+import fs from "fs";
+
+const pkg = JSON.parse(
+	fs.readFileSync(new URL("./package.json", import.meta.url), "utf8"),
+);
+
+const plugin = {
+	meta: {
+		name: pkg.name,
+		version: pkg.version,
+		namespace: "example",
+	},
+	rules: {
+		// add rules here
+	},
+};
+
+export default plugin;
+
+```
+
+--------------------------------
+
+### Install ESLint as Development Dependency (npm, yarn, pnpm, bun)
+
+Source: https://eslint.org/docs/latest/extend/custom-rule-tutorial
+
+These commands show how to install the `eslint` package as a development dependency using different package managers. This is a prerequisite for setting up testing for custom ESLint rules.
+
+```bash
+# npm
+npm install --save-dev eslint
+
+```
+
+```bash
+# yarn
+yarn add --dev eslint
+
+```
+
+```bash
+# pnpm
+pnpm add --save-dev eslint
+
+```
+
+```bash
+# bun
+bun add --dev eslint
+
+```
+
+--------------------------------
+
+### ESLintRC Automatic '.md' File Extension Processor (JavaScript)
+
+Source: https://eslint.org/docs/latest/use/configure/migration-guide
+
+Demonstrates how ESLint automatically configured the '.md' processor from 'someplugin' in an '.eslintrc.js' setup. This is achieved by referencing the processor name and letting ESLint infer the file extension.
+
+```javascript
+{
+	overrides: [
+		{
+			files: ["**/*.md"],
+			processor: "someplugin/.md",
+		}
+	];
+}
+```
+
+--------------------------------
+
+### Start ESLint MCP Server
+
+Source: https://eslint.org/docs/latest/use/command-line-interface
+
+The --mcp option starts the ESLint MCP (Machine-Readable Communication Protocol) server, which is used for AI agents. This option takes no arguments.
+
+```npm
+npx eslint --mcp
+```
+
+```yarn
+yarn dlx eslint --mcp
+```
+
+```pnpm
+pnpm dlx eslint --mcp
+```
+
+```bun
+bunx eslint --mcp
+```
+
+--------------------------------
+
+### Initialize Project with npm, yarn, pnpm, or bun
+
+Source: https://eslint.org/docs/latest/integrate/integration-tutorial
+
+Initializes a new Node.js project by creating a package.json file. This is a prerequisite for installing dependencies and managing the project.
+
+```bash
+mkdir eslint-integration
+cd eslint-integration
+
+```
+
+```bash
+npm init -y
+```
+
+```bash
+yarn init -y
+```
+
+```bash
+pnpm init -y
+```
+
+```bash
+bun init -y
+```
+
+--------------------------------
+
+### ESLint CLI Usage Example
+
+Source: https://eslint.org/docs/latest/use/command-line-interface
+
+Demonstrates the basic structure for running ESLint from the command line, including options for specifying files and directories to lint.
+
+```bash
+eslint [options] file.js [file.js] [dir]
+```
+
+--------------------------------
+
+### Clone ESLint Repository
+
+Source: https://eslint.org/docs/latest/contribute/development-environment
+
+Clones your forked ESLint repository from GitHub. This is the initial step to get the project code onto your local machine.
+
+```bash
+git clone https://github.com/<Your GitHub Username>/eslint
+```
+
+--------------------------------
+
+### Correct code examples for semi-spacing
+
+Source: https://eslint.org/docs/latest/rules/semi-spacing
+
+These examples demonstrate code that adheres to the semi-spacing rule with different configurations. They show correct spacing before and after semicolons.
+
+```javascript
+/*eslint semi-spacing: "error"*/
+
+var foo;
+var foo; var bar;
+throw new Error("error");
+while (a) { break; }
+for (i = 0; i < 10; i++) {}
+for (;;) {}
+if (true) {;} 
+;foo();
+```
+
+```javascript
+/*eslint semi-spacing: ["error", { "before": true, "after": false }]*/
+
+var foo ;
+var foo ;var bar ;
+throw new Error("error") ;
+while (a) {break ;}
+for (i = 0 ;i < 10 ;i++) {}
+```
+
+--------------------------------
+
+### ESLint Full Plugin Integration Example
+
+Source: https://eslint.org/docs/latest/use/configure/plugins-deprecated
+
+This comprehensive example demonstrates how to integrate various aspects of ESLint plugins, including defining plugins, extending configurations, enabling rules, and setting environments. It covers both non-scoped and scoped plugins.
+
+```json
+{
+    // ...
+    "plugins": [
+        "jquery",   // eslint-plugin-jquery
+        "@foo/foo", // @foo/eslint-plugin-foo
+        "@bar"      // @bar/eslint-plugin
+    ],
+    "extends": [
+        "plugin:@foo/foo/recommended",
+        "plugin:@bar/recommended"
+    ],
+    "rules": {
+        "jquery/a-rule": "error",
+        "@foo/foo/some-rule": "error",
+        "@bar/another-rule": "error"
+    },
+    "env": {
+        "jquery/jquery": true,
+        "@foo/foo/env-foo": true,
+        "@bar/env-bar": true,
+    }
+    // ...
+}
+```
+
+--------------------------------
+
+### Install ESLint Plugin using Package Managers
+
+Source: https://eslint.org/docs/latest/extend/custom-rule-tutorial
+
+These commands demonstrate how to install a published ESLint plugin as a development dependency using various package managers. After publishing, run the appropriate command for npm, yarn, pnpm, or bun to add the plugin to your project.
+
+```bash
+# Add your package name here
+npm install --save-dev eslint-plugin-example
+```
+
+```bash
+# Add your package name here
+yarn add --dev eslint-plugin-example
+```
+
+```bash
+# Add your package name here
+pnpm add --save-dev eslint-plugin-example
+```
+
+```bash
+# Add your package name here
+bun add --dev eslint-plugin-example
+```
+
+--------------------------------
+
+### Initialize ESLint Project and Create Rule File in Bash
+
+Source: https://eslint.org/docs/latest/extend/custom-rule-tutorial
+
+This Bash script demonstrates the initial setup for an ESLint custom rule project. It creates a new directory, navigates into it, initializes a new npm project with default settings, and creates an empty file named 'enforce-foo-bar.js' which will contain the custom rule logic.
+
+```bash
+mkdir eslint-custom-rule-example # create directory
+cd eslint-custom-rule-example # enter the directory
+npm init -y # init new npm project
+touch enforce-foo-bar.js # create file enforce-foo-bar.js
+
+```
+
+--------------------------------
+
+### Enforce Capitalized Comments (Default)
+
+Source: https://eslint.org/docs/latest/rules/capitalized-comments
+
+This example demonstrates the default behavior of the 'capitalized-comments' rule, which requires comments to start with a capitalized letter. Comments starting with lowercase letters are flagged as errors. Non-letter characters or URLs at the beginning of a comment are ignored.
+
+```javascript
+/* eslint capitalized-comments: ["error", "always"] */
+
+// Capitalized comment
+
+// 1. Non-letter at beginning of comment
+
+// 丈 Non-Latin character at beginning of comment
+
+/* istanbul ignore next */
+/* jscs:enable */
+/* jshint asi:true */
+/* global foo */
+/* globals foo */
+/* exported myVar */
+// https://github.com
+
+/* eslint semi:2 */
+/* eslint-disable */
+foo
+/* eslint-enable */
+// eslint-disable-next-line
+baz
+bar // eslint-disable-line
+```
+
+--------------------------------
+
+### ESLint: Ignore specific patterns in capitalized-comments
+
+Source: https://eslint.org/docs/latest/rules/capitalized-comments
+
+The 'ignorePattern' option allows you to specify a regular expression to ignore comments that start with a matching pattern. This is useful for comments like 'pragma' or specific keywords. The example shows correct code where a comment starting with 'pragma' is ignored by the rule.
+
+```javascript
+/* eslint capitalized-comments: ["error", "always", { "ignorePattern": "pragma" }] */
+
+function foo() {
+    /* pragma wrap(true) */
+}
+```
+
+--------------------------------
+
+### Get ESLint Version (JavaScript)
+
+Source: https://eslint.org/docs/latest/integrate/nodejs-api
+
+Retrieves the current version string of the ESLint library. This is a static property of the ESLint class. Example output: "7.0.0".
+
+```javascript
+const version = ESLint.version;
+```
+
+--------------------------------
+
+### Run ESLint with bun
+
+Source: https://eslint.org/docs/latest/extend/custom-rule-tutorial
+
+This command executes ESLint on the `example.js` file using bun's package runner (`bunx`). This command is used to verify that the custom ESLint rule, integrated via a local plugin, correctly identifies and reports the errors in the specified JavaScript file.
+
+```bash
+bunx eslint example.js 
+
+```
+
+--------------------------------
+
+### Correct Code Example for no-constant-condition
+
+Source: https://eslint.org/docs/latest/rules/no-constant-condition
+
+This example shows correct code patterns that adhere to the `no-constant-condition` rule. It includes examples of valid conditional statements and loops.
+
+```javascript
+/*eslint no-constant-condition: "error"*/
+
+if (x === 0) {
+    doSomething();
+}
+
+for (;;) {
+    doSomethingForever();
+}
+
+while (typeof x === "undefined") {
+    doSomething();
+}
+
+do {
+    doSomething();
+} while (x);
+
+const result = x !== 0 ? a : b;
+
+if(input === "hello" || input === "bye"){
+  output(input);
+}
+```
+
+--------------------------------
+
+### ESLint 'space-in-brackets' Rule: Incorrect 'objectsInArrays' Exception (always)
+
+Source: https://eslint.org/docs/latest/rules/space-in-brackets
+
+Shows incorrect code examples for the 'space-in-brackets' rule with 'objectsInArrays' set to 'false' when spacing is required between array brackets and object literals at the start or end of an array.
+
+```javascript
+var arr = [ { 'foo': 'bar' } ];
+var arr = [ {
+  'foo': 'bar'
+} ]
+```
+
+--------------------------------
+
+### Create ESLint Integration JavaScript File
+
+Source: https://eslint.org/docs/latest/integrate/integration-tutorial
+
+Creates a new JavaScript file named 'example-eslint-integration.js' in the project root. This file will contain the code for integrating with the ESLint API.
+
+```bash
+touch example-eslint-integration.js
+```
+
+--------------------------------
+
+### Incorrect Comment Capitalization (Default)
+
+Source: https://eslint.org/docs/latest/rules/capitalized-comments
+
+This code snippet shows an example of a comment that violates the default 'capitalized-comments' rule. The comment starts with a lowercase letter, which is flagged as an error when the rule is configured to require capitalization.
+
+```javascript
+/* eslint capitalized-comments: ["error"] */
+
+// lowercase comment
+```
+
+--------------------------------
+
+### ESLint Plugin with Flat and Legacy Configs (JavaScript)
+
+Source: https://eslint.org/docs/latest/extend/plugins
+
+This snippet illustrates how to provide both flat config and legacy eslintrc compatible configurations within a single ESLint plugin. It uses the 'flat/recommended' key for the new system and 'recommended' for the old system, allowing for a smooth upgrade path and backward compatibility.
+
+```javascript
+const plugin = {
+	meta: {
+		name: "eslint-plugin-example",
+		version: "1.2.3",
+	},
+	configs: {},
+	rules: {
+		"dollar-sign": {
+			create(context) {
+				// rule implementation ...
+			},
+		},
+	},
+};
+
+// assign configs here so we can reference `plugin`
+Object.assign(plugin.configs, {
+	// flat config format
+	"flat/recommended": [
+		{
+			plugins: {
+				example: plugin,
+			},
+			rules: {
+				"example/dollar-sign": "error",
+			},
+			languageOptions: {
+				globals: {
+					myGlobal: "readonly",
+				},
+				parserOptions: {
+					ecmaFeatures: {
+					jsx: true,
+					},
+				},
+			},
+		},
+	],
+
+	// eslintrc format
+	recommended: {
+		plugins: ["example"],
+		rules: {
+			"example/dollar-sign": "error",
+		},
+		globals: {
+			myGlobal: "readonly",
+		},
+		parserOptions: {
+			ecmaFeatures: {
+			jsx: true,
+			},
+		},
+	},
+});
+
+// for ESM
+export default plugin;
+
+// OR for CommonJS
+module.exports = plugin;
+```
+
+--------------------------------
+
+### Disallow Underscores in Array Destructuring (JavaScript)
+
+Source: https://eslint.org/docs/latest/rules/no-underscore-dangle
+
+Demonstrates incorrect code examples when the 'no-underscore-dangle' rule is configured with 'allowInArrayDestructuring: false'. This rule prevents the use of identifiers starting or ending with an underscore within array destructuring assignments.
+
+```javascript
+/*eslint no-underscore-dangle: ["error", { "allowInArrayDestructuring": false }]*/
+
+const [_foo, _bar] = list;
+const [foo_, ..._qux] = list;
+const [foo, [bar, _baz]] = list;
+```
+
+--------------------------------
+
+### Run ESLint to Check for Rule Violations
+
+Source: https://eslint.org/docs/latest/extend/custom-rule-tutorial
+
+These commands execute ESLint on a specified file (`example.js`) using different package manager binaries (npx, yarn dlx, pnpm dlx, bunx). This step verifies if the custom ESLint rule is correctly applied and identifies any violations.
+
+```bash
+npx eslint example.js
+```
+
+```bash
+yarn dlx eslint example.js
+```
+
+```bash
+pnpm dlx eslint example.js
+```
+
+```bash
+bunx eslint example.js
+```
+
+--------------------------------
+
+### ESLint Formatting Options
+
+Source: https://eslint.org/docs/latest/use/command-line-interface
+
+Examples demonstrating how to use different formatters with ESLint, including built-in JSON, local custom formatters, and npm-installed formatters.
+
+```APIDOC
+## ESLint Formatting Options
+
+### Using Built-in JSON Formatter
+
+This example shows how to use the `json` formatter.
+
+#### npm
+```bash
+npx eslint --format json file.js
+```
+
+#### yarn
+```bash
+yarn dlx eslint --format json file.js
+```
+
+#### pnpm
+```bash
+pnpm dlx eslint --format json file.js
+```
+
+#### bun
+```bash
+bunx eslint --format json file.js
+```
+
+### Using a Local Custom Formatter
+
+This example demonstrates using a custom formatter located at a specific path.
+
+#### npm
+```bash
+npx eslint -f ./customformat.js file.js
+```
+
+#### yarn
+```bash
+yarn dlx eslint -f ./customformat.js file.js
+```
+
+#### pnpm
+```bash
+pnpm dlx eslint -f ./customformat.js file.js
+```
+
+#### bun
+```bash
+bunx eslint -f ./customformat.js file.js
+```
+
+### Using an npm-installed Formatter
+
+First, install the formatter:
+
+#### npm
+```bash
+npm install eslint-formatter-pretty
+```
+
+#### yarn
+```bash
+yarn add eslint-formatter-pretty
+```
+
+#### pnpm
+```bash
+pnpm add eslint-formatter-pretty
+```
+
+#### bun
+```bash
+bun add eslint-formatter-pretty
+```
+
+Then, use the installed formatter:
+
+#### npm
+```bash
+npx eslint -f pretty file.js
+```
+
+#### yarn
+```bash
+yarn dlx eslint -f pretty file.js
+```
+
+#### pnpm
+```bash
+pnpm dlx eslint -f pretty file.js
+```
+
+#### bun
+```bash
+bunx eslint -f pretty file.js
+```
+
+Alternatively, you can use the full package name:
+
+#### npm
+```bash
+npx eslint -f eslint-formatter-pretty file.js
+```
+
+#### yarn
+```bash
+yarn dlx eslint -f eslint-formatter-pretty file.js
+```
+
+#### pnpm
+```bash
+pnpm dlx eslint -f eslint-formatter-pretty file.js
+```
+
+#### bun
+```bash
+bunx eslint -f eslint-formatter-pretty file.js
+```
+```
+
+--------------------------------
+
+### Install Custom ESLint Parser via bun
+
+Source: https://eslint.org/docs/latest/extend/custom-parsers
+
+Command to install a custom ESLint parser package, named 'eslint-parser-myparser', as a development dependency using bun.
+
+```bash
+bun add --dev eslint-parser-myparser
+```
+
+--------------------------------
+
+### Object Literal Spacing (JavaScript) - Always with ObjectsInObjects
+
+Source: https://eslint.org/docs/latest/rules/object-curly-spacing
+
+Presents correct code examples for object literal spacing when 'always' and 'objectsInObjects: false' options are configured. This prohibits spacing within braces of objects that start or end with a nested object.
+
+```javascript
+/*eslint object-curly-spacing: ["error", "always", { "objectsInObjects": false }]*/
+
+var obj = { "foo": { "baz": 1, "bar": 2 }};
+```
+
+--------------------------------
+
+### Object Literal Spacing (JavaScript) - Always with ArraysInObjects
+
+Source: https://eslint.org/docs/latest/rules/object-curly-spacing
+
+Illustrates correct code examples for object literal spacing when 'always' and 'arraysInObjects: false' options are used. This disallows spacing within braces of objects that start or end with an array element.
+
+```javascript
+/*eslint object-curly-spacing: ["error", "always", { "arraysInObjects": false }]*/
+
+var obj = { "foo": [ 1, 2 ]};
+var obj = { "foo": [ "baz", "bar" ]};
+```
+
+--------------------------------
+
+### Run ESLint with pnpm
+
+Source: https://eslint.org/docs/latest/extend/custom-rule-tutorial
+
+This command executes ESLint on the `example.js` file using pnpm's package runner (`pnpm dlx`). This command is used to verify that the custom ESLint rule, integrated via a local plugin, correctly identifies and reports the errors in the specified JavaScript file.
+
+```bash
+pnpm dlx eslint example.js 
+
+```
+
+--------------------------------
+
+### Object Literal Spacing (JavaScript) - Never with ArraysInObjects
+
+Source: https://eslint.org/docs/latest/rules/object-curly-spacing
+
+Shows correct code examples for object literal spacing when 'never' and 'arraysInObjects: true' options are used. This requires spacing within braces of objects that start or end with an array element.
+
+```javascript
+/*eslint object-curly-spacing: ["error", "never", { "arraysInObjects": true }]*/
+
+var obj = {"foo": [ 1, 2 ] };
+var obj = {"foo": [ "baz", "bar" ] };
+```
+
+--------------------------------
+
+### Build ESLint for Browser
+
+Source: https://eslint.org/docs/latest/contribute/development-environment
+
+Generates a browser-compatible version of ESLint (`build/eslint.js`) using Webpack. This is part of the build process.
+
+```bash
+npm run webpack
+```
+
+--------------------------------
+
+### Allow Lowercase Constructor Names with 'new' Operator (JavaScript)
+
+Source: https://eslint.org/docs/latest/rules/new-cap
+
+This example illustrates how to configure the 'new-cap' rule to allow constructor functions that start with a lowercase letter when used with the 'new' operator. This is achieved by setting the 'newIsCap' option to false.
+
+```javascript
+/*eslint new-cap: ["error", { "newIsCap": false }]*/
+
+const friend = new person();
+```
+
+--------------------------------
+
+### Install and use npm-installed formatter with ESLint
+
+Source: https://eslint.org/docs/latest/use/command-line-interface
+
+This section covers installing an ESLint formatter package from npm (e.g., 'eslint-formatter-pretty') and then using it with the ESLint CLI. The `-f` flag is used with the formatter's name or package name. This enables the use of community-contributed or pre-built formatters. Dependencies include ESLint and the specific formatter package.
+
+```bash
+npm install eslint-formatter-pretty
+```
+
+```bash
+yarn add eslint-formatter-pretty
+```
+
+```bash
+pnpm add eslint-formatter-pretty
+```
+
+```bash
+bun add eslint-formatter-pretty
+```
+
+```bash
+npx eslint -f pretty file.js
+```
+
+```bash
+yarn dlx eslint -f pretty file.js
+```
+
+```bash
+pnpm dlx eslint -f pretty file.js
+```
+
+```bash
+bunx eslint -f pretty file.js
+```
+
+```bash
+npx eslint -f eslint-formatter-pretty file.js
+```
+
+```bash
+yarn dlx eslint -f eslint-formatter-pretty file.js
+```
+
+```bash
+pnpm dlx eslint -f eslint-formatter-pretty file.js
+```
+
+```bash
+bunx eslint -f eslint-formatter-pretty file.js
+```
+
+--------------------------------
+
+### ESLint File Extension-Named Processors
+
+Source: https://eslint.org/docs/latest/extend/custom-processors-deprecated
+
+This JavaScript snippet illustrates how to define file extension-named processors within an ESLint plugin. Processors starting with a dot (e.g., `.md`) are automatically applied to files with that extension. The example shows both an auto-applied processor and a manually specified one.
+
+```javascript
+module.exports = {
+    processors: {
+        // This processor will be applied to `*.md` files automatically.
+        // Also, you can use this processor as "plugin-id/.md" explicitly.
+        ".md": {
+            preprocess(text, filename) { /* ... */ },
+            postprocess(messageLists, filename) { /* ... */ }
+        }
+        // This processor will not be applied to any files automatically.
+        // To use this processor, you must explicitly specify it
+        // in your configuration as "plugin-id/markdown".
+       "markdown": {
+            preprocess(text, filename) { /* ... */ },
+            postprocess(messageLists, filename) { /* ... */ }
+        }
+    }
+}
+```
+
+--------------------------------
+
+### Configuration Example: root: true in YAML
+
+Source: https://eslint.org/docs/latest/use/configure/configuration-files-deprecated
+
+Illustrates the use of `root: true` in a YAML configuration file. Similar to the JSON example, this setting prevents ESLint from traversing up the directory tree for configurations.
+
+```yaml
+---
+root: true
+```
+
+--------------------------------
+
+### operator-linebreak: 'before' option in JavaScript
+
+Source: https://eslint.org/docs/latest/rules/operator-linebreak
+
+Enforces line breaks to be placed before the operator. This style aims to make code more readable by aligning operators at the start of new lines. Examples illustrate incorrect code with breaks after operators and correct code with breaks before.
+
+```javascript
+/*eslint operator-linebreak: ["error", "before"]*/
+
+foo = 1 +
+      2;
+
+foo =
+    5;
+
+if (someCondition ||
+    otherCondition) {
+}
+
+answer = everything ?
+  42 :
+  foo;
+
+class Foo {
+    a = 
+        1;
+    [b] = 
+        2;
+    [c
+    ] = 
+        3;
+    d = 4;
+}
+
+```
+
+--------------------------------
+
+### ESLint: Configuration for different line and block comments
+
+Source: https://eslint.org/docs/latest/rules/capitalized-comments
+
+This configuration allows you to apply different rules for line comments and block comments separately. You can set options like 'ignorePattern' or 'ignoreInlineComments' for each type of comment. The example shows a JSON configuration for such a setup.
+
+```json
+{
+    "capitalized-comments": [
+        "error",
+        "always",
+        {
+            "line": {
+                "ignorePattern": "pragma|ignored",
+            },
+            "block": {
+                "ignoreInlineComments": true,
+                "ignorePattern": "ignored"
+            }
+        }
+    ]
+}
+```
+
+--------------------------------
+
+### Run ESLint with npm
+
+Source: https://eslint.org/docs/latest/extend/custom-rule-tutorial
+
+This command executes ESLint on the `example.js` file using npm's package runner (`npx`). This command is used to verify that the custom ESLint rule, integrated via a local plugin, correctly identifies and reports the errors in the specified JavaScript file.
+
+```bash
+npx eslint example.js 
+
+```

@@ -1,0 +1,294 @@
+# Redux Toolkit
+
+Redux Toolkit is the official, opinionated, batteries-included toolset for efficient Redux development. It was created to address common concerns about Redux: complex store configuration, excessive boilerplate code, and the need for multiple packages to accomplish basic tasks.
+
+## Core APIs
+
+### configureStore - Store Configuration with Good Defaults
+
+Wraps Redux's `createStore` to provide simplified configuration with sensible defaults. Automatically includes redux-thunk middleware, sets up Redux DevTools Extension, and combines slice reducers.
+
+```typescript
+import { configureStore } from '@reduxjs/toolkit'
+import counterReducer from './features/counter/counterSlice'
+import { postApi } from './services/post'
+
+export const store = configureStore({
+  reducer: {
+    counter: counterReducer,
+    [postApi.reducerPath]: postApi.reducer,
+  },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(postApi.middleware),
+  devTools: process.env.NODE_ENV !== 'production',
+})
+
+export type RootState = ReturnType<typeof store.getState>
+export type AppDispatch = typeof store.dispatch
+```
+
+### createSlice - Reducer and Action Generation
+
+Combines `createReducer()` and `createAction()` to generate a slice of the Redux state with corresponding action creators. Uses Immer internally to allow direct state mutations in reducers.
+
+```typescript
+import { createSlice, PayloadAction } from '@reduxjs/toolkit'
+
+interface CounterState {
+  value: number
+  status: 'idle' | 'loading' | 'failed'
+}
+
+const initialState: CounterState = {
+  value: 0,
+  status: 'idle',
+}
+
+export const counterSlice = createSlice({
+  name: 'counter',
+  initialState,
+  reducers: {
+    increment: (state) => {
+      state.value += 1
+    },
+    decrement: (state) => {
+      state.value -= 1
+    },
+    incrementByAmount: (state, action: PayloadAction<number>) => {
+      state.value += action.payload
+    },
+  },
+})
+
+export const { increment, decrement, incrementByAmount } = counterSlice.actions
+export const selectCount = (state: RootState) => state.counter.value
+export default counterSlice.reducer
+```
+
+### createAsyncThunk - Async Action Creator
+
+Accepts an action type string and a function that returns a promise, and generates a thunk that dispatches pending, fulfilled, and rejected action types based on the promise lifecycle.
+
+```typescript
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
+
+interface User {
+  id: number
+  name: string
+}
+
+export const fetchUser = createAsyncThunk(
+  'users/fetchById',
+  async (userId: number, { rejectWithValue }) => {
+    try {
+      const response = await fetch(`/api/users/${userId}`)
+      if (!response.ok) throw new Error('Failed to fetch')
+      return (await response.json()) as User
+    } catch (error) {
+      return rejectWithValue(error.message)
+    }
+  }
+)
+
+const userSlice = createSlice({
+  name: 'user',
+  initialState: { data: null as User | null, loading: false, error: null as string | null },
+  reducers: {},
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchUser.pending, (state) => {
+        state.loading = true
+        state.error = null
+      })
+      .addCase(fetchUser.fulfilled, (state, action) => {
+        state.loading = false
+        state.data = action.payload
+      })
+      .addCase(fetchUser.rejected, (state, action) => {
+        state.loading = false
+        state.error = action.payload as string
+      })
+  },
+})
+
+export default userSlice.reducer
+```
+
+### createEntityAdapter - Normalized State Management
+
+Generates a set of prebuilt reducers and selectors for managing normalized data collections in the store, providing efficient CRUD operations and memoized selectors.
+
+```typescript
+import { createEntityAdapter, createSlice, EntityState } from '@reduxjs/toolkit'
+
+interface Post {
+  id: number
+  title: string
+  body: string
+}
+
+const postsAdapter = createEntityAdapter<Post>({
+  selectId: (post) => post.id,
+  sortComparer: (a, b) => b.id - a.id,
+})
+
+interface PostsState extends EntityState<Post, number> {
+  loading: boolean
+}
+
+const postsSlice = createSlice({
+  name: 'posts',
+  initialState: postsAdapter.getInitialState({ loading: false }),
+  reducers: {
+    postAdded: postsAdapter.addOne,
+    postUpdated: postsAdapter.updateOne,
+    postRemoved: postsAdapter.removeOne,
+    postsReceived: postsAdapter.setAll,
+  },
+})
+
+export const { postAdded, postUpdated, postRemoved, postsReceived } = postsSlice.actions
+
+const postsSelectors = postsAdapter.getSelectors((state: RootState) => state.posts)
+
+export const {
+  selectAll: selectAllPosts,
+  selectById: selectPostById,
+  selectIds: selectPostIds,
+  selectEntities: selectPostEntities,
+  selectTotal: selectTotalPosts,
+} = postsSelectors
+
+export default postsSlice.reducer
+```
+
+### createApi - RTK Query API Definition
+
+Core of RTK Query functionality. Defines a set of endpoints for data fetching with automatic caching, request deduplication, and cache invalidation through tags.
+
+```typescript
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+
+interface Post {
+  id: number
+  name: string
+  fetched_at: string
+}
+
+export const postApi = createApi({
+  baseQuery: fetchBaseQuery({ baseUrl: '/' }),
+  reducerPath: 'postApi',
+  tagTypes: ['Posts'],
+  endpoints: (build) => ({
+    getPost: build.query<Post, number>({
+      query: (id) => `posts/${id}`,
+      providesTags: (_result, _err, id) => [{ type: 'Posts', id }],
+    }),
+    updatePost: build.mutation<Post, Partial<Post> & Pick<Post, 'id'>>({
+      query: ({ id, ...patch }) => ({
+        url: `posts/${id}`,
+        method: 'PATCH',
+        body: patch,
+      }),
+      invalidatesTags: (_result, _err, { id }) => [{ type: 'Posts', id }],
+    }),
+  }),
+})
+
+export const { useGetPostQuery, useUpdatePostMutation } = postApi
+```
+
+### fetchBaseQuery - HTTP Client Wrapper
+
+A lightweight wrapper around the Fetch API that provides simplified request configuration, automatic error handling, and header preparation for RTK Query base queries.
+
+```typescript
+import { fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+import type { RootState } from './store'
+
+const baseQuery = fetchBaseQuery({
+  baseUrl: 'https://api.example.com',
+  prepareHeaders: (headers, { getState }) => {
+    const token = (getState() as RootState).auth.token
+    if (token) {
+      headers.set('authorization', `Bearer ${token}`)
+    }
+    headers.set('Content-Type', 'application/json')
+    return headers
+  },
+  credentials: 'include',
+  timeout: 10000,
+})
+
+export const api = createApi({
+  baseQuery,
+  endpoints: (builder) => ({
+    getUsers: builder.query<User[], void>({
+      query: () => '/users',
+    }),
+  }),
+})
+```
+
+### createSelector - Memoized Selectors
+
+Re-exported from Reselect. Creates memoized selector functions that compute derived data from the Redux store state, only recalculating when input selectors change.
+
+```typescript
+import { createSelector } from '@reduxjs/toolkit'
+import type { RootState } from './store'
+
+interface Todo {
+  id: number
+  text: string
+  completed: boolean
+}
+
+const selectTodos = (state: RootState) => state.todos.items
+const selectFilter = (state: RootState) => state.todos.filter
+
+export const selectFilteredTodos = createSelector(
+  [selectTodos, selectFilter],
+  (todos, filter) => {
+    switch (filter) {
+      case 'completed':
+        return todos.filter((todo) => todo.completed)
+      case 'active':
+        return todos.filter((todo) => !todo.completed)
+      default:
+        return todos
+    }
+  }
+)
+
+export const selectCompletedCount = createSelector(
+  [selectTodos],
+  (todos) => todos.filter((todo) => todo.completed).length
+)
+```
+
+## Best Practices
+
+### Store Structure
+- Use `configureStore` for simplified setup
+- Combine slices for feature-based organization
+- Enable DevTools in development only
+
+### State Management
+- Use `createSlice` for standard reducers
+- Use `createAsyncThunk` for async operations
+- Use `createEntityAdapter` for normalized collections
+
+### Data Fetching
+- Use RTK Query's `createApi` for server state
+- Define cache tags for automatic invalidation
+- Use generated hooks in components
+
+### TypeScript Integration
+- Export typed hooks from store
+- Use `PayloadAction<T>` for action payloads
+- Define `RootState` and `AppDispatch` types
+
+## Summary
+
+Redux Toolkit simplifies Redux development by providing utilities that abstract setup complexity and include best practices by default. It's the recommended way to write Redux logic with built-in TypeScript support, DevTools integration, and powerful data fetching capabilities through RTK Query.

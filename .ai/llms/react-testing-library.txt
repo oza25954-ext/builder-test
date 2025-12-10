@@ -1,0 +1,1819 @@
+### Install Qwik Testing Library with npm
+
+Source: https://testing-library.com/docs/qwik-testing-library/setup
+
+Installs the core Qwik testing library and DOM testing utilities using npm. This is a development dependency for your project.
+
+```bash
+npm install --save-dev @noma.to/qwik-testing-library @testing-library/dom
+```
+
+--------------------------------
+
+### Install Qwik Testing Library with Yarn
+
+Source: https://testing-library.com/docs/qwik-testing-library/setup
+
+Installs the core Qwik testing library and DOM testing utilities using Yarn. This is a development dependency for your project.
+
+```bash
+yarn add --dev @noma.to/qwik-testing-library @testing-library/dom
+```
+
+--------------------------------
+
+### Install jsdom for DOM environment with npm
+
+Source: https://testing-library.com/docs/qwik-testing-library/setup
+
+Installs jsdom, a library for simulating a DOM environment, using npm. This is a development dependency required for running tests.
+
+```bash
+npm install --save-dev jsdom
+```
+
+--------------------------------
+
+### Install Jest DOM and User Event with npm
+
+Source: https://testing-library.com/docs/qwik-testing-library/setup
+
+Installs optional testing utility packages for enhanced Jest matchers and user interaction simulation using npm. These are development dependencies.
+
+```bash
+npm install --save-dev @testing-library/jest-dom @testing-library/user-event
+```
+
+--------------------------------
+
+### Install Vitest UI Dependency with npm
+
+Source: https://testing-library.com/docs/svelte-testing-library/setup
+
+Installs the optional @vitest/ui package using npm, which provides a browser-based interface for interacting with and monitoring test progress.
+
+```bash
+npm install --save-dev @vitest/ui
+```
+
+--------------------------------
+
+### Install jsdom for DOM environment with Yarn
+
+Source: https://testing-library.com/docs/qwik-testing-library/setup
+
+Installs jsdom, a library for simulating a DOM environment, using Yarn. This is a development dependency required for running tests.
+
+```bash
+yarn add --dev jsdom
+```
+
+--------------------------------
+
+### Install Jest DOM and User Event with Yarn
+
+Source: https://testing-library.com/docs/qwik-testing-library/setup
+
+Installs optional testing utility packages for enhanced Jest matchers and user interaction simulation using Yarn. These are development dependencies.
+
+```bash
+yarn add --dev @testing-library/jest-dom @testing-library/user-event
+```
+
+--------------------------------
+
+### Install jsdom and global-jsdom with npm
+
+Source: https://testing-library.com/docs/dom-testing-library/setup
+
+Installs the necessary jsdom and global-jsdom packages as development dependencies using npm. These packages are crucial for simulating browser environments in Node.js for testing purposes when not using Jest.
+
+```bash
+npm install --save-dev jsdom global-jsdom  
+```
+
+--------------------------------
+
+### Setup Function for userEvent Interactions (JavaScript/TypeScript)
+
+Source: https://testing-library.com/docs/user-event/intro
+
+This example shows how to create a reusable setup function for `userEvent` interactions. The `setup` function initializes `userEvent` and renders the component, returning the user instance along with other render utilities. This promotes cleaner test code by abstracting the setup process, especially useful for multiple tests involving user interactions.
+
+```javascript
+import userEvent from '@testing-library/user-event'
+  
+// setup function  
+function setup(jsx) {
+  return {
+    user: userEvent.setup(),
+    // Import `render` from the framework library of your choice.
+    // See https://testing-library.com/docs/dom-testing-library/install#wrappers
+    ...render(jsx),
+  }
+}
+  
+test('render with a setup function', async () => {
+  const {user} = setup(<MyComponent />)
+  // ...
+})
+```
+
+--------------------------------
+
+### Install Vitest UI Dependency with Yarn
+
+Source: https://testing-library.com/docs/svelte-testing-library/setup
+
+Installs the optional @vitest/ui package using Yarn, which provides a browser-based interface for interacting with and monitoring test progress.
+
+```bash
+yarn add --dev @vitest/ui
+```
+
+--------------------------------
+
+### Install jsdom and global-jsdom with Yarn
+
+Source: https://testing-library.com/docs/dom-testing-library/setup
+
+Installs the jsdom and global-jsdom packages as development dependencies using Yarn. This command is the equivalent of the npm install command for users who prefer Yarn for package management.
+
+```bash
+yarn add --dev jsdom global-jsdom  
+```
+
+--------------------------------
+
+### Run Tests with npm
+
+Source: https://testing-library.com/docs/svelte-testing-library/setup
+
+Executes the defined test scripts using npm, starting the Vitest test runner to execute your project's tests.
+
+```bash
+npm test
+```
+
+--------------------------------
+
+### Install Jest-Environment-jsdom for Jest 28+
+
+Source: https://testing-library.com/docs/react-testing-library/setup
+
+For Jest 28 and later, the jest-environment-jsdom package needs to be installed separately. This command installs it as a development dependency.
+
+```bash
+npm install --save-dev jest-environment-jsdom
+
+```
+
+```bash
+yarn add --dev jest-environment-jsdom
+
+```
+
+--------------------------------
+
+### Install Testing Library and Vitest Dependencies with npm
+
+Source: https://testing-library.com/docs/svelte-testing-library/setup
+
+Installs essential development dependencies for Testing Library and Vitest using npm. This includes the core testing libraries, Vite plugins, and a DOM environment like jsdom.
+
+```bash
+npm install --save-dev \
+  @testing-library/svelte \
+  @testing-library/jest-dom \
+  @sveltejs/vite-plugin-svelte \
+  vitest \
+  jsdom
+```
+
+--------------------------------
+
+### Manual Cleanup Example for Qwik Testing Library
+
+Source: https://testing-library.com/docs/qwik-testing-library/setup
+
+Demonstrates how to manually trigger cleanup of the test environment in Vitest using the `cleanup` function from @noma.to/qwik-testing-library. This is used when automatic cleanup is opted out.
+
+```typescript
+import {cleanup} from '@noma.to/qwik-testing-library'
+import {afterEach} from 'vitest'
+
+afterEach(cleanup)
+
+```
+
+--------------------------------
+
+### Usage Example of Custom `getByDataCy` Query
+
+Source: https://testing-library.com/docs/react-testing-library/setup
+
+Demonstrates how to use a custom `getByDataCy` query after setting it up globally. This example shows rendering a component and then asserting its text content using the custom query, highlighting the simplified and user-centric testing approach.
+
+```javascript
+const {getByDataCy} = render(<Component />)  
+  
+expect(getByDataCy('my-component')).toHaveTextContent('Hello')  
+
+```
+
+--------------------------------
+
+### Install jsdom and global-jsdom for Browser-less Testing
+
+Source: https://testing-library.com/docs/react-testing-library/setup
+
+Installs jsdom and global-jsdom packages, required for running React Testing Library tests in Node.js environments without Jest.
+
+```bash
+npm install --save-dev jsdom global-jsdom
+
+```
+
+```bash
+yarn add --dev jsdom global-jsdom
+
+```
+
+--------------------------------
+
+### Run Tests with Yarn
+
+Source: https://testing-library.com/docs/svelte-testing-library/setup
+
+Executes the defined test scripts using Yarn, starting the Vitest test runner to execute your project's tests.
+
+```bash
+yarn test
+```
+
+--------------------------------
+
+### Install Jest Dependencies with npm
+
+Source: https://testing-library.com/docs/svelte-testing-library/setup
+
+Installs the required development dependencies for using Jest with @testing-library/svelte via npm. This includes testing libraries, Jest itself, and the jsdom environment.
+
+```bash
+npm install --save-dev \
+  @testing-library/svelte \
+  @testing-library/jest-dom \
+  svelte-jester \
+  jest \
+  jest-environment-jsdom
+```
+
+--------------------------------
+
+### Install Testing Library and Vitest Dependencies with Yarn
+
+Source: https://testing-library.com/docs/svelte-testing-library/setup
+
+Installs essential development dependencies for Testing Library and Vitest using Yarn. This includes the core testing libraries, Vite plugins, and a DOM environment like jsdom.
+
+```bash
+yarn add --dev \
+  @testing-library/svelte \
+  @testing-library/jest-dom \
+  @sveltejs/vite-plugin-svelte \
+  vitest \
+  jsdom
+```
+
+--------------------------------
+
+### Svelte Component: Basic Example
+
+Source: https://testing-library.com/docs/svelte-testing-library/example
+
+A basic Svelte component that accepts a 'name' prop and displays a greeting when a button is clicked. It uses Svelte 5's new script setup syntax.
+
+```svelte
+<script>
+  let {name} = $props()
+
+  let showGreeting = $state(false)
+
+  const onclick = () => (showGreeting = true)
+</script>
+
+<button {onclick}>Greet</button>
+
+{#if showGreeting}
+<p>Hello {name}</p>
+{/if}
+
+```
+
+--------------------------------
+
+### Install Jest Dependencies with Yarn
+
+Source: https://testing-library.com/docs/svelte-testing-library/setup
+
+Installs the required development dependencies for using Jest with @testing-library/svelte via Yarn. This includes testing libraries, Jest itself, and the jsdom environment.
+
+```bash
+yarn add --dev \
+  @testing-library/svelte \
+  @testing-library/jest-dom \
+  svelte-jester \
+  jest \
+  jest-environment-jsdom
+```
+
+--------------------------------
+
+### React Router v6 App Component and Routing Setup (JavaScript)
+
+Source: https://testing-library.com/docs/example-react-router
+
+Sets up a basic React application with React Router v6, defining routes for Home, About, and a catch-all NoMatch page. It includes a LocationDisplay component to show the current pathname. Dependencies: react, react-router-dom.
+
+```javascript
+// app.js
+import React from 'react'
+import {Link, Route, Routes, useLocation} from 'react-router-dom'
+
+const About = () => <div>You are on the about page</div>
+const Home = () => <div>You are home</div>
+const NoMatch = () => <div>No match</div>
+
+export const LocationDisplay = () => {
+  const location = useLocation()
+
+  return <div data-testid="location-display">{location.pathname}</div>
+}
+
+export const App = () => (
+  <div>
+    <Link to="/">Home</Link>
+
+    <Link to="/about">About</Link>
+
+    <Routes>
+      <Route path="/" element={<Home />} />
+
+      <Route path="/about" element={<About />} />
+
+      <Route path="*" element={<NoMatch />} />
+    </Routes>
+
+    <LocationDisplay />
+  </div>
+)
+```
+
+--------------------------------
+
+### Setup WebdriverIO browser and use dom-testing-library queries (Async)
+
+Source: https://testing-library.com/docs/webdriverio-testing-library/intro
+
+Demonstrates how to set up the WebdriverIO browser with dom-testing-library queries using the `setupBrowser` function. It shows an example of finding a button by its text and clicking it. All queries are asynchronous and bound to `document.body` by default.
+
+```javascript
+import {setupBrowser} from '@testing-library/webdriverio'
+
+it('can click button', async () => {
+  const {getByText} = setupBrowser(browser)
+
+  const button = await getByText('Button Text')
+  await button.click()
+
+  expect(await button.getText()).toEqual('Button Clicked')
+})
+```
+
+--------------------------------
+
+### DOM Query Utilities and Setup - JavaScript
+
+Source: https://testing-library.com/docs/dom-testing-library/example-intro
+
+This snippet demonstrates the use of query utilities like getByLabelText, getByText, getByTestId, and queryByTestId from '@testing-library/dom'. It also shows how to set up a basic DOM structure and add event listeners. The '@testing-library/jest-dom' library is imported for enhanced assertions.
+
+```javascript
+// query utilities:  
+import {  
+  getByLabelText,  
+  getByText,  
+  getByTestId,  
+  queryByTestId,  
+  // Tip: all queries are also exposed on an object  
+  // called "queries" which you could import here as well  
+  waitFor,  
+} from '@testing-library/dom'  
+// adds special assertions like toHaveTextContent  
+import '@testing-library/jest-dom'  
+  
+function getExampleDOM() {  
+  // This is just a raw example of setting up some DOM  
+  // that we can interact with. Swap this with your UI  
+  // framework of choice 😉  
+  const div = document.createElement('div')  
+  div.innerHTML = `  
+    <label for="username">Username</label>  
+    <input id="username" />  
+    <button>Print Username</button>  
+  `  
+  const button = div.querySelector('button')  
+  const input = div.querySelector('input')  
+  button.addEventListener('click', () => {  
+    // let's pretend this is making a server request, so it's async  
+    // (you'd want to mock this imaginary request in your unit tests)...  
+    setTimeout(() => {  
+      const printedUsernameContainer = document.createElement('div')  
+      printedUsernameContainer.innerHTML = `  
+        <div data-testid="printed-username">${input.value}</div>  
+      `  
+      div.appendChild(printedUsernameContainer)  
+    }, Math.floor(Math.random() * 200))  
+  })  
+  return div  
+}  
+  
+test('examples of some things', async () => {  
+  const famousProgrammerInHistory = 'Ada Lovelace'  
+  const container = getExampleDOM()  
+  
+  // Get form elements by their label text.  
+  // An error will be thrown if one cannot be found (accessibility FTW!)  
+  const input = getByLabelText(container, 'Username')  
+  input.value = famousProgrammerInHistory  
+  
+  // Get elements by their text, just like a real user does.  
+  getByText(container, 'Print Username').click()  
+  
+  await waitFor(() =>  
+    expect(queryByTestId(container, 'printed-username')).toBeTruthy(),  
+  )  
+  
+  // getByTestId and queryByTestId are an escape hatch to get elements  
+  // by a test id (could also attempt to get this element by its text)  
+  expect(getByTestId(container, 'printed-username')).toHaveTextContent(  
+    famousProgrammerInHistory,  
+  )  
+  // jest snapshots work great with regular DOM nodes!  
+  expect(container).toMatchSnapshot()  
+})
+```
+
+--------------------------------
+
+### Direct User Event API Calls
+
+Source: https://testing-library.com/docs/user-event/setup
+
+Direct API calls on the default `user-event` export are provided for ease of transition and simple tests. These calls implicitly invoke `setup()` internally and then use the method on the created instance. While convenient, using instances returned by `userEvent.setup()` is generally recommended for more complex scenarios.
+
+--------------------------------
+
+### Vitest Configuration for Qwik Testing Library
+
+Source: https://testing-library.com/docs/qwik-testing-library/setup
+
+Configures Vitest to work with Qwik Testing Library. This setup ensures Qwik is treated as a library and sets the test environment to jsdom. It also includes a setup file for test environment configuration.
+
+```typescript
+import {defineConfig, mergeConfig} from 'vitest/config'
+import viteConfig from './vite.config'
+
+export default defineConfig(configEnv =>
+  mergeConfig(
+    viteConfig(configEnv),
+    defineConfig({
+      // qwik-testing-library needs to consider your project as a Qwik lib
+      // if it's already a Qwik lib, you can remove this section
+      build: {
+        target: 'es2020',
+        lib: {
+          entry: './src/index.ts',
+          formats: ['es', 'cjs'],
+          fileName: (format, entryName) =>
+            `${entryName}.qwik.${format === 'es' ? 'mjs' : 'cjs'}`,
+        },
+      },
+      // configure your test environment
+      test: {
+        environment: 'jsdom',
+        setupFiles: ['./vitest.setup.ts'],
+        globals: true,
+      },
+    }),
+  ),
+)
+
+```
+
+--------------------------------
+
+### Setup User Event Instance with Options
+
+Source: https://testing-library.com/docs/user-event/setup
+
+The `userEvent.setup()` API allows you to configure an instance of `user-event` by applying workarounds to the document. This instance shares input device state across multiple interactions, enabling realistic sequential user behavior simulation. It's particularly useful for managing states like pressed keys.
+
+```typescript
+setup(options?: Options): UserEvent
+
+```
+
+```javascript
+import userEvent from '@testing-library/user-event'
+
+const user = userEvent.setup()
+
+await user.keyboard('[ShiftLeft>]') // Press Shift (without releasing it)
+await user.click(element) // Perform a click with `shiftKey: true`
+
+```
+
+--------------------------------
+
+### React Component Testing with Testing Library and Jest
+
+Source: https://testing-library.com/docs/react-testing-library/example-intro
+
+A minimal setup for testing a React component using @testing-library/react and @testing-library/user-event. It renders a component, simulates a user click, and asserts the expected outcome. Requires React, @testing-library/react, @testing-library/user-event, and @testing-library/jest-dom.
+
+```javascript
+import {render, screen} from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import '@testing-library/jest-dom'
+import Fetch from './fetch'
+
+test('loads and displays greeting', async () => {
+  // ARRANGE
+  render(<Fetch url="/greeting" />)
+
+  // ACT
+  await userEvent.click(screen.getByText('Load Greeting'))
+  await screen.findByRole('heading')
+
+  // ASSERT
+  expect(screen.getByRole('heading')).toHaveTextContent('hello there')
+  expect(screen.getByRole('button')).toBeDisabled()
+})
+```
+
+```javascript
+// import react-testing methods
+import {render, screen} from '@testing-library/react'
+// userEvent library simulates user interactions by dispatching the events that would happen if the interaction took place in a browser. 
+import userEvent from '@testing-library/user-event'
+// add custom jest matchers from jest-dom
+import '@testing-library/jest-dom'
+// the component to test
+import Fetch from './fetch'
+
+test('loads and displays greeting', async () => {
+  // Render a React element into the DOM
+  render(<Fetch url="/greeting" />)
+
+  await userEvent.click(screen.getByText('Load Greeting'))
+  // wait before throwing an error if it cannot find an element 
+  await screen.findByRole('heading')
+
+  // assert that the alert message is correct using
+  // toHaveTextContent, a custom matcher from jest-dom. 
+  expect(screen.getByRole('heading')).toHaveTextContent('hello there')
+  expect(screen.getByRole('button')).toBeDisabled()
+})
+```
+
+--------------------------------
+
+### Qwik Testing Library Entrypoint
+
+Source: https://testing-library.com/docs/qwik-testing-library/setup
+
+A placeholder entrypoint file required by @noma.to/qwik-testing-library to execute your tests. This file should not be deleted.
+
+```typescript
+/**
+ * DO NOT DELETE THIS FILE
+ *
+ * This entrypoint is needed by @noma.to/qwik-testing-library to run your tests
+ */
+
+```
+
+--------------------------------
+
+### Install React Testing Library with npm
+
+Source: https://testing-library.com/docs/react-testing-library/intro
+
+Installs React Testing Library and its peer dependency DOM Testing Library using npm. This is the basic installation for JavaScript projects.
+
+```bash
+npm install --save-dev @testing-library/react @testing-library/dom  
+```
+
+--------------------------------
+
+### Install jest-environment-jsdom-fifteen for Jest 24 or lower
+
+Source: https://testing-library.com/docs/react-testing-library/setup
+
+Installs the jest-environment-jsdom-fifteen package, recommended for Jest 24 or lower to ensure compatibility with React Testing Library's DOM requirements.
+
+```bash
+npm install --save-dev jest-environment-jsdom-fifteen
+
+```
+
+```bash
+yarn add --dev jest-environment-jsdom-fifteen
+
+```
+
+--------------------------------
+
+### Configure Mocha to use global-jsdom
+
+Source: https://testing-library.com/docs/dom-testing-library/setup
+
+Sets up the Mocha test command to automatically require and register the global-jsdom module. This ensures that the jsdom environment is set up before your Mocha tests run, simulating browser APIs in Node.js.
+
+```bash
+mocha --require global-jsdom/register  
+```
+
+--------------------------------
+
+### Vitest Setup for Qwik Testing Library
+
+Source: https://testing-library.com/docs/qwik-testing-library/setup
+
+Configures the Vitest test environment by importing DOM matchers and setting global Qwik runtime flags to simulate a browser environment for testing purposes.
+
+```typescript
+// Configure DOM matchers to work in Vitest
+import '@testing-library/jest-dom/vitest'
+
+// This has to run before qdev.ts loads. `beforeAll` is too late
+globalThis.qTest = false // Forces Qwik to run as if it was in a Browser
+globalThis.qRuntimeQrl = true
+globalThis.qDev = true
+globalThis.qInspector = false
+
+```
+
+--------------------------------
+
+### Install React Testing Library with Yarn
+
+Source: https://testing-library.com/docs/react-testing-library/intro
+
+Installs React Testing Library and its peer dependency DOM Testing Library using Yarn. This is the basic installation for JavaScript projects.
+
+```bash
+yarn add --dev @testing-library/react @testing-library/dom  
+```
+
+--------------------------------
+
+### Install bs-react-testing-library via Yarn
+
+Source: https://testing-library.com/docs/bs-react-testing-library/intro
+
+Installs the bs-react-testing-library package as a development dependency using Yarn.
+
+```bash
+yarn add --dev bs-react-testing-library  
+
+```
+
+--------------------------------
+
+### Add Vitest to project with npm
+
+Source: https://testing-library.com/docs/qwik-testing-library/setup
+
+Adds Vitest as a test runner to your Qwik project using npm. This command is executed via the Qwik CLI.
+
+```bash
+npm run qwik add vitest
+```
+
+--------------------------------
+
+### Install bs-react-testing-library via npm
+
+Source: https://testing-library.com/docs/bs-react-testing-library/intro
+
+Installs the bs-react-testing-library package as a development dependency using npm.
+
+```bash
+npm install --save-dev bs-react-testing-library  
+```
+
+--------------------------------
+
+### Jest Setup File for Testing Library
+
+Source: https://testing-library.com/docs/svelte-testing-library/setup
+
+A minimal setup file for Jest to import and enable the custom matchers provided by @testing-library/jest-dom. This allows for more semantic assertions in your tests.
+
+```javascript
+import '@testing-library/jest-dom'
+```
+
+--------------------------------
+
+### Install @solidjs/testing-library with Yarn
+
+Source: https://testing-library.com/docs/solid-testing-library/intro
+
+Installs the @solidjs/testing-library package as a development dependency using Yarn. This command is equivalent to the npm install command but is used by developers who prefer Yarn for package management.
+
+```bash
+yarn add --dev @solidjs/testing-library
+```
+
+--------------------------------
+
+### Install bs-dom-testing-library via npm
+
+Source: https://testing-library.com/docs/bs-react-testing-library/intro
+
+Installs the bs-dom-testing-library package as a development dependency using npm.
+
+```bash
+npm install --save-dev bs-dom-testing-library  
+```
+
+--------------------------------
+
+### Install DOM Testing Library with Yarn
+
+Source: https://testing-library.com/docs/dom-testing-library/install
+
+Installs the DOM Testing Library as a development dependency using Yarn. This command achieves the same outcome as the npm installation.
+
+```bash
+yarn add --dev @testing-library/dom  
+```
+
+--------------------------------
+
+### Install bs-dom-testing-library via Yarn
+
+Source: https://testing-library.com/docs/bs-react-testing-library/intro
+
+Installs the bs-dom-testing-library package as a development dependency using Yarn.
+
+```bash
+yarn add --dev bs-dom-testing-library  
+```
+
+--------------------------------
+
+### Add Vitest to project with Yarn
+
+Source: https://testing-library.com/docs/qwik-testing-library/setup
+
+Adds Vitest as a test runner to your Qwik project using Yarn. This command is executed via the Qwik CLI.
+
+```bash
+yarn run qwik add vitest
+```
+
+--------------------------------
+
+### Install nightwatch-testing-library using npm
+
+Source: https://testing-library.com/docs/nightwatch-testing-library/intro
+
+Installs the nightwatch-testing-library package as a development dependency using npm. Ensure Nightwatch is installed and configured beforehand.
+
+```bash
+npm install --save-dev @testing-library/nightwatch
+```
+
+--------------------------------
+
+### Mock API Requests with MSW setupServer
+
+Source: https://testing-library.com/docs/react-testing-library/example-intro
+
+Utilize `setupServer` from `msw` to mock API requests. This function allows you to define handlers for specific HTTP methods and endpoints, enabling you to control the responses your component receives during testing. It's crucial for isolating the component under test from actual network calls.
+
+```javascript
+import {setupServer} from 'msw/node'
+import {http, HttpResponse} from 'msw'
+
+// declare which API requests to mock  
+const server = setupServer(
+  // capture "GET /greeting" requests  
+  http.get('/greeting', (req, res, ctx) => {
+    // respond using a mocked JSON body  
+    return HttpResponse.json({greeting: 'hello there'})
+  }),
+)
+
+// establish API mocking before all tests  
+beforeAll(() => server.listen())
+// reset any request handlers that are declared as a part of our tests  
+// (i.e. for testing one-time error scenarios)  
+afterEach(() => server.resetHandlers())
+// clean up once the tests are done  
+afterAll(() => server.close())
+
+// ...
+
+test('handles server error', async () => {
+  server.use(
+    // override the initial "GET /greeting" request handler  
+    // to return a 500 Server Error  
+    http.get('/greeting', (req, res, ctx) => {
+      return new HttpResponse(null, {status: 500})
+    }),
+  )
+
+  // ...
+})
+```
+
+--------------------------------
+
+### Install nightwatch-testing-library using Yarn
+
+Source: https://testing-library.com/docs/nightwatch-testing-library/intro
+
+Installs the nightwatch-testing-library package as a development dependency using Yarn. Ensure Nightwatch is installed and configured beforehand.
+
+```bash
+yarn add --dev @testing-library/nightwatch
+```
+
+--------------------------------
+
+### Clipboard API stub setup for testing
+
+Source: https://testing-library.com/docs/user-event/clipboard
+
+Initializes userEvent with a stubbed clipboard API, enabling testing of clipboard-related workflows that would normally require a secure context.
+
+```javascript
+import { setup } from "@testing-library/user-event";
+
+const userEvent = setup();
+```
+
+--------------------------------
+
+### Install testcafe-testing-library with npm
+
+Source: https://testing-library.com/docs/testcafe-testing-library/intro
+
+Installs `testcafe` and `@testing-library/testcafe` as development dependencies using npm.
+
+```bash
+npm install --save-dev testcafe @testing-library/testcafe  
+```
+
+--------------------------------
+
+### Install @testing-library/user-event with npm
+
+Source: https://testing-library.com/docs/user-event/install
+
+Installs the @testing-library/user-event package as a development dependency using npm. This package allows you to simulate user interactions in your tests. Ensure you have Node.js and npm installed.
+
+```bash
+npm install --save-dev @testing-library/user-event
+```
+
+--------------------------------
+
+### Custom Render Setup for React Native Testing Library
+
+Source: https://testing-library.com/docs/react-native-testing-library/setup
+
+Demonstrates how to create a custom render function that includes global context providers like ThemeProvider and TranslationProvider. This allows for consistent setup across tests by re-exporting testing library functions and overriding the render method.
+
+```javascript
+import {render} from '@testing-library/react-native'
+import {ThemeProvider} from 'my-ui-lib'
+import {TranslationProvider} from 'my-i18n-lib'
+import defaultStrings from 'i18n/en-x-default'
+
+const AllTheProviders = ({children}) => {
+  return (
+    <ThemeProvider theme="light">
+      <TranslationProvider messages={defaultStrings}>
+        {children}
+      </TranslationProvider>
+    </ThemeProvider>
+  )
+}
+
+const customRender = (ui, options) =>
+  render(ui, {wrapper: AllTheProviders, ...options})
+
+// re-export everything
+export * from '@testing-library/react-native'
+
+// override render method
+export {customRender as render}
+```
+
+--------------------------------
+
+### Package.json Test Scripts
+
+Source: https://testing-library.com/docs/qwik-testing-library/setup
+
+Defines npm script commands for running Vitest tests in different modes: standard run, UI mode, and watch mode. These scripts are added to your project's package.json.
+
+```json
+{
+  "scripts": {
+    "test": "vitest run",
+    "test:ui": "vitest --ui",
+    "test:watch": "vitest"
+  }
+}
+
+```
+
+--------------------------------
+
+### Install Cypress Testing Library with Yarn
+
+Source: https://testing-library.com/docs/cypress-testing-library/intro
+
+Installs Cypress and Cypress Testing Library as development dependencies using Yarn. This command is an alternative to the npm installation for projects using Yarn.
+
+```bash
+yarn add --dev cypress @testing-library/cypress
+```
+
+--------------------------------
+
+### Add Test Scripts to package.json
+
+Source: https://testing-library.com/docs/svelte-testing-library/setup
+
+Defines npm scripts in package.json for running Vitest tests. Includes commands for running tests in watch mode, executing them once, and launching the UI.
+
+```json
+{
+  "scripts": {
+    "test": "vitest run",
+    "test:ui": "vitest --ui",
+    "test:watch": "vitest"
+  }
+}
+```
+
+--------------------------------
+
+### Install DOM Testing Library with npm
+
+Source: https://testing-library.com/docs/dom-testing-library/install
+
+Installs the DOM Testing Library as a development dependency using npm. This is the standard way to add testing utilities to your project.
+
+```bash
+npm install --save-dev @testing-library/dom  
+```
+
+--------------------------------
+
+### Install bs-platform via Yarn
+
+Source: https://testing-library.com/docs/bs-react-testing-library/intro
+
+Installs the bs-platform package as a development dependency using Yarn. This package is required by BuckleScript.
+
+```bash
+yarn add --dev bs-platform  
+
+```
+
+--------------------------------
+
+### Helper Function to Reduce React Router Testing Boilerplate (JavaScript)
+
+Source: https://testing-library.com/docs/example-react-router
+
+A utility function `renderWithRouter` that wraps the `render` function from @testing-library/react, automatically providing BrowserRouter and userEvent setup. This reduces repetitive code in tests. Dependencies: @testing-library/react, user-event, react-router-dom.
+
+```javascript
+// test utils file
+const renderWithRouter = (ui, {route = '/'} = {}) => {
+  window.history.pushState({}, 'Test page', route)
+
+  return {
+    user: userEvent.setup(),
+    ...render(ui, {wrapper: BrowserRouter}),
+  }
+}
+```
+
+--------------------------------
+
+### React Component Rendering with bs-react-testing-library
+
+Source: https://testing-library.com/docs/bs-react-testing-library/examples
+
+Renders a React component and checks if it matches the snapshot. This example uses Jest for testing and ReactTestingLibrary for rendering.
+
+```reason
+open Jest;
+open Expect;
+open ReactTestingLibrary;
+
+test("Component renders", () =>
+  <div style=ReactDOMRe.Style.make(~color="rebeccapurple", ())>
+    <h1> {ReasonReact.string("Heading")} </h1>
+  </div>
+  |> render
+  |> container
+  |> expect
+  |> toMatchSnapshot
+);
+
+```
+
+--------------------------------
+
+### Install bs-jest via npm
+
+Source: https://testing-library.com/docs/bs-react-testing-library/intro
+
+Installs the bs-jest package, a wrapper around Jest for ReasonML, as a development dependency using npm.
+
+```bash
+npm install --save-dev @glennsl/bs-jest  
+```
+
+--------------------------------
+
+### Install bs-jest via Yarn
+
+Source: https://testing-library.com/docs/bs-react-testing-library/intro
+
+Installs the bs-jest package, a wrapper around Jest for ReasonML, as a development dependency using Yarn.
+
+```bash
+yarn add --dev @glennsl/bs-jest  
+```
+
+--------------------------------
+
+### Install bs-jest-dom with npm
+
+Source: https://testing-library.com/docs/ecosystem-bs-jest-dom
+
+Installs the bs-jest-dom library as a development dependency using npm. Ensure you have npm installed and configured for your project.
+
+```bash
+npm install --save-dev bs-jest-dom  
+```
+
+--------------------------------
+
+### Install bs-jest-dom with Yarn
+
+Source: https://testing-library.com/docs/ecosystem-bs-jest-dom
+
+Installs the bs-jest-dom library as a development dependency using Yarn. This is an alternative to npm for package management.
+
+```bash
+yarn add --dev bs-jest-dom  
+```
+
+--------------------------------
+
+### Install bs-platform via npm
+
+Source: https://testing-library.com/docs/bs-react-testing-library/intro
+
+Installs the bs-platform package as a development dependency using npm. This package is required by BuckleScript.
+
+```bash
+npm install --save-dev bs-platform  
+```
+
+--------------------------------
+
+### Install testcafe-testing-library with Yarn
+
+Source: https://testing-library.com/docs/testcafe-testing-library/intro
+
+Installs `testcafe` and `@testing-library/testcafe` as development dependencies using Yarn.
+
+```bash
+yarn add --dev testcafe @testing-library/testcafe  
+```
+
+--------------------------------
+
+### Install rtl-simple-queries with npm
+
+Source: https://testing-library.com/docs/ecosystem-rtl-simple-queries
+
+Installs the rtl-simple-queries package as a development dependency using npm. This command is essential for integrating the library into your testing environment.
+
+```bash
+npm install --save-dev rtl-simple-queries
+```
+
+--------------------------------
+
+### Install user-event via npm
+
+Source: https://testing-library.com/docs/user-event/v13
+
+Installs the user-event library and its dependency @testing-library/dom as development dependencies using npm.
+
+```bash
+npm install --save-dev @testing-library/user-event @testing-library/dom  
+```
+
+--------------------------------
+
+### Configure Vitest Setup File for Jest-DOM Matchers
+
+Source: https://testing-library.com/docs/svelte-testing-library/setup
+
+Creates a vitest-setup.js file to import and enable the custom Jest-DOM expect matchers, enhancing assertion capabilities within tests.
+
+```javascript
+import '@testing-library/jest-dom/vitest'
+```
+
+--------------------------------
+
+### Install user-event via Yarn
+
+Source: https://testing-library.com/docs/user-event/v13
+
+Installs the user-event library and its dependency @testing-library/dom as development dependencies using Yarn.
+
+```bash
+yarn add --dev @testing-library/user-event @testing-library/dom  
+```
+
+--------------------------------
+
+### Simulate Input Change with @testing-library/react
+
+Source: https://testing-library.com/docs/example-input-event
+
+This snippet shows how to render a React component with an input field and simulate a change event using `fireEvent.change`. It demonstrates how to test input validation logic, such as ensuring a dollar sign is present and preventing non-numeric input. The `setup` function provides a convenient way to get the input element and other testing utilities.
+
+```javascript
+import React, {useState} from 'react'  
+import {screen, render, fireEvent} from '@testing-library/react'  
+
+function CostInput() {  
+  const [value, setValue] = useState('')  
+  
+  const removeDollarSign = value => (value[0] === '$' ? value.slice(1) : value)  
+  const getReturnValue = value => (value === '' ? '' : `$${value}`)  
+  
+  const handleChange = ev => {  
+    ev.preventDefault()  
+    const inputtedValue = ev.currentTarget.value  
+    const noDollarSign = removeDollarSign(inputtedValue)  
+    if (isNaN(noDollarSign)) return  
+    setValue(getReturnValue(noDollarSign))  
+  }  
+  
+  return <input value={value} aria-label="cost-input" onChange={handleChange} />  
+}
+
+const setup = () => {  
+  const utils = render(<CostInput />)  
+  const input = screen.getByLabelText('cost-input')  
+  return {  
+    input,  
+    ...utils,  
+  }  
+}
+
+test('It should keep a $ in front of the input', () => {  
+  const {input} = setup()  
+  fireEvent.change(input, {target: {value: '23'}})
+  expect(input.value).toBe('$23')  
+})
+test('It should allow a $ to be in the input when the value is changed', () => {  
+  const {input} = setup()  
+  fireEvent.change(input, {target: {value: '$23.0'}})
+  expect(input.value).toBe('$23.0')  
+})
+
+test('It should not allow letters to be inputted', () => {  
+  const {input} = setup()  
+  expect(input.value).toBe('') // empty before  
+  fireEvent.change(input, {target: {value: 'Good Day'}})
+  expect(input.value).toBe('') //empty after  
+})
+
+test('It should allow the $ to be deleted', () => {  
+  const {input} = setup()  
+  fireEvent.change(input, {target: {value: '23'}})
+  expect(input.value).toBe('$23') // need to make a change so React registers "" as a change  
+  fireEvent.change(input, {target: {value: ''}})
+  expect(input.value).toBe('')  
+})
+```
+
+--------------------------------
+
+### Configure Vite for SvelteKit and Testing Library
+
+Source: https://testing-library.com/docs/svelte-testing-library/setup
+
+Configures vite.config.js for SvelteKit projects, integrating the sveltekit and svelteTesting Vite plugins. Sets the testing environment to 'jsdom' and points to the setup file.
+
+```javascript
+import {defineConfig} from 'vitest/config'
+import {sveltekit} from '@sveltejs/kit/vite'
+import {svelteTesting} from '@testing-library/svelte/vite'
+
+export default defineConfig({
+  plugins: [sveltekit(), svelteTesting()],
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./vitest-setup.js'],
+  },
+})
+```
+
+--------------------------------
+
+### Install @solidjs/testing-library with npm
+
+Source: https://testing-library.com/docs/solid-testing-library/intro
+
+Installs the @solidjs/testing-library package as a development dependency using npm. This is the standard way to add testing utilities to your project if you are using npm as your package manager.
+
+```bash
+npm install --save-dev @solidjs/testing-library
+```
+
+--------------------------------
+
+### Install react-select-event with npm
+
+Source: https://testing-library.com/docs/ecosystem-react-select-event
+
+Installs the react-select-event package as a development dependency using npm. This package is used for testing react-select components.
+
+```bash
+npm install --save-dev react-select-event
+```
+
+--------------------------------
+
+### Install @testing-library/user-event with Yarn
+
+Source: https://testing-library.com/docs/user-event/install
+
+Installs the @testing-library/user-event package as a development dependency using Yarn. This package facilitates the simulation of user events within your testing environment. Make sure Yarn is set up in your project.
+
+```bash
+yarn add --dev @testing-library/user-event
+```
+
+--------------------------------
+
+### Install Preact Testing Library with npm
+
+Source: https://testing-library.com/docs/preact-testing-library/intro
+
+Installs the Preact Testing Library as a development dependency using npm. This is the standard package manager for Node.js.
+
+```bash
+npm install --save-dev @testing-library/preact  
+
+```
+
+--------------------------------
+
+### Install Preact Testing Library with Yarn
+
+Source: https://testing-library.com/docs/preact-testing-library/intro
+
+Installs the Preact Testing Library as a development dependency using Yarn. Yarn is an alternative package manager for Node.js.
+
+```bash
+yarn add --dev @testing-library/preact  
+
+```
+
+--------------------------------
+
+### Install Cypress Testing Library with npm
+
+Source: https://testing-library.com/docs/cypress-testing-library/intro
+
+Installs Cypress and Cypress Testing Library as development dependencies using npm. This is the first step to integrating the library into your project.
+
+```bash
+npm install --save-dev cypress @testing-library/cypress
+```
+
+--------------------------------
+
+### Simulate Button Click with userEvent Setup (JavaScript/TypeScript)
+
+Source: https://testing-library.com/docs/user-event/intro
+
+This snippet demonstrates how to simulate a user clicking a button using `userEvent.setup()`. It imports `userEvent` and necessary testing utilities, sets up a user instance, renders a component, simulates the click, and includes a placeholder for assertions. This approach ensures that the component behaves as a user would interact with it.
+
+```javascript
+import userEvent from '@testing-library/user-event'
+  
+// inlining  
+test('trigger some awesome feature when clicking the button', async () => {
+  const user = userEvent.setup()
+  // Import `render` and `screen` from the framework library of your choice.
+  // See https://testing-library.com/docs/dom-testing-library/install#wrappers
+  render(<MyComponent />)
+  
+  await user.click(screen.getByRole('button', {name: /click me!/i}))
+  
+  // ...assertions...
+})
+```
+
+--------------------------------
+
+### Install testing-library-selector with npm
+
+Source: https://testing-library.com/docs/ecosystem-testing-library-selector
+
+Installs the testing-library-selector library as a development dependency using npm. This command is used to add the library to your project's devDependencies in package.json.
+
+```bash
+npm install --save-dev testing-library-selector
+```
+
+--------------------------------
+
+### Install jasmine-dom with Yarn
+
+Source: https://testing-library.com/docs/ecosystem-jasmine-dom
+
+Installs the jasmine-dom library as a development dependency using Yarn. This command achieves the same outcome as the npm installation, preparing your project for enhanced DOM testing with Jasmine.
+
+```bash
+yarn add --dev @testing-library/jasmine-dom  
+```
+
+--------------------------------
+
+### Configure svelteTesting Vite Plugin Options
+
+Source: https://testing-library.com/docs/svelte-testing-library/setup
+
+Demonstrates how to configure the svelteTesting Vite plugin with options to disable automatic cleanup or the browser resolution condition, offering flexibility in test environment setup.
+
+```javascript
+svelteTesting({
+  // disable auto cleanup
+  autoCleanup: false,
+  // disable browser resolution condition
+  resolveBrowser: false,
+})
+```
+
+--------------------------------
+
+### Install react-select-event with Yarn
+
+Source: https://testing-library.com/docs/ecosystem-react-select-event
+
+Installs the react-select-event package as a development dependency using Yarn. This package facilitates testing of react-select components.
+
+```bash
+yarn add --dev react-select-event
+```
+
+--------------------------------
+
+### Test Qwik Counter Component with User Interaction
+
+Source: https://testing-library.com/docs/qwik-testing-library/example
+
+Tests a Qwik Counter component by rendering it, simulating user clicks on an increment button, and asserting that the displayed count updates correctly. It utilizes `@noma.to/qwik-testing-library` for rendering and querying, and `@testing-library/user-event` for simulating user interactions.
+
+```tsx
+// import qwik-testing methods  
+import {screen, render, waitFor} from '@noma.to/qwik-testing-library'  
+// import the userEvent methods to interact with the DOM  
+import {userEvent} from '@testing-library/user-event'  
+// import the component to be tested  
+import {Counter} from './counter'  
+  
+// describe the test suite  
+describe('<Counter />', () => {  
+  // describe the test case  
+  it('should increment the counter', async () => {  
+    // setup user event  
+    const user = userEvent.setup()  
+    // render the component into the DOM  
+    await render(<Counter />)  
+  
+    // retrieve the 'increment count' button  
+    const incrementBtn = screen.getByRole('button', {name: /increment count/})  
+    // click the button twice  
+    await user.click(incrementBtn)  
+    await user.click(incrementBtn)  
+  
+    // assert that the counter is now 2  
+    expect(await screen.findByText(/count:2/)).toBeInTheDocument()  
+  })  
+})  
+
+```
+
+--------------------------------
+
+### Clipboard API Stub for Testing
+
+Source: https://testing-library.com/docs/user-event/options
+
+When simulating `cut` or `copy` events, `user-event` can interact with the Clipboard API. In test environments where the real Clipboard API is often unavailable, `setup()` replaces `navigator.clipboard` with a stub. The `writeToClipboard` option controls whether this stub is used. It defaults to `false` when calling APIs directly and `true` when using an instance from `setup()`.
+
+```javascript
+// Default when calling APIs directly: false
+// Default when using setup() instance: true
+```
+
+--------------------------------
+
+### Install Puppeteer Testing Library with npm
+
+Source: https://testing-library.com/docs/pptr-testing-library/intro
+
+Installs the necessary packages, puppeteer and pptr-testing-library, as development dependencies using npm.
+
+```bash
+npm install --save-dev puppeteer pptr-testing-library  
+
+```
+
+--------------------------------
+
+### Install @testing-library/svelte with npm
+
+Source: https://testing-library.com/docs/svelte-testing-library/intro
+
+Install the Svelte Testing Library as a development dependency using npm. This library is built on top of dom-testing-library.
+
+```bash
+npm install --save-dev @testing-library/svelte
+```
+
+--------------------------------
+
+### Install CLI Testing Library with npm
+
+Source: https://testing-library.com/docs/ecosystem-cli-testing-library
+
+Installs the CLI Testing Library as a development dependency using npm. This is the standard package manager for Node.js.
+
+```bash
+npm install --save-dev cli-testing-library  
+```
+
+--------------------------------
+
+### Install riot-testing-library with npm
+
+Source: https://testing-library.com/docs/ecosystem-riot-testing-library
+
+Install the riot-testing-library package as a development dependency using npm. This command adds the library to your project's devDependencies in package.json.
+
+```bash
+npm install --save-dev riot-testing-library
+```
+
+--------------------------------
+
+### Install testing-library-selector with Yarn
+
+Source: https://testing-library.com/docs/ecosystem-testing-library-selector
+
+Installs the testing-library-selector library as a development dependency using Yarn. This command is used to add the library to your project's devDependencies in package.json.
+
+```bash
+yarn add --dev testing-library-selector
+```
+
+--------------------------------
+
+### Install CLI Testing Library with Yarn
+
+Source: https://testing-library.com/docs/ecosystem-cli-testing-library
+
+Installs the CLI Testing Library as a development dependency using Yarn. Yarn is an alternative package manager for Node.js.
+
+```bash
+yarn add --dev cli-testing-library  
+```
+
+--------------------------------
+
+### Install @testing-library/user-event and @testing-library/dom
+
+Source: https://testing-library.com/docs/react-testing-library/migrate-from-enzyme
+
+Install the necessary testing libraries using npm or Yarn. These packages are required for simulating user events and interacting with the DOM in your React tests.
+
+```bash
+npm install --save-dev @testing-library/user-event @testing-library/dom
+```
+
+```bash
+yarn add --dev @testing-library/user-event @testing-library/dom
+```
+
+--------------------------------
+
+### Install rtl-simple-queries with Yarn
+
+Source: https://testing-library.com/docs/ecosystem-rtl-simple-queries
+
+Installs the rtl-simple-queries package as a development dependency using Yarn. This is an alternative to npm for managing project dependencies.
+
+```bash
+yarn add --dev rtl-simple-queries
+```
+
+--------------------------------
+
+### Install React Testing Library with TypeScript and npm
+
+Source: https://testing-library.com/docs/react-testing-library/intro
+
+Installs React Testing Library, DOM Testing Library, and TypeScript type definitions for React and ReactDOM using npm. This ensures full type coverage for TypeScript projects.
+
+```bash
+npm install --save-dev @testing-library/react @testing-library/dom @types/react @types/react-dom  
+```
+
+--------------------------------
+
+### Install riot-testing-library with Yarn
+
+Source: https://testing-library.com/docs/ecosystem-riot-testing-library
+
+Install the riot-testing-library package as a development dependency using Yarn. This command adds the library to your project's devDependencies in package.json.
+
+```bash
+yarn add --dev riot-testing-library
+```
+
+--------------------------------
+
+### Configure Vite for Svelte and Testing Library
+
+Source: https://testing-library.com/docs/svelte-testing-library/setup
+
+Sets up the vite.config.js file to include the svelte and svelteTesting Vite plugins. It configures the test environment to 'jsdom' and specifies the setup file for custom matchers.
+
+```javascript
+import {defineConfig} from 'vitest/config'
+import {svelte} from '@sveltejs/vite-plugin-svelte'
+import {svelteTesting} from '@testing-library/svelte/vite'
+
+export default defineConfig({
+  plugins: [svelte(), svelteTesting()],
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./vitest-setup.js'],
+  },
+})
+```
+
+--------------------------------
+
+### Install @testing-library/webdriverio with Yarn
+
+Source: https://testing-library.com/docs/webdriverio-testing-library/intro
+
+Installs the @testing-library/webdriverio package as a development dependency using Yarn. This command is an alternative to npm for managing project dependencies.
+
+```bash
+yarn add --dev @testing-library/webdriverio
+```
+
+--------------------------------
+
+### Install @testing-library/svelte with Yarn
+
+Source: https://testing-library.com/docs/svelte-testing-library/intro
+
+Install the Svelte Testing Library as a development dependency using Yarn. This library leverages dom-testing-library for its query logic.
+
+```bash
+yarn add --dev @testing-library/svelte
+```
+
+--------------------------------
+
+### Install React Testing Library and jest-dom with npm
+
+Source: https://testing-library.com/docs/react-testing-library/migrate-from-enzyme
+
+Installs the core React Testing Library and the jest-dom helper library as development dependencies using npm. These are essential for writing declarative and user-centric tests with Jest.
+
+```bash
+npm install --save-dev @testing-library/react @testing-library/jest-dom  
+```
+
+--------------------------------
+
+### Install Puppeteer Testing Library with Yarn
+
+Source: https://testing-library.com/docs/pptr-testing-library/intro
+
+Installs the necessary packages, puppeteer and pptr-testing-library, as development dependencies using Yarn.
+
+```bash
+yarn add --dev puppeteer pptr-testing-library  
+
+```
+
+--------------------------------
+
+### Install @testing-library/webdriverio with npm
+
+Source: https://testing-library.com/docs/webdriverio-testing-library/intro
+
+Installs the @testing-library/webdriverio package as a development dependency using npm. This is the first step to integrate dom-testing-library queries into WebdriverIO projects.
+
+```bash
+npm install --save-dev @testing-library/webdriverio
+```
+
+--------------------------------
+
+### JavaScript Test: Basic Svelte Component
+
+Source: https://testing-library.com/docs/svelte-testing-library/example
+
+Tests a basic Svelte component using @testing-library/svelte and @testing-library/user-event with Vitest. It verifies initial state and verifies that the greeting appears after a button click. Dependencies include testing-library/svelte, testing-library/user-event, and vitest.
+
+```javascript
+import {render, screen} from '@testing-library/svelte'
+import {userEvent} from '@testing-library/user-event'
+import {expect, test} from 'vitest'
+
+import Subject from './basic.svelte'
+
+test('no initial greeting', () => {
+  render(Subject, {name: 'World'})
+
+  const button = screen.getByRole('button', {name: 'Greet'})
+  const greeting = screen.queryByText(/hello/iu)
+
+  expect(button).toBeInTheDocument()
+  expect(greeting).not.toBeInTheDocument()
+})
+
+test('greeting appears on click', async () => {
+  const user = userEvent.setup()
+  render(Subject, {name: 'World'})
+
+  const button = screen.getByRole('button')
+  await user.click(button)
+  const greeting = screen.getByText(/hello world/iu)
+
+  expect(greeting).toBeInTheDocument()
+})
+
+```
+
+--------------------------------
+
+### Install bs-jest-dom with Yarn
+
+Source: https://testing-library.com/docs/ecosystem-bs-jest-dom
+
+Installs the bs-jest-dom library as a development dependency using Yarn. This is an alternative to npm for package management.
+
+```bash
+yarn add --dev bs-jest-dom  
+```
+
+--------------------------------
+
+### Configure Test Scripts in package.json
+
+Source: https://testing-library.com/docs/svelte-testing-library/setup
+
+Adds npm scripts to run Jest tests. Includes options for running tests on the src directory and for running tests in watch mode, utilizing Node.js experimental VM modules for ESM compatibility.
+
+```json
+{
+  "scripts": {
+    "test": "npx --node-options=\"--experimental-vm-modules\" jest src",
+    "test:watch": "npx --node-options=\"--experimental-vm-modules\" jest src --watch"
+  }
+}
+```
+
+--------------------------------
+
+### Install jest-native with Yarn
+
+Source: https://testing-library.com/docs/ecosystem-jest-native
+
+This snippet demonstrates how to add the jest-native package as a development dependency using Yarn. This command is equivalent to the npm installation but uses Yarn's package management.
+
+```bash
+yarn add --dev @testing-library/jest-native  
+
+```
+
+--------------------------------
+
+### Install React Testing Library with TypeScript and Yarn
+
+Source: https://testing-library.com/docs/react-testing-library/intro
+
+Installs React Testing Library, DOM Testing Library, and TypeScript type definitions for React and ReactDOM using Yarn. This ensures full type coverage for TypeScript projects.
+
+```bash
+yarn add --dev @testing-library/react @testing-library/dom @types/react @types/react-dom  
+```
+
+--------------------------------
+
+### DOM Element Querying with bs-dom-testing-library (getByText)
+
+Source: https://testing-library.com/docs/bs-react-testing-library/examples
+
+Demonstrates how to query DOM elements using the `getByText` function from bs-dom-testing-library. It supports string, regex, and function matchers. Requires bs-webapi for DOM manipulation and event creation.
+
+```reason
+open Jest;
+open DomTestingLibrary;
+open Expect;
+
+type parser;
+
+[@bs.new]
+external domParser : unit => parser = "DOMParser";
+
+[@bs.send.pipe : parser]
+external parseFromString : ( string, [@bs.as "text/html"] _) => Dom.element = "";
+
+[@bs.get]
+external body : Dom.element => Dom.element = "";
+
+[@bs.get]
+external firstChild : Dom.element => Dom.element = "";
+
+let div = domParser()
+  |> parseFromString({"j|
+      <div>
+        <b title="greeting">Hello,</b>
+        <p data-testid="world"> World!</p>
+        <input type="text" placeholder="Enter something" />
+        <input type="text" value="Some value" />
+        <img src="" alt="Alt text" />
+      </div>
+    |j})
+  |> body
+  |> firstChild;
+
+describe("getByText", () => {
+  test("works with string matcher", () => {
+    let actual = div |> getByText(~matcher=`Str("Hello,"));
+
+    expect(actual) |> toMatchSnapshot;
+  });
+
+  test("works with regex matcher", () => {
+    let actual = div |> getByText(~matcher=`RegExp([%bs.re "/\\w!/" ]));
+
+    expect(actual) |> toMatchSnapshot;
+  });
+
+  test("works with function matcher", () => {
+    let matcher = ( _text, node ) => (node |> tagName) === "P";
+    let actual = div |> getByText(~matcher=`Func(matcher));
+
+    expect(actual) |> toMatchSnapshot;
+  });
+});
+
+```

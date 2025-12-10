@@ -1,0 +1,415 @@
+# Storybook
+
+Storybook is a frontend workshop for building UI components and pages in isolation. It provides a development environment and playground for UI components across multiple frameworks including React, Vue, Angular, Svelte, and Web Components.
+
+## Core Concepts
+
+### Component Story Format (CSF 3.0)
+
+Define component examples with metadata, args, and interaction tests using modern CSF syntax.
+
+```typescript
+// Button.stories.tsx
+import type { Meta, StoryObj } from '@storybook/react';
+import { expect, within, userEvent } from 'storybook/test';
+import { Button } from './Button';
+
+// Meta defines component-level configuration
+const meta = {
+  title: 'Components/Button',
+  component: Button,
+  tags: ['autodocs'], // Auto-generate documentation
+  argTypes: {
+    variant: {
+      control: 'select',
+      options: ['primary', 'secondary', 'danger'],
+    },
+    size: {
+      control: 'radio',
+      options: ['small', 'medium', 'large'],
+    },
+    backgroundColor: { control: 'color' },
+  },
+  args: {
+    label: 'Button',
+  },
+  parameters: {
+    layout: 'centered',
+    docs: {
+      description: {
+        component: 'A versatile button component with multiple variants.',
+      },
+    },
+  },
+} satisfies Meta<typeof Button>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+// Basic story with args override
+export const Primary: Story = {
+  args: {
+    variant: 'primary',
+    label: 'Primary Button',
+  },
+};
+
+// Story with custom render function
+export const WithCounter: Story = {
+  args: {
+    label: 'Increment',
+  },
+  render: (args) => {
+    const [count, setCount] = React.useState(0);
+    return (
+      <div>
+        <Button {...args} onClick={() => setCount(count + 1)} />
+        <p>Count: {count}</p>
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const button = canvas.getByRole('button');
+
+    // Simulate user interactions
+    await userEvent.click(button);
+    await expect(canvas.getByText('Count: 1')).toBeInTheDocument();
+
+    await userEvent.click(button);
+    await expect(canvas.getByText('Count: 2')).toBeInTheDocument();
+  },
+};
+
+// Story with loaders for async data
+export const WithAsyncData: Story = {
+  loaders: [
+    async () => ({
+      user: await fetchUser('123'),
+    }),
+  ],
+  render: (args, { loaded: { user } }) => (
+    <Button {...args} label={`Hello, ${user.name}`} />
+  ),
+};
+```
+
+## Configuration
+
+### Main Configuration (.storybook/main.ts)
+
+```typescript
+import type { StorybookConfig } from '@storybook/react-vite';
+
+const config: StorybookConfig = {
+  // Story file locations with glob patterns
+  stories: [
+    '../src/**/*.stories.@(js|jsx|ts|tsx|mdx)',
+    {
+      directory: '../src/components',
+      titlePrefix: 'UI',
+      files: '*.stories.*',
+    },
+  ],
+
+  // Addons extend Storybook functionality
+  addons: [
+    '@storybook/addon-essentials',    // Includes docs, controls, actions, viewport, backgrounds, etc.
+    '@storybook/addon-a11y',          // Accessibility testing
+    '@storybook/addon-themes',        // Theme switching
+    '@storybook/addon-vitest',        // Vitest integration
+    '@storybook/addon-links',         // Navigate between stories
+    '@chromatic-com/storybook',       // Visual testing
+  ],
+
+  // Framework and builder configuration
+  framework: {
+    name: '@storybook/react-vite',
+    options: {
+      builder: {
+        viteConfigPath: './vite.config.ts',
+      },
+    },
+  },
+
+  // TypeScript configuration
+  typescript: {
+    check: false,
+    reactDocgen: 'react-docgen-typescript',
+    reactDocgenTypescriptOptions: {
+      shouldExtractLiteralValuesFromEnum: true,
+      propFilter: (prop) =>
+        prop.parent ? !/node_modules/.test(prop.parent.fileName) : true,
+    },
+  },
+
+  // Static assets directory
+  staticDirs: ['../public'],
+
+  // Core configuration
+  core: {
+    disableTelemetry: true,
+  },
+
+  // Documentation settings
+  docs: {
+    autodocs: 'tag',
+    defaultName: 'Documentation',
+  },
+
+  // Custom Vite configuration
+  async viteFinal(config, { configType }) {
+    const { mergeConfig } = await import('vite');
+
+    return mergeConfig(config, {
+      resolve: {
+        alias: {
+          '@': '/src',
+        },
+      },
+      define: {
+        'process.env.NODE_ENV': JSON.stringify(configType.toLowerCase()),
+      },
+    });
+  },
+};
+
+export default config;
+```
+
+### Preview Configuration (.storybook/preview.ts)
+
+```typescript
+import type { Preview } from '@storybook/react';
+import { themes } from '@storybook/theming';
+import { withThemeByClassName } from '@storybook/addon-themes';
+
+const preview: Preview = {
+  // Global parameters apply to all stories
+  parameters: {
+    // Configure the actions addon
+    actions: { argTypesRegex: '^on[A-Z].*' },
+
+    // Configure controls addon
+    controls: {
+      matchers: {
+        color: /(background|color)$/i,
+        date: /Date$/i,
+      },
+      expanded: true,
+      sort: 'requiredFirst',
+    },
+
+    // Customize the docs theme
+    docs: {
+      theme: themes.light,
+      toc: {
+        title: 'Table of Contents',
+        headingSelector: 'h2, h3',
+      },
+    },
+
+    // Set default layout
+    layout: 'centered',
+
+    // Configure backgrounds
+    backgrounds: {
+      default: 'light',
+      values: [
+        { name: 'light', value: '#ffffff' },
+        { name: 'dark', value: '#1a1a1a' },
+        { name: 'gray', value: '#f5f5f5' },
+      ],
+    },
+
+    // Configure viewport addon
+    viewport: {
+      viewports: {
+        mobile: { name: 'Mobile', styles: { width: '375px', height: '667px' } },
+        tablet: { name: 'Tablet', styles: { width: '768px', height: '1024px' } },
+        desktop: { name: 'Desktop', styles: { width: '1280px', height: '800px' } },
+      },
+    },
+  },
+
+  // Global decorators wrap all stories
+  decorators: [
+    // Theme decorator for CSS class-based theming
+    withThemeByClassName({
+      themes: {
+        light: 'light-theme',
+        dark: 'dark-theme',
+      },
+      defaultTheme: 'light',
+    }),
+
+    // Custom decorator for providers
+    (Story, context) => {
+      return (
+        <div style={{ padding: '2rem' }}>
+          <Story />
+        </div>
+      );
+    },
+  ],
+
+  // Global args apply to all stories
+  args: {
+    disabled: false,
+  },
+
+  // Global arg types
+  argTypes: {
+    onClick: { action: 'clicked' },
+  },
+};
+
+export default preview;
+```
+
+## Testing Integration
+
+### Interaction Tests
+
+```typescript
+import type { Meta, StoryObj } from '@storybook/react';
+import { expect, within, userEvent, waitFor } from 'storybook/test';
+import { LoginForm } from './LoginForm';
+
+const meta: Meta<typeof LoginForm> = {
+  component: LoginForm,
+  parameters: {
+    layout: 'centered',
+  },
+};
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const SuccessfulLogin: Story = {
+  args: {
+    onSubmit: async (credentials) => ({ success: true }),
+  },
+  play: async ({ canvasElement, args, step }) => {
+    const canvas = within(canvasElement);
+
+    await step('Enter credentials', async () => {
+      // Type into inputs
+      await userEvent.type(canvas.getByLabelText('Email'), 'user@example.com');
+      await userEvent.type(canvas.getByLabelText('Password'), 'password123');
+    });
+
+    await step('Submit form', async () => {
+      // Click submit button
+      await userEvent.click(canvas.getByRole('button', { name: /log in/i }));
+    });
+
+    await step('Verify success', async () => {
+      // Wait for async result
+      await waitFor(
+        () => expect(canvas.getByText('Login successful')).toBeInTheDocument(),
+        { timeout: 3000 }
+      );
+    });
+
+    await step('Verify callback called', async () => {
+      // Verify function was called with correct args
+      await expect(args.onSubmit).toHaveBeenCalledWith({
+        email: 'user@example.com',
+        password: 'password123',
+      });
+    });
+  },
+};
+```
+
+### Module Automocking (Storybook 10+)
+
+```typescript
+import type { Meta, StoryObj } from '@storybook/react';
+import { expect, fn, mocked } from 'storybook/test';
+import { UserProfile } from './UserProfile';
+import * as api from '../services/api';
+
+// Mock the entire module
+vi.mock('../services/api');
+
+const meta: Meta<typeof UserProfile> = {
+  component: UserProfile,
+  parameters: {
+    layout: 'centered',
+  },
+};
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  beforeEach: () => {
+    // Setup mocks before each story
+    mocked(api.fetchUser).mockResolvedValue({
+      id: '1',
+      name: 'John Doe',
+      email: 'john@example.com',
+    });
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    // Wait for async data to load
+    await waitFor(() => {
+      expect(canvas.getByText('John Doe')).toBeInTheDocument();
+    });
+
+    // Verify mock was called
+    expect(api.fetchUser).toHaveBeenCalledWith('1');
+  },
+};
+```
+
+## Best Practices
+
+### Story Organization
+- Use CSF 3.0 format for modern syntax
+- Group related stories with `title` hierarchy
+- Use `tags` for autodocs and filtering
+
+### Component Isolation
+- Build components without business logic
+- Use decorators for providers and contexts
+- Mock external dependencies
+
+### Documentation
+- Enable autodocs with `tags: ['autodocs']`
+- Add descriptions to components and args
+- Use MDX for complex documentation
+
+### Testing
+- Write interaction tests with `play` function
+- Test accessibility with `@storybook/addon-a11y`
+- Use Chromatic for visual regression
+
+### Performance
+- Use Vite builder for faster HMR
+- Lazy load stories when possible
+- Optimize assets and static files
+
+## Commands
+
+```bash
+# Initialize Storybook in an existing project
+npx storybook@latest init
+
+# Start development server
+npx storybook dev -p 6006
+
+# Build static Storybook for deployment
+npx storybook build -o storybook-static
+
+# Run interaction tests
+npx test-storybook
+```
+
+## Summary
+
+Storybook provides a comprehensive development environment for building, testing, and documenting UI components in isolation. Version 10+ introduces ESM-only architecture, module automocking, enhanced tag filtering, and improved TypeScript support. Integration with testing tools, accessibility addons, and visual regression testing makes it essential for modern component-driven development.

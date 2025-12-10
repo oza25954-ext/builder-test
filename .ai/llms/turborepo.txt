@@ -1,0 +1,784 @@
+# Turborepo - High-Performance Monorepo Build System
+
+Turborepo is a high-performance build system for JavaScript and TypeScript codebases, written in Rust with TypeScript tooling packages. It optimizes monorepo workflows through intelligent caching, parallel execution, and task orchestration. The system uses content-addressable storage to cache task outputs based on input hashes, supporting both local filesystem and remote caching via Vercel API. Turborepo automatically detects package managers (npm, yarn, pnpm, bun), parses workspace configurations and lockfiles, and builds dependency graphs to execute tasks in topological order with configurable concurrency limits.
+
+The architecture consists of several core components: a CLI entry point with smart version routing (shim), a package graph builder that discovers workspace structure, a task graph engine that resolves dependencies and orchestrates execution, a multi-layered caching system with async remote uploads, and a task visitor that handles hash calculation, cache restoration, process execution, and result collection. The system integrates with Git for efficient file change tracking, supports CI/CD platforms with automatic environment detection, and provides an LSP server for IDE integration with turbo.json validation and autocomplete.
+
+## CLI Entry Point and Command Structure
+
+Running turbo commands with automatic version resolution and routing
+
+```bash
+# Basic task execution - runs build task across all packages
+turbo run build
+
+# Run multiple tasks in sequence
+turbo run build test lint
+
+# Filter tasks by package scope
+turbo run build --filter=@myapp/*
+
+# Run tasks in a specific package and its dependencies
+turbo run test --filter=...@myapp/web
+
+# Development mode with file watching
+turbo run dev --filter=@myapp/web
+
+# CI mode with remote cache read-only
+turbo run build test --remote-cache-read-only --cache-dir=.turbo/cache
+
+# Dry run to see what would execute
+turbo run build --dry=json
+
+# Run with summarize output
+turbo run build --summarize
+
+# Force execution without cache
+turbo run build --force
+
+# Continue on error
+turbo run test --continue
+
+# Limit concurrency
+turbo run build --concurrency=4
+
+# Expected output shows cache hits and task execution
+#
+# • Running build
+# • Packages in scope: 5
+# • Tasks: 5 successful, 5 total
+# • Cached: 3 (60.0%)
+# • Time: 4.2s >>> FULL TURBO
+```
+
+## Configuration with turbo.json
+
+Defining task pipelines, dependencies, and caching behavior
+
+```json
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "tui",
+  "globalPassThroughEnv": [
+    "CI",
+    "VERCEL",
+    "NODE_ENV"
+  ],
+  "globalEnv": [
+    "DATABASE_URL"
+  ],
+  "globalDependencies": [
+    ".env",
+    "tsconfig.json"
+  ],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": [".next/**", "!.next/cache/**", "dist/**"],
+      "cache": true,
+      "outputLogs": "new-only"
+    },
+    "test": {
+      "dependsOn": ["build"],
+      "outputs": ["coverage/**"],
+      "cache": true,
+      "env": ["NODE_ENV"]
+    },
+    "lint": {
+      "dependsOn": ["^build"],
+      "cache": true
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true,
+      "interruptible": true
+    },
+    "type-check": {
+      "dependsOn": ["^build"],
+      "cache": true
+    }
+  }
+}
+```
+
+## Package Graph Construction
+
+Building workspace dependency graphs from package manager configurations
+
+```rust
+use turborepo_repository::package_graph::{PackageGraph, PackageGraphBuilder};
+use turborepo_repository::discovery::PackageDiscovery;
+use turbopath::AbsoluteSystemPath;
+
+// Package graph building is automatic in RunBuilder
+// This shows conceptual flow:
+
+// 1. Discover workspace root and package manager
+let repo_root = AbsoluteSystemPath::new("/path/to/repo")?;
+let discovery = PackageDiscovery::new(repo_root)?;
+
+// 2. Package manager auto-detection (npm, yarn, pnpm, bun)
+// Reads package.json, pnpm-workspace.yaml, etc.
+let package_manager = discovery.detect_package_manager()?;
+
+// 3. Build package graph with all workspace packages
+let package_graph = PackageGraphBuilder::new(repo_root, package_manager)
+    .with_workspace_config(workspace_config)
+    .build()?;
+
+// 4. Access package information
+for (name, package) in package_graph.packages() {
+    println!("Package: {}", name);
+    println!("Path: {}", package.path());
+    println!("Dependencies: {:?}", package.dependencies());
+}
+
+// Result: Graph of all workspace packages with dependency relationships
+// Used to determine topological execution order
+```
+
+## Task Graph Engine
+
+Building and executing task dependency graphs
+
+```rust
+use turborepo_lib::engine::{Engine, EngineBuilder};
+use turborepo_lib::task_graph::TaskDefinition;
+
+// Engine building is handled by RunBuilder
+// This demonstrates conceptual structure:
+
+// 1. Create engine builder with package graph
+let mut engine_builder = EngineBuilder::new(
+    &package_graph,
+    &turbo_json,
+    root_turbo_json
+)?;
+
+// 2. Add tasks with dependencies
+// Task IDs format: "package-name#task-name"
+engine_builder.add_task("@myapp/web#build")?;
+engine_builder.add_task("@myapp/shared#build")?;
+
+// 3. Build engine (validates and resolves dependencies)
+let engine = engine_builder.build()?;
+
+// 4. Execute tasks in topological order
+let results = engine.execute(
+    visitor,      // Task visitor handles execution
+    concurrency,  // Max concurrent tasks
+    signal_handler // For cancellation
+).await?;
+
+// Expected flow:
+// - Tasks are executed in dependency order
+// - Tasks with no dependencies run in parallel (up to concurrency limit)
+// - Each task is hashed, checked in cache, then executed or restored
+// - Results are collected and summarized
+```
+
+## Task Hashing and Cache Keys
+
+Generating content-based cache keys from task inputs
+
+```rust
+use turborepo_lib::task_hash::{TaskHasher, GlobalHashable};
+
+// Task hashing happens automatically in visitor
+// This shows conceptual structure:
+
+// 1. Calculate global hash (shared across all tasks)
+let global_hash = GlobalHashable {
+    lockfile_hash: lockfile.hash()?,
+    global_file_dependencies: vec![".env", "tsconfig.json"],
+    global_env: vec!["DATABASE_URL"],
+    package_manager: "pnpm",
+}.hash()?;
+
+// 2. Calculate task-specific hash
+let task_hash = TaskHasher::new()
+    .with_global_hash(&global_hash)
+    .with_task_definition(&task_def)
+    .with_package_dependencies(&pkg_deps)
+    .with_input_files(&input_files)  // Tracked via git
+    .with_env_vars(&env_vars)
+    .hash()?;
+
+// Example hash: "7d8f4a3b2e1c9f0a"
+//
+// Hash is used as cache key
+// Same inputs = same hash = cache hit
+// Changed input = different hash = cache miss
+```
+
+## Cache System API
+
+Multi-layered caching with local and remote storage
+
+```rust
+use turborepo_cache::{AsyncCache, CacheConfig, CacheActions, CacheSource};
+use turborepo_cache::fs::FSCache;
+use turborepo_cache::http::HTTPCache;
+
+// Cache setup (simplified from actual RunBuilder flow)
+let cache_config = CacheConfig {
+    local: CacheActions { read: true, write: true },
+    remote: CacheActions { read: true, write: true },
+};
+
+// Local filesystem cache
+let fs_cache = FSCache::new(
+    cache_dir,           // .turbo/cache
+    repo_root,
+    workers
+)?;
+
+// Remote HTTP cache (Vercel API)
+let http_cache = HTTPCache::new(
+    api_client,
+    api_auth,
+    signature_auth
+)?;
+
+// AsyncCache multiplexes local + remote
+let cache = AsyncCache::new(
+    fs_cache,
+    http_cache,
+    cache_config
+)?;
+
+// Cache operations (automatic in task execution)
+// 1. Check cache
+if let Some(cache_hit) = cache.fetch(task_hash).await? {
+    println!("Cache hit from: {:?}", cache_hit.source);
+    cache.restore_outputs(task_hash, output_dirs).await?;
+    return Ok(CacheResult::Hit);
+}
+
+// 2. Execute task on cache miss
+let output = execute_task(task)?;
+
+// 3. Save to cache (remote upload is async)
+cache.save_outputs(
+    task_hash,
+    output_dirs,
+    duration_ms
+).await?;
+
+// Result: Outputs are cached locally immediately,
+// remote upload happens in background
+```
+
+## Remote Cache API Client
+
+Interacting with Vercel Remote Cache API
+
+```rust
+use turborepo_api_client::{APIClient, CacheClient, Client};
+use reqwest::Method;
+
+// Client setup
+let api_client = APIClient::new(
+    "https://vercel.com/api",
+    "turbo v2.0.0",
+    use_preflight
+)?;
+
+// Authentication
+let user = api_client.get_user(&token).await?;
+let teams = api_client.get_teams(&token).await?;
+let team = api_client.get_team(&token, "team_id").await?;
+
+// Cache operations
+// 1. Check if artifact exists
+let exists = api_client.artifact_exists(
+    task_hash,
+    &token,
+    Some("team_id"),
+    Some("team_slug")
+).await?;
+
+// 2. Fetch artifact from remote cache
+if let Some(response) = api_client.fetch_artifact(
+    task_hash,
+    &token,
+    Some("team_id"),
+    Some("team_slug")
+).await? {
+    let bytes = response.bytes().await?;
+    // Extract tarball to restore outputs
+}
+
+// 3. Upload artifact to remote cache
+api_client.put_artifact(
+    task_hash,
+    artifact_stream,    // Gzipped tarball stream
+    body_length,
+    duration_ms,
+    signature_tag,      // Optional cryptographic signature
+    &token,
+    Some("team_id"),
+    Some("team_slug")
+).await?;
+
+// 4. Check caching status
+let status = api_client.get_caching_status(
+    &token,
+    Some("team_id"),
+    Some("team_slug")
+).await?;
+
+// Result: Artifact is stored in Vercel's remote cache
+// Available to all team members with proper authentication
+```
+
+## Monorepo Workspace Setup
+
+Creating a new Turborepo monorepo from scratch
+
+```bash
+# Create new monorepo using create-turbo
+npx create-turbo@latest my-monorepo
+
+# Interactive prompts:
+# - Package manager? (npm, pnpm, yarn)
+# - Template? (basic, design-system, kitchen-sink)
+#
+# Generated structure:
+# my-monorepo/
+# ├── apps/
+# │   ├── web/          # Next.js app
+# │   └── docs/         # Documentation site
+# ├── packages/
+# │   ├── ui/           # Shared UI components
+# │   ├── eslint-config/
+# │   └── typescript-config/
+# ├── turbo.json        # Turborepo config
+# ├── package.json      # Root package
+# └── pnpm-workspace.yaml
+
+cd my-monorepo
+
+# Install dependencies
+pnpm install
+
+# Run builds across all packages
+pnpm run build
+
+# Run development servers
+pnpm run dev
+
+# Run tests
+pnpm run test
+```
+
+## Code Generation with turbo gen
+
+Scaffolding new packages and components
+
+```bash
+# Generate a new package in workspace
+npx turbo gen workspace
+
+# Interactive prompts:
+# - Package name? @myapp/new-package
+# - Package type? (app, package)
+# - Copy from existing? (optional)
+#
+# Generated:
+# packages/new-package/
+# ├── package.json
+# ├── src/
+# │   └── index.ts
+# └── tsconfig.json
+
+# Generate using custom Plop template
+npx turbo gen
+
+# With custom config in turbo/generators/config.ts:
+import type { PlopTypes } from "@turbo/gen";
+
+export default function generator(plop: PlopTypes.NodePlopAPI): void {
+  plop.setGenerator("component", {
+    description: "Create a new React component",
+    prompts: [
+      {
+        type: "input",
+        name: "name",
+        message: "Component name?"
+      }
+    ],
+    actions: [
+      {
+        type: "add",
+        path: "packages/ui/src/{{pascalCase name}}.tsx",
+        templateFile: "templates/component.hbs"
+      }
+    ]
+  });
+}
+
+# Result: New components and packages follow consistent structure
+```
+
+## Task Filtering and Scoping
+
+Targeting specific packages and tasks
+
+```bash
+# Run tasks in specific package
+turbo run build --filter=@myapp/web
+
+# Run tasks in multiple packages
+turbo run build --filter=@myapp/web --filter=@myapp/api
+
+# Run tasks in package and its dependencies
+turbo run build --filter=...@myapp/web
+
+# Run tasks in package and its dependents
+turbo run build --filter=@myapp/shared...
+
+# Run tasks affected by git changes
+turbo run test --filter=[HEAD^1]
+
+# Run tasks in packages matching glob pattern
+turbo run lint --filter="./packages/*"
+
+# Exclude packages
+turbo run build --filter=!@myapp/docs
+
+# Combine filters
+turbo run test --filter=...@myapp/web --filter=[HEAD^1]
+
+# Expected output:
+# • Packages in scope: 3
+# • Tasks:
+#   @myapp/shared#build
+#   @myapp/ui#build
+#   @myapp/web#build
+```
+
+## CI/CD Integration with Remote Cache
+
+Optimizing builds in continuous integration
+
+```yaml
+# .github/workflows/ci.yml
+name: CI
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v2
+        with:
+          version: 8
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Build
+        run: pnpm turbo run build test lint
+        env:
+          TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+          TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+
+      # Artifacts are automatically cached remotely
+      # Subsequent runs restore from cache
+      # Cache is shared across all CI runs and developers
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy
+        run: pnpm turbo run build --filter=@myapp/web
+        env:
+          TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+          TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+
+      # Build is restored from cache instantly
+      # Deploy only what changed
+```
+
+## Authentication and Team Linking
+
+Connecting to Vercel Remote Cache
+
+```bash
+# Login to Vercel account
+turbo login
+
+# Browser opens for authentication
+# Token is saved to ~/.turbo/config.json
+
+# Link repository to team
+turbo link
+
+# Prompts:
+# - Select team/scope
+# - Confirm remote caching enabled
+#
+# Saves team info to .turbo/config.json
+
+# Verify connection
+turbo run build --dry=json
+
+# Check remote cache status
+# Output includes:
+# {
+#   "remoteCacheStatus": {
+#     "enabled": true,
+#     "team": "my-team",
+#     "signature": false
+#   }
+# }
+
+# Unlink repository
+turbo unlink
+
+# Logout
+turbo logout
+
+# Environment variables (for CI)
+export TURBO_TOKEN="your-token"
+export TURBO_TEAM="your-team-slug"
+turbo run build  # Uses env vars for auth
+```
+
+## Task Dependencies and Topological Execution
+
+Defining task relationships and execution order
+
+```json
+{
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "test": {
+      "dependsOn": ["build"],
+      "outputs": ["coverage/**"]
+    },
+    "lint": {
+      "dependsOn": []
+    },
+    "deploy": {
+      "dependsOn": ["build", "test", "lint"],
+      "outputs": []
+    }
+  }
+}
+```
+
+```bash
+# Running 'turbo run deploy' executes in order:
+#
+# 1. Packages with no dependencies:
+#    - @myapp/shared#lint (parallel)
+#    - @myapp/ui#lint (parallel)
+#    - @myapp/web#lint (parallel)
+#
+# 2. ^build means topological (dependency packages first):
+#    - @myapp/shared#build
+#    - @myapp/ui#build (waits for shared)
+#    - @myapp/web#build (waits for ui)
+#
+# 3. test depends on build in same package:
+#    - @myapp/shared#test
+#    - @myapp/ui#test
+#    - @myapp/web#test
+#
+# 4. deploy waits for all previous tasks:
+#    - @myapp/web#deploy
+
+turbo run deploy
+
+# Output:
+# • Packages in scope: 3
+# • Tasks: 13 successful, 13 total
+# • Cached: 8 (61.5%)
+# • Time: 12.4s
+```
+
+## Environment Variable Handling
+
+Managing environment variables in task hashing
+
+```json
+{
+  "globalEnv": [
+    "DATABASE_URL",
+    "API_KEY"
+  ],
+  "globalPassThroughEnv": [
+    "CI",
+    "NODE_ENV"
+  ],
+  "tasks": {
+    "build": {
+      "env": [
+        "NEXT_PUBLIC_*",
+        "PUBLIC_URL"
+      ],
+      "passThroughEnv": [
+        "VERCEL",
+        "VERCEL_ENV"
+      ]
+    }
+  }
+}
+```
+
+```bash
+# env: Variables that affect task hash
+# - Changes trigger cache miss
+# - Values are included in hash calculation
+
+# passThroughEnv: Variables passed to task but don't affect hash
+# - Changes don't trigger cache miss
+# - Useful for CI flags, deployment targets
+
+# Example:
+export DATABASE_URL="postgres://localhost/mydb"
+export NEXT_PUBLIC_API_URL="https://api.example.com"
+export CI="true"
+
+turbo run build
+
+# DATABASE_URL and NEXT_PUBLIC_API_URL affect hash
+# CI is passed through but doesn't affect hash
+# Changing CI value won't invalidate cache
+```
+
+## Package-Level Configuration Override
+
+Extending and overriding root turbo.json in packages
+
+```json
+// packages/web/turbo.json
+{
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "outputs": [".next/**", "!.next/cache/**"],
+      "env": ["NEXT_PUBLIC_*"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}
+```
+
+```bash
+# Package turbo.json extends root configuration
+# Merges with root tasks
+# Package-specific settings override root
+
+turbo run build --filter=@myapp/web
+
+# Uses merged configuration:
+# - Root dependsOn: ["^build"]
+# - Package outputs: [".next/**", "!.next/cache/**"]
+# - Package env: ["NEXT_PUBLIC_*"]
+# - Global env from root
+```
+
+## Watch Mode for Development
+
+Running tasks with file watching and automatic re-execution
+
+```bash
+# Start dev servers with watch mode
+turbo watch dev --filter=@myapp/web
+
+# Watches for file changes
+# Automatically re-runs dev task on changes
+# Respects task dependencies
+
+# With multiple tasks
+turbo watch build test --filter=@myapp/ui
+
+# File changes trigger:
+# 1. Re-run build
+# 2. Re-run test (waits for build)
+
+# Configuration for watch mode tasks:
+# {
+#   "tasks": {
+#     "dev": {
+#       "cache": false,
+#       "persistent": true,
+#       "interruptible": true
+#     }
+#   }
+# }
+#
+# persistent: Task doesn't exit (dev servers)
+# interruptible: Can be interrupted by watch mode
+```
+
+## Pruning for Docker Builds
+
+Creating minimal workspace subsets for deployment
+
+```bash
+# Prune workspace to only include web app and its dependencies
+turbo prune @myapp/web --docker
+
+# Generated structure in out/:
+# out/
+# ├── json/                    # Package JSONs
+# │   ├── package.json
+# │   ├── packages/ui/package.json
+# │   └── apps/web/package.json
+# ├── full/                    # Full source code
+# │   ├── package.json
+# │   ├── turbo.json
+# │   ├── packages/ui/
+# │   └── apps/web/
+# └── pnpm-lock.yaml
+
+# Use in Dockerfile:
+# FROM node:20 AS base
+# RUN corepack enable
+#
+# FROM base AS pruner
+# WORKDIR /app
+# COPY . .
+# RUN turbo prune @myapp/web --docker
+#
+# FROM base AS installer
+# WORKDIR /app
+# COPY --from=pruner /app/out/json/ .
+# COPY --from=pruner /app/out/pnpm-lock.yaml .
+# RUN pnpm install --frozen-lockfile
+#
+# COPY --from=pruner /app/out/full/ .
+# RUN pnpm turbo run build --filter=@myapp/web
+#
+# FROM base AS runner
+# WORKDIR /app
+# COPY --from=installer /app .
+# CMD ["node", "apps/web/dist/index.js"]
+
+# Result: Minimal Docker image with only required dependencies
+```
+
+## Turborepo is a high-performance build orchestration system designed specifically for JavaScript and TypeScript monorepos, leveraging Rust for core performance and TypeScript for developer tooling. Its primary use cases include accelerating CI/CD pipelines through intelligent caching (both local and remote), coordinating parallel task execution across multiple packages in a workspace, and maintaining consistency through shared configuration and dependencies. The remote caching capability allows teams to share build artifacts via Vercel's infrastructure, eliminating redundant work across developers and CI runs. Turborepo excels in monorepos with multiple applications (web, mobile, docs) sharing common libraries (UI components, utilities, API clients), where proper dependency management and incremental builds are critical.
+
+The system integrates seamlessly with existing package managers (npm, pnpm, yarn, bun) without requiring migration, working as a task runner layer on top of existing workspace configurations. Integration patterns include wrapping package.json scripts with turbo run commands, configuring task pipelines in turbo.json with dependency relationships using the ^ topological prefix, and setting up remote caching through simple authentication with Vercel. For Docker deployments, turbo prune creates minimal workspace subsets containing only necessary dependencies, significantly reducing image size. The watch mode supports active development with automatic task re-execution on file changes, while filtering capabilities allow precise targeting of affected packages using git history or glob patterns. Turborepo's content-addressable caching ensures correctness while maximizing speed, making it ideal for large-scale monorepos where build times and cache effectiveness are business-critical.
