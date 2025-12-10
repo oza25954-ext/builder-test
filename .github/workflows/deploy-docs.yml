@@ -31,13 +31,22 @@ jobs:
         with:
           ref: ${{ inputs.branch }}
 
-      - name: Check Ruby version
+      - name: Verify Ruby installation
         run: |
-          ruby --version || (echo "Ruby is not installed. Please install Ruby 3.3 or later." && exit 1)
+          if ! command -v ruby &> /dev/null; then
+            echo "Error: Ruby is not installed. Please install Ruby 3.3 or later on the self-hosted runner."
+            exit 1
+          fi
+          ruby --version
 
-      - name: Install Bundler
+      - name: Install or update Bundler
         run: |
-          gem install bundler --no-document
+          if command -v bundler &> /dev/null; then
+            gem update bundler --no-document
+          else
+            gem install bundler --no-document
+          fi
+          bundler --version
 
       - name: Install Jekyll dependencies
         working-directory: docs
