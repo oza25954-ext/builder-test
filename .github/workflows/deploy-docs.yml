@@ -22,24 +22,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
-    name: Build and Deploy Docs
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
+    name: Build Jekyll Site
+    runs-on: [self-hosted, Linux, X64]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           ref: ${{ inputs.branch }}
 
-      - name: Setup Ruby for Jekyll
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: "3.3"
-          bundler-cache: true
-          working-directory: docs
+      - name: Check Ruby version
+        run: |
+          ruby --version || (echo "Ruby is not installed. Please install Ruby 3.3 or later." && exit 1)
+
+      - name: Install Bundler
+        run: |
+          gem install bundler --no-document
 
       - name: Install Jekyll dependencies
         working-directory: docs
@@ -48,6 +46,27 @@ jobs:
       - name: Build Jekyll site
         working-directory: docs
         run: bundle exec jekyll build --destination ../_site
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jekyll-site
+          path: _site
+          retention-days: 1
+
+  deploy:
+    name: Deploy to GitHub Pages
+    runs-on: ubuntu-latest
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: jekyll-site
+          path: _site
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
