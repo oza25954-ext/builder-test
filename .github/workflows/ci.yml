@@ -15,8 +15,8 @@ env:
   NODE_VERSION: 22
 
 jobs:
-  quality-checks:
-    name: Quality Checks
+  ci:
+    name: CI Pipeline
     runs-on: [self-hosted, Linux, X64]
     steps:
       - name: Checkout repository
@@ -39,20 +39,6 @@ jobs:
 
       - name: Run tests
         run: pnpm test
-
-  build:
-    name: Build
-    runs-on: [self-hosted, Linux, X64]
-    needs: quality-checks
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js and pnpm
-        uses: ./.github/actions/setup-node-pnpm
-        with:
-          pnpm-version: ${{ env.PNPM_VERSION }}
-          node-version: ${{ env.NODE_VERSION }}
 
       - name: Restore Next.js cache
         uses: actions/cache@v4
