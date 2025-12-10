@@ -15,108 +15,62 @@ env:
   NODE_VERSION: 22
 
 jobs:
-  quality-checks:
-    name: Quality Checks
+  ci:
+    name: CI Pipeline
     runs-on: [self-hosted, Linux, X64]
-    strategy:
-      fail-fast: false
-      matrix:
-        check: [audit, lint, type-check]
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - uses: pnpm/action-setup@v4
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
         with:
           version: ${{ env.PNPM_VERSION }}
 
-      - uses: actions/setup-node@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
 
-      - name: Cache node_modules
+      - name: Determine pnpm store path
+        id: pnpm-store
+        run: echo "PNPM_STORE_PATH=$(pnpm store path --silent)" >> "$GITHUB_ENV"
+
+      - name: Restore pnpm cache
+        id: pnpm-cache
         uses: actions/cache@v4
         with:
           path: |
+            ${{ env.PNPM_STORE_PATH }}
             node_modules
             apps/*/node_modules
             packages/*/node_modules
-          key: node-modules-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: node-modules-${{ runner.os }}-
+          key: pnpm-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: pnpm-${{ runner.os }}-
 
-      - run: pnpm install --frozen-lockfile
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --prefer-offline
 
-      - name: Run ${{ matrix.check }}
-        run: |
-          case "${{ matrix.check }}" in
-            audit)
-              pnpm audit --audit-level moderate
-              ;;
-            lint)
-              pnpm lint
-              ;;
-            type-check)
-              pnpm check-types
-              ;;
-          esac
+      - name: Run security audit
+        run: pnpm audit
 
-  build:
-    name: Build
-    needs: quality-checks
-    runs-on: [self-hosted, Linux, X64]
-    steps:
-      - uses: actions/checkout@v4
+      - name: Run lint
+        run: pnpm lint
 
-      - uses: pnpm/action-setup@v4
-        with:
-          version: ${{ env.PNPM_VERSION }}
+      - name: Run type check
+        run: pnpm check-types
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: pnpm
-
-      - name: Cache node_modules
-        uses: actions/cache@v4
-        with:
-          path: |
-            node_modules
-            apps/*/node_modules
-            packages/*/node_modules
-          key: node-modules-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: node-modules-${{ runner.os }}-
-
-      - run: pnpm install --frozen-lockfile
-
-      - name: Cache Next.js
+      - name: Restore Next.js cache
         uses: actions/cache@v4
         with:
           path: apps/web/.next/cache
-          key: nextjs-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}-${{ hashFiles('apps/web/**', 'packages/**') }}
-          restore-keys: nextjs-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}-
+          key: nextjs-${{ runner.os }}-${{ hashFiles('apps/web/**/*.ts', 'apps/web/**/*.tsx', 'packages/**', '**/pnpm-lock.yaml') }}
+          restore-keys: nextjs-${{ runner.os }}-
 
       - name: Build project
         run: pnpm build
 
-      - name: Verify build output
-        run: |
-          echo "=== Current directory ==="
-          pwd
-          echo ""
-          echo "=== apps/web contents ==="
-          ls -la apps/web/
-          echo ""
-          echo "=== Checking .next directory ==="
-          if [ -d "apps/web/.next" ]; then
-            echo "✅ apps/web/.next exists"
-            echo "Size: $(du -sh apps/web/.next | cut -f1)"
-            echo "Files: $(find apps/web/.next -type f | wc -l)"
-          else
-            echo "❌ apps/web/.next NOT FOUND"
-            echo "Searching for .next directories..."
-            find . -name ".next" -type d 2>/dev/null || echo "No .next found anywhere"
-            exit 1
-          fi
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
