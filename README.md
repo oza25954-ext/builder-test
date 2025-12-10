@@ -20,13 +20,13 @@ Uygulama: http://localhost:3000
 
 Tüm detaylı dokümantasyon [`docs/`](./docs/) klasöründe bulunmaktadır:
 
-- **[Getting Started](./docs/getting-started.html)** - Kurulum ve komutlar
-- **[Architecture](./docs/architecture.html)** - Mimari ve Domain-Driven Design
-- **[Development Guide](./docs/development.html)** - Geliştirme rehberi ve kod kalitesi
-- **[Testing Guide](./docs/testing.html)** - Test yazma rehberi
-- **[Dependency Management](./docs/dependencies.html)** - Dependency yönetimi
-- **[Migration Documentation](./docs/migration-documentation.html)** - Migration stratejisi
-- **[Implementation Plan](./docs/implementation-plan.html)** - Detaylı implementasyon planı
+- **[Getting Started](./docs/getting-started.md)** - Kurulum ve komutlar
+- **[Architecture](./docs/architecture.md)** - Mimari ve Domain-Driven Design
+- **[Development Guide](./docs/development.md)** - Geliştirme rehberi ve kod kalitesi
+- **[Testing Guide](./docs/testing.md)** - Test yazma rehberi
+- **[Dependency Management](./docs/dependencies.md)** - Dependency yönetimi
+- **[Migration Documentation](./docs/migration-documentation.md)** - Migration stratejisi
+- **[Implementation Plan](./docs/implementation-plan.md)** - Detaylı implementasyon planı
 
 ## 🛠️ Teknolojiler
 
@@ -66,7 +66,7 @@ pnpm format           # Prettier formatla
 pnpm storybook        # Storybook
 ```
 
-Tüm komutlar için: [Getting Started](./docs/getting-started.html)
+Tüm komutlar için: [Getting Started](./docs/getting-started.md)
 
 ## 🔗 Bağlantılar
 
