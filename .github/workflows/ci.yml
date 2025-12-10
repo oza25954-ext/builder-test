@@ -16,12 +16,8 @@ env:
 
 jobs:
   quality-checks:
-    name: ${{ matrix.check }}
+    name: Quality Checks
     runs-on: [self-hosted, Linux, X64]
-    strategy:
-      fail-fast: false
-      matrix:
-        check: [lint, type-check, test, security-audit]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,21 +28,17 @@ jobs:
           pnpm-version: ${{ env.PNPM_VERSION }}
           node-version: ${{ env.NODE_VERSION }}
 
-      - name: Run ${{ matrix.check }}
-        if: matrix.check == 'lint'
+      - name: Run security audit
+        run: pnpm audit
+
+      - name: Run lint
         run: pnpm lint
 
-      - name: Run ${{ matrix.check }}
-        if: matrix.check == 'type-check'
+      - name: Run type check
         run: pnpm check-types
 
-      - name: Run ${{ matrix.check }}
-        if: matrix.check == 'test'
+      - name: Run tests
         run: pnpm test
-
-      - name: Run ${{ matrix.check }}
-        if: matrix.check == 'security-audit'
-        run: pnpm audit
 
   build:
     name: Build
