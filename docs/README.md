@@ -40,8 +40,15 @@ Workflow otomatik olarak:
 - `testing.md` - Test rehberi
 - `dependencies.md` - Dependency yönetimi
 - `architecture.md` - Mimari detayları
+- `migration-overview.md` - Migration dokümanlarına hızlı bakış
+- `migration-plan.md` - Path bazlı migration planı
 - `migration-documentation.md` - Migration dokümantasyonu
 - `implementation-plan.md` - Implementasyon planı
+- `incremental-migration-roadmap.md` - Sprint bazlı 24 haftalık yol haritası
+- `path-migration-mapping.md` - Eski → yeni tüm path eşleştirmeleri
+- `cross-app-navigation-strategies.md` - Uygulamalar arası yönlendirme stratejileri
+- `nginx-coexistence-architecture.md` - Hibrit deployment mimarisi
+- `risk-analysis-mitigation-plan.md` - Risk analizi ve mitigasyon planı
 - `_config.yml` - Jekyll konfigürasyonu
 
 ## Jekyll Tema

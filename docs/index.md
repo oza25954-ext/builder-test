@@ -115,11 +115,18 @@ Her push/PR'da GitHub Actions çalışır:
 - [Testing Guide](./testing.html) - Test yazma rehberi ve best practices
 - [Dependency Management](./dependencies.html) - Dependency yönetimi ve kuralları
 
-### Mimari
+### Mimari & Migration
 
 - [Architecture](./architecture.html) - Mimari detayları ve Domain-Driven Design
+- [Migration Overview](./migration-overview.html) - Migration kütüphanesine hızlı bakış
+- [Migration Plan](./migration-plan.html) - Path bazlı incremental geçiş stratejisi
 - [Migration Documentation](./migration-documentation.html) - Kapsamlı migration stratejisi ve teknik dokümantasyon
 - [Implementation Plan](./implementation-plan.html) - Detaylı implementasyon planı ve adım adım rehber
+- [Incremental Migration Roadmap](./incremental-migration-roadmap.html) - 24 haftalık sprint bazlı yol haritası
+- [Path Migration Mapping](./path-migration-mapping.html) - Eski → yeni tüm path eşleştirmeleri
+- [Cross-App Navigation Strategies](./cross-app-navigation-strategies.html) - Legacy/Next.js arası kesintisiz yönlendirme
+- [Nginx Co-Existence Architecture](./nginx-coexistence-architecture.html) - Hibrit deployment ve trafik yönlendirme
+- [Risk Analysis and Mitigation Plan](./risk-analysis-mitigation-plan.html) - Risk matrisi ve önlemler
 
 ### Dış Bağlantılar
 
