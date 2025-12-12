@@ -1,11 +1,76 @@
 /* eslint-env node */
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  reactStrictMode: true,
+
+  // Security: Hide Next.js branding
+  poweredByHeader: false,
+
+  // Monorepo packages
   transpilePackages: [
     "@pegasus/design-system",
     "@pegasus/domain-booking",
     "@pegasus/domain-profile",
   ],
+
+  // Image Optimization
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
+
+  // Compiler Options
+  compiler: {
+    // Remove console.log in production (keep error and warn)
+    removeConsole:
+      process.env.NODE_ENV === "production"
+        ? { exclude: ["error", "warn"] }
+        : false,
+  },
+
+  // Performance Optimizations
+  experimental: {
+    // Improves tree-shaking for heavy libraries
+    optimizePackageImports: ["@mui/material", "@mui/icons-material"],
+  },
+
+  // Dev Experience: Better logging for server fetches
+  logging: {
+    fetches: {
+      fullUrl: true,
+    },
+  },
+
+  // Security Headers
+  headers: async () => {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          {
+            key: "X-DNS-Prefetch-Control",
+            value: "on",
+          },
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains; preload",
+          },
+          {
+            key: "X-Content-Type-Options",
+            value: "nosniff",
+          },
+          {
+            key: "X-Frame-Options",
+            value: "SAMEORIGIN",
+          },
+          {
+            key: "Referrer-Policy",
+            value: "origin-when-cross-origin",
+          },
+        ],
+      },
+    ];
+  },
+
   ...(process.env.NEXTJS_STANDALONE === "true" && { output: "standalone" }),
 };
 export default nextConfig;

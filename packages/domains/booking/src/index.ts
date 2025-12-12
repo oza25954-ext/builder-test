@@ -13,15 +13,6 @@ export {
   useLazyGetBookingByIdQuery,
 } from "./api/bookingApi";
 
-// API Handlers (for Next.js API routes)
-export {
-  getBookings,
-  getBookingById,
-  createBooking,
-  updateBooking,
-  cancelBooking,
-} from "./api/handlers";
-
 // UI Components
 export { BookingCard } from "./ui/components/BookingCard";
 
@@ -32,3 +23,6 @@ export { useBookingDetail } from "./ui/hooks/useBookingDetail";
 // UI Screens
 export { BookingScreen } from "./ui/screens/BookingScreen";
 export { BookingDetailScreen } from "./ui/screens/BookingDetailScreen";
+
+// Redux State
+export { bookingSlice } from "./state/bookingSlice";

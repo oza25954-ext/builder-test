@@ -1,4 +1,4 @@
-import type { Booking, BookingDetail } from "../models/Booking";
+import type { Booking, BookingDetail } from "@pegasus/domain-booking";
 
 /**
  * Booking API Handlers

@@ -1,33 +1,19 @@
-import type { ComponentType, ReactNode } from "react";
+"use client";
 
 import { PageContainer } from "@pegasus/design-system";
 
 import { BookingCard } from "../components/BookingCard";
 import { useBooking } from "../hooks/useBooking";
 
-type BookingScreenProps = {
-  LinkComponent?: ComponentType<{ href: string; children: ReactNode }>;
-};
-
-export const BookingScreen = ({ LinkComponent }: BookingScreenProps = {}) => {
+export const BookingScreen = () => {
   const { bookings, loading, error } = useBooking();
 
   if (loading) {
-    return (
-      <PageContainer>
-        <h1>Rezervasyonlarım</h1>
-        <p style={{ marginTop: "24px" }}>Yükleniyor...</p>
-      </PageContainer>
-    );
+    return <p style={{ marginTop: "24px" }}>Yükleniyor...</p>;
   }
 
   if (error) {
-    return (
-      <PageContainer>
-        <h1>Rezervasyonlarım</h1>
-        <p style={{ marginTop: "24px", color: "error" }}>Hata: {error}</p>
-      </PageContainer>
-    );
+    return <p style={{ marginTop: "24px", color: "error" }}>Hata: {error}</p>;
   }
 
   return (
@@ -41,17 +27,9 @@ export const BookingScreen = ({ LinkComponent }: BookingScreenProps = {}) => {
           marginTop: "24px",
         }}
       >
-        {bookings.length === 0 ? (
-          <p>Henüz rezervasyonunuz bulunmamaktadır.</p>
-        ) : (
-          bookings.map((booking) => (
-            <BookingCard
-              key={booking.id}
-              {...booking}
-              LinkComponent={LinkComponent}
-            />
-          ))
-        )}
+        {bookings.map((booking) => (
+          <BookingCard key={booking.id} {...booking} />
+        ))}
       </div>
     </PageContainer>
   );

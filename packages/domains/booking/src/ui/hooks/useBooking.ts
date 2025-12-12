@@ -1,11 +1,11 @@
-import { useGetBookingsQuery } from "../../api/bookingApi";
-
 /**
  * useBooking Hook - RTK Query Wrapper
  */
 
+import { useGetBookingsQuery } from "../../api/bookingApi";
+
 export const useBooking = () => {
-  const { data, isLoading, error, refetch } = useGetBookingsQuery();
+  const { data, isLoading, error, refetch } = useGetBookingsQuery(undefined);
 
   return {
     bookings: data ?? [],

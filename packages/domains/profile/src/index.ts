@@ -9,9 +9,6 @@ export {
   useLazyGetProfileQuery,
 } from "./api/profileApi";
 
-// API Handlers (for Next.js API routes)
-export { getProfile, updateProfile } from "./api/handlers";
-
 // UI Components
 export { ProfileCard } from "./ui/components/ProfileCard";
 

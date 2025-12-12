@@ -1,4 +1,5 @@
 import { styled } from "@mui/material/styles";
+export { styled };
 
 export * from "./theme";
 export * from "./providers/PegasusThemeProvider";
@@ -51,5 +52,3 @@ export * from "./components/loading/PageLoading";
 
 // Error components
 export * from "./components/error/ErrorDisplay";
-
-export { styled };

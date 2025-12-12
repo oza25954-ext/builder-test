@@ -1,8 +1,3 @@
-"use client";
-
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-
 import { BookingDetailScreen } from "@pegasus/domain-booking";
 
 type BookingDetailPageProps = {
@@ -11,23 +6,10 @@ type BookingDetailPageProps = {
   }>;
 };
 
-const BookingDetailPage = ({ params }: BookingDetailPageProps) => {
-  const router = useRouter();
-  const [id, setId] = useState<string | null>(null);
+const BookingDetailPage = async ({ params }: BookingDetailPageProps) => {
+  const { id } = await params;
 
-  useEffect(() => {
-    params.then((resolvedParams) => {
-      setId(resolvedParams.id);
-    });
-  }, [params]);
-
-  if (!id) {
-    return <div>Yükleniyor...</div>;
-  }
-
-  return (
-    <BookingDetailScreen id={id} onNavigate={(path) => router.push(path)} />
-  );
+  return <BookingDetailScreen id={id} />;
 };
 
 export default BookingDetailPage;

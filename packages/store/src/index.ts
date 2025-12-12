@@ -6,17 +6,8 @@ export {
   type AppDispatch,
 } from "./store";
 
-// Root reducer
-export { rootReducer } from "./rootReducer";
-
-// Listener middleware
-export { listenerMiddleware } from "./listeners";
-
 // Hooks
-export { useAppDispatch, useAppSelector } from "./hooks";
-
-// Domain selectors
-// export { bookingSelectors, profileSelectors } from "./domainSelectors";
+export { useAppDispatch, useAppSelector, setupStoreListeners } from "./hooks";
 
 // Store Provider
 export { StoreProvider } from "./provider";

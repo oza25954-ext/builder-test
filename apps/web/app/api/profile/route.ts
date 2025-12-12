@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-
-import { getProfile, updateProfile } from "@pegasus/domain-profile";
+import { getProfile, updateProfile } from "./handlers";
 
 /**
  * GET /api/profile

@@ -1,5 +1,3 @@
-import type { ComponentType, ReactNode } from "react";
-
 import {
   Button,
   Card,
@@ -10,10 +8,10 @@ import {
 } from "@pegasus/design-system";
 
 import type { Booking } from "../../models/Booking";
+import { useAppDispatch } from "@pegasus/store";
+import { bookingSlice } from "../../state";
 
-type BookingCardProps = Booking & {
-  LinkComponent?: ComponentType<{ href: string; children: ReactNode }>;
-};
+type BookingCardProps = Booking;
 
 export const BookingCard = ({
   id,
@@ -22,33 +20,8 @@ export const BookingCard = ({
   destination,
   date,
   status,
-  LinkComponent,
 }: BookingCardProps) => {
-  const getStatusColor = (): "success" | "warning" | "error" | "default" => {
-    switch (status) {
-      case "confirmed":
-        return "success";
-      case "pending":
-        return "warning";
-      case "cancelled":
-        return "error";
-      default:
-        return "default";
-    }
-  };
-
-  const getStatusLabel = (): string => {
-    switch (status) {
-      case "confirmed":
-        return "Onaylandı";
-      case "pending":
-        return "Beklemede";
-      case "cancelled":
-        return "İptal Edildi";
-      default:
-        return status;
-    }
-  };
+  const appDispatch = useAppDispatch();
 
   return (
     <Card>
@@ -68,37 +41,57 @@ export const BookingCard = ({
             </Typography>
           </Box>
           <Chip
-            label={getStatusLabel()}
-            color={getStatusColor()}
+            label={getStatusLabel(status)}
+            color={getStatusColor(status)}
             size="small"
           />
         </Box>
         <Typography variant="body2" color="text.secondary" mb={2}>
           Tarih: {date}
         </Typography>
-        {LinkComponent ? (
-          <Button
-            variant="outlined"
-            size="small"
-            component={LinkComponent}
-            href={`/booking/${id}`}
-          >
-            Detayları Gör
-          </Button>
-        ) : (
-          <Button
-            variant="outlined"
-            size="small"
-            onClick={() => {
-              if (typeof window !== "undefined") {
-                window.location.href = `/booking/${id}`;
-              }
-            }}
-          >
-            Detayları Gör
-          </Button>
-        )}
+
+        <Button
+          variant="outlined"
+          size="small"
+          onClick={() => {
+            appDispatch(bookingSlice.actions.setSelectedBookingId(id));
+
+            if (typeof window !== "undefined") {
+              window.location.href = `/booking/${id}`;
+            }
+          }}
+        >
+          Detayları Gör
+        </Button>
       </CardContent>
     </Card>
   );
+};
+
+const getStatusColor = (
+  status: string,
+): "success" | "warning" | "error" | "default" => {
+  switch (status) {
+    case "confirmed":
+      return "success";
+    case "pending":
+      return "warning";
+    case "cancelled":
+      return "error";
+    default:
+      return "default";
+  }
+};
+
+const getStatusLabel = (status: string): string => {
+  switch (status) {
+    case "confirmed":
+      return "Onaylandı";
+    case "pending":
+      return "Beklemede";
+    case "cancelled":
+      return "İptal Edildi";
+    default:
+      return status;
+  }
 };

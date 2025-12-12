@@ -5,7 +5,7 @@ import { fn } from "storybook/test";
 import { Button } from "@pegasus/design-system";
 
 const meta = {
-  title: "Example/Button",
+  title: "Components/Button",
   component: Button,
   parameters: {
     layout: "centered",

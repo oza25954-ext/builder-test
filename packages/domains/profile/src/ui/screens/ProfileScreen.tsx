@@ -1,4 +1,4 @@
-import { PageContainer, Button } from "@pegasus/design-system";
+import { PageContainer } from "@pegasus/design-system";
 
 import { ProfileCard } from "../components/ProfileCard";
 import { useProfile } from "../hooks/useProfile";
@@ -6,44 +6,26 @@ import { useProfile } from "../hooks/useProfile";
 export const ProfileScreen = () => {
   const { profile, loading, error } = useProfile();
 
-  if (loading) {
-    return (
-      <PageContainer>
-        <h1>Profilim</h1>
-        <p style={{ marginTop: "24px" }}>Yükleniyor...</p>
-      </PageContainer>
-    );
-  }
+  const renderContent = () => {
+    if (loading) {
+      return <p style={{ marginTop: "24px" }}>Yükleniyor...</p>;
+    }
 
-  if (error) {
-    return (
-      <PageContainer>
-        <h1>Profilim</h1>
-        <p style={{ marginTop: "24px", color: "error" }}>Hata: {error}</p>
-      </PageContainer>
-    );
-  }
+    if (error) {
+      return <p style={{ marginTop: "24px", color: "error" }}>Hata: {error}</p>;
+    }
 
-  if (!profile) {
-    return (
-      <PageContainer>
-        <h1>Profilim</h1>
-        <p style={{ marginTop: "24px" }}>Profil bulunamadı</p>
-      </PageContainer>
-    );
-  }
+    if (!profile) {
+      return <p style={{ marginTop: "24px" }}>Profil bulunamadı</p>;
+    }
+
+    return <ProfileCard profile={profile} />;
+  };
 
   return (
     <PageContainer>
       <h1>Profilim</h1>
-      <div style={{ marginTop: "24px" }}>
-        <ProfileCard profile={profile} />
-      </div>
-      <div style={{ marginTop: "24px", display: "flex", gap: "16px" }}>
-        <Button variant="outlined" color="secondary">
-          Profili Düzenle
-        </Button>
-      </div>
+      {renderContent()}
     </PageContainer>
   );
 };

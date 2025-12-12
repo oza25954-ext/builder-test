@@ -1,11 +1,7 @@
-"use client";
-
-import Link from "next/link";
-
 import { BookingScreen } from "@pegasus/domain-booking";
 
-const BookingPage = () => {
-  return <BookingScreen LinkComponent={Link} />;
+const BookingPage = async () => {
+  return <BookingScreen />;
 };
 
 export default BookingPage;

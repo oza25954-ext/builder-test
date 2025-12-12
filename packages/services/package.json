@@ -2,7 +2,7 @@
   "name": "@pegasus/services",
   "version": "0.1.0",
   "private": true,
-  "description": "RTK Query management for Pegasus",
+  "description": "RTK Query api services for Pegasus",
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "exports": {

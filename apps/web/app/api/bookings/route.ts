@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-
-import { getBookings, createBooking } from "@pegasus/domain-booking";
+import { createBooking, getBookings } from "./handlers";
 
 /**
  * GET /api/bookings

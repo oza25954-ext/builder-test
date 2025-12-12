@@ -1,7 +1,5 @@
 import localFont from "next/font/local";
 
-import { StoreProvider } from "@pegasus/store";
-
 import { Providers } from "../providers/Providers";
 
 import type { Metadata } from "next";
@@ -25,11 +23,9 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <html lang="tr">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        <StoreProvider>
-          <Providers>
-            <AppLayout>{children}</AppLayout>
-          </Providers>
-        </StoreProvider>
+        <Providers>
+          <AppLayout>{children}</AppLayout>
+        </Providers>
       </body>
     </html>
   );

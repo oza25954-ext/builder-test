@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-
-import { cancelBooking } from "@pegasus/domain-booking";
+import { cancelBooking } from "../../handlers";
 
 /**
  * POST /api/bookings/:id/cancel

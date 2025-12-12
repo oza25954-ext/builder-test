@@ -1,3 +1,5 @@
+"use client";
+
 import {
   PageContainer,
   Card,
@@ -10,33 +12,20 @@ import { useBookingDetail } from "../hooks/useBookingDetail";
 
 type BookingDetailScreenProps = {
   id: string;
-  onNavigate?: (path: string) => void;
 };
 
 export const BookingDetailScreen = ({ id }: BookingDetailScreenProps) => {
   const { booking, loading, error } = useBookingDetail(id);
 
   if (loading) {
-    return (
-      <PageContainer>
-        <Typography variant="h4" component="h1" gutterBottom>
-          Rezervasyon Detayı
-        </Typography>
-        <p>Yükleniyor...</p>
-      </PageContainer>
-    );
+    return <p>Yükleniyor...</p>;
   }
 
   if (error || !booking) {
     return (
-      <PageContainer>
-        <Typography variant="h4" component="h1" gutterBottom>
-          Rezervasyon Detayı
-        </Typography>
-        <p style={{ color: "error" }}>
-          Hata: {error || "Rezervasyon bulunamadı"}
-        </p>
-      </PageContainer>
+      <p style={{ color: "error" }}>
+        Hata: {error || "Rezervasyon bulunamadı"}
+      </p>
     );
   }
 

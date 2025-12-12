@@ -1,11 +1,11 @@
-import type { UserProfile } from "../models/UserProfile";
-
 /**
  * Profile API Handlers
  *
  * Server-side handlers for Next.js API routes.
  * Contains business logic separated from Next.js route handlers.
  */
+
+import { UserProfile } from "@pegasus/domain-profile";
 
 /**
  * Mock profile data
