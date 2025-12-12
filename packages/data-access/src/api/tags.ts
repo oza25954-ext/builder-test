@@ -13,7 +13,6 @@ export const CACHE_TAGS = {
 
   // Profile Domain
   PROFILE: "Profile",
-  PROFILE_SETTINGS: "ProfileSettings",
 
   // User Domain (future)
   USER: "User",

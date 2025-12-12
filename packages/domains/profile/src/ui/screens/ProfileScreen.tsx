@@ -1,15 +1,9 @@
-import type { ComponentType, ReactNode } from "react";
-
 import { PageContainer, Button } from "@pegasus/design-system";
 
 import { ProfileCard } from "../components/ProfileCard";
 import { useProfile } from "../hooks/useProfile";
 
-type ProfileScreenProps = {
-  LinkComponent?: ComponentType<{ href: string; children: ReactNode }>;
-};
-
-export function ProfileScreen({ LinkComponent }: ProfileScreenProps = {}) {
+export function ProfileScreen() {
   const { profile, loading, error } = useProfile();
 
   if (loading) {
@@ -46,25 +40,6 @@ export function ProfileScreen({ LinkComponent }: ProfileScreenProps = {}) {
         <ProfileCard profile={profile} />
       </div>
       <div style={{ marginTop: "24px", display: "flex", gap: "16px" }}>
-        {LinkComponent ? (
-          <LinkComponent href="/profile/settings">
-            <Button variant="contained" color="primary">
-              Ayarlar
-            </Button>
-          </LinkComponent>
-        ) : (
-          <Button
-            variant="contained"
-            color="primary"
-            onClick={() => {
-              if (typeof window !== "undefined") {
-                window.location.href = "/profile/settings";
-              }
-            }}
-          >
-            Ayarlar
-          </Button>
-        )}
         <Button variant="outlined" color="secondary">
           Profili Düzenle
         </Button>

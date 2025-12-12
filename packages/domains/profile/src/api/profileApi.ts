@@ -1,6 +1,6 @@
 import { baseApi, CACHE_TAGS } from "@pegasus/data-access";
 
-import type { UserProfile, ProfileSettings } from "../models/UserProfile";
+import type { UserProfile } from "../models/UserProfile";
 
 /**
  * Profile API - RTK Query Endpoints
@@ -45,45 +45,6 @@ export const profileApi = baseApi.injectEndpoints({
         }
       },
     }),
-
-    // GET /api/profile/settings
-    getSettings: builder.query<ProfileSettings, void>({
-      query: () => "/profile/settings",
-
-      providesTags: [{ type: CACHE_TAGS.PROFILE_SETTINGS, id: "CURRENT" }],
-    }),
-
-    // PUT /api/profile/settings
-    updateSettings: builder.mutation<ProfileSettings, Partial<ProfileSettings>>(
-      {
-        query: (settings) => ({
-          url: "/profile/settings",
-          method: "PUT",
-          body: settings,
-        }),
-
-        invalidatesTags: [{ type: CACHE_TAGS.PROFILE_SETTINGS, id: "CURRENT" }],
-
-        // Optimistic update
-        async onQueryStarted(patch, { dispatch, queryFulfilled }) {
-          const patchResult = dispatch(
-            profileApi.util.updateQueryData(
-              "getSettings",
-              undefined,
-              (draft) => {
-                Object.assign(draft, patch);
-              },
-            ),
-          );
-
-          try {
-            await queryFulfilled;
-          } catch {
-            patchResult.undo();
-          }
-        },
-      },
-    ),
   }),
 });
 
@@ -91,8 +52,5 @@ export const profileApi = baseApi.injectEndpoints({
 export const {
   useGetProfileQuery,
   useUpdateProfileMutation,
-  useGetSettingsQuery,
-  useUpdateSettingsMutation,
   useLazyGetProfileQuery,
-  useLazyGetSettingsQuery,
 } = profileApi;
