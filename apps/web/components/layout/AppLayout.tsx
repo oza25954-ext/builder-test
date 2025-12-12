@@ -1,11 +1,12 @@
+"use client";
+
 import { Box, styled } from "@pegasus/design-system";
 
 import { Footer, FooterProps } from "./Footer";
-import { Header, HeaderProps } from "./Header";
+import { Header } from "./Header";
 
 export type AppLayoutProps = {
   children: React.ReactNode;
-  headerProps?: HeaderProps;
   header?: React.ReactNode;
   footerProps?: FooterProps;
   showHeader?: boolean;
@@ -26,7 +27,6 @@ const MainContent = styled(Box)({
 
 export const AppLayout = ({
   children,
-  headerProps,
   header,
   footerProps,
   showHeader = true,
@@ -34,7 +34,7 @@ export const AppLayout = ({
 }: AppLayoutProps) => {
   return (
     <LayoutContainer>
-      {showHeader && (header || <Header {...headerProps} />)}
+      {showHeader && (header || <Header />)}
       <MainContent>{children}</MainContent>
       {showFooter && <Footer {...footerProps} />}
     </LayoutContainer>

@@ -1,15 +1,11 @@
-import { useState } from "react";
-
 import {
   PageContainer,
-  Button,
   Card,
   CardContent,
   Typography,
   Chip,
 } from "@pegasus/design-system";
 
-import { useCancelBookingMutation } from "../../api/bookingApi";
 import { useBookingDetail } from "../hooks/useBookingDetail";
 
 type BookingDetailScreenProps = {
@@ -17,33 +13,8 @@ type BookingDetailScreenProps = {
   onNavigate?: (path: string) => void;
 };
 
-export const BookingDetailScreen = ({
-  id,
-  onNavigate,
-}: BookingDetailScreenProps) => {
+export const BookingDetailScreen = ({ id }: BookingDetailScreenProps) => {
   const { booking, loading, error } = useBookingDetail(id);
-  const [cancelBooking, { isLoading: isCancelling }] =
-    useCancelBookingMutation();
-  const [showCancelConfirm, setShowCancelConfirm] = useState(false);
-
-  const handleCancel = async () => {
-    if (!showCancelConfirm) {
-      setShowCancelConfirm(true);
-      return;
-    }
-
-    try {
-      await cancelBooking(id).unwrap();
-      if (onNavigate) {
-        onNavigate("/booking");
-      } else if (typeof window !== "undefined") {
-        window.location.href = "/booking";
-      }
-    } catch (err) {
-      console.error("Failed to cancel booking:", err);
-      setShowCancelConfirm(false);
-    }
-  };
 
   if (loading) {
     return (
@@ -190,31 +161,6 @@ export const BookingDetailScreen = ({
           </div>
         </CardContent>
       </Card>
-
-      <div style={{ marginTop: "24px", display: "flex", gap: "16px" }}>
-        <Button variant="contained" color="primary">
-          Bilet İndir
-        </Button>
-        {booking.status !== "cancelled" && (
-          <Button
-            variant="outlined"
-            color={showCancelConfirm ? "error" : "secondary"}
-            onClick={handleCancel}
-            disabled={isCancelling}
-          >
-            {showCancelConfirm ? "İptali Onayla" : "İptal Et"}
-          </Button>
-        )}
-        {showCancelConfirm && (
-          <Button
-            variant="text"
-            onClick={() => setShowCancelConfirm(false)}
-            disabled={isCancelling}
-          >
-            Vazgeç
-          </Button>
-        )}
-      </div>
     </PageContainer>
   );
 };

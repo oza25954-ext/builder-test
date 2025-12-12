@@ -2,10 +2,10 @@ import localFont from "next/font/local";
 
 import { StoreProvider } from "@pegasus/data-access/provider";
 
-import { AppLayoutClient } from "../components/AppLayoutClient";
-import { Providers } from "../components/Providers";
+import { Providers } from "../providers/Providers";
 
 import type { Metadata } from "next";
+import { AppLayout } from "../components/layout/AppLayout";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -27,7 +27,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <StoreProvider>
           <Providers>
-            <AppLayoutClient>{children}</AppLayoutClient>
+            <AppLayout>{children}</AppLayout>
           </Providers>
         </StoreProvider>
       </body>

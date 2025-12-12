@@ -1,6 +1,6 @@
 import type { ComponentType, ReactNode } from "react";
 
-import { PageContainer, Button } from "@pegasus/design-system";
+import { PageContainer } from "@pegasus/design-system";
 
 import { BookingCard } from "../components/BookingCard";
 import { useBooking } from "../hooks/useBooking";
@@ -52,11 +52,6 @@ export const BookingScreen = ({ LinkComponent }: BookingScreenProps = {}) => {
             />
           ))
         )}
-      </div>
-      <div style={{ marginTop: "24px" }}>
-        <Button variant="contained" color="primary">
-          Yeni Rezervasyon
-        </Button>
       </div>
     </PageContainer>
   );

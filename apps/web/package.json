@@ -22,7 +22,6 @@
     "@pegasus/design-system": "workspace:*",
     "@pegasus/domain-booking": "workspace:*",
     "@pegasus/domain-profile": "workspace:*",
-    "@pegasus/state": "workspace:*",
     "next": "^16.0.10"
   },
   "peerDependencies": {

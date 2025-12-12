@@ -134,27 +134,6 @@ export const baseApi = createApi({
 });
 ```
 
-#### Client State (Zustand)
-
-```typescript
-// packages/state/src/stores/authStore.ts
-export const useAuthStore = create<AuthState>()(
-  devtools(
-    persist(
-      (set) => ({
-        isAuthenticated: false,
-        user: null,
-        token: null,
-        setCredentials: (user, token) =>
-          set({ isAuthenticated: true, user, token }),
-        logout: () => set({ isAuthenticated: false, user: null, token: null }),
-      }),
-      { name: "pegasus-auth-storage" },
-    ),
-  ),
-);
-```
-
 ---
 
 ## 3. Feature Inventory and Business Logic Mapping

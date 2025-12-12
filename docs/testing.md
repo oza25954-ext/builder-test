@@ -48,7 +48,6 @@ Test dosyalarÄ± `*.test.tsx`, `*.test.ts`, `*.spec.tsx` veya `*.spec.ts` formatÄ
 packages/design-system/src/components/button/Button.test.tsx
 packages/domains/booking/src/ui/components/BookingCard.test.tsx
 apps/web/components/layout/Header.test.tsx
-packages/state/src/stores/authStore.test.ts
 ```
 
 ## Test Yazma

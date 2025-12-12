@@ -1,11 +1,9 @@
 "use client";
 
-import Link from "next/link";
-
 import { ProfileScreen } from "@pegasus/domain-profile";
 
 const ProfilePage = () => {
-  return <ProfileScreen LinkComponent={Link} />;
+  return <ProfileScreen />;
 };
 
 export default ProfilePage;

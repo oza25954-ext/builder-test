@@ -10,7 +10,6 @@ alwaysApply: true
 
 - `apps/web/` - Main Next.js app (App Router)
 - `packages/design-system/` - MUI v7 component library
-- `packages/state/` - Redux Toolkit store/slices
 - `packages/data-access/` - RTK Query APIs
 - `packages/domains/` - Feature modules (booking, profile)
 
@@ -144,7 +143,6 @@ const data: any = await response.json();
 - **API routes**: Next.js API routes in `apps/web/app/api/*`
 - **API slices**: Define in `packages/data-access/src/api/`
 - **Cache tags**: Properly define and use cache tags for invalidation
-- **State management**: Client state in `@pegasus/state` (Redux Toolkit)
 
 ### API Patterns
 
@@ -339,7 +337,6 @@ For detailed framework reference, see `.ai/llms/` directory:
 - React Testing Library: `.ai/llms/react-testing-library.txt`
 - pnpm: `.ai/llms/pnpm.txt`
 - Redux Toolkit: `.ai/llms/redux-toolkit.txt`
-- Zustand: `.ai/llms/zustand.txt`
 - Storybook: `.ai/llms/storybook.txt`
 - TypeScript: `.ai/llms/typescript.txt`
 - Vitest: `.ai/llms/vitest.txt`
