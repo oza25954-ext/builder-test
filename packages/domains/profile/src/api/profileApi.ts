@@ -31,7 +31,7 @@ export const profileApi = baseApi.injectEndpoints({
       invalidatesTags: [{ type: CACHE_TAGS.PROFILE, id: "CURRENT" }],
 
       // Optimistic update
-      async onQueryStarted(patch, { dispatch, queryFulfilled }) {
+      onQueryStarted: async (patch, { dispatch, queryFulfilled }) => {
         const patchResult = dispatch(
           profileApi.util.updateQueryData("getProfile", undefined, (draft) => {
             Object.assign(draft, patch);

@@ -6,10 +6,10 @@ import { cancelBooking } from "@pegasus/domain-booking";
  * POST /api/bookings/:id/cancel
  * Cancels a booking
  */
-export async function POST(
+export const POST = async (
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
-) {
+) => {
   try {
     const { id } = await params;
     const success = await cancelBooking(id);
@@ -32,4 +32,4 @@ export async function POST(
       { status: 500 },
     );
   }
-}
+};

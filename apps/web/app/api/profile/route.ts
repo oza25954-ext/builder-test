@@ -6,7 +6,7 @@ import { getProfile, updateProfile } from "@pegasus/domain-profile";
  * GET /api/profile
  * Returns current user profile
  */
-export async function GET() {
+export const GET = async () => {
   try {
     const profile = await getProfile();
     return NextResponse.json(profile, { status: 200 });
@@ -17,13 +17,13 @@ export async function GET() {
       { status: 500 },
     );
   }
-}
+};
 
 /**
  * PUT /api/profile
  * Updates current user profile
  */
-export async function PUT(request: NextRequest) {
+export const PUT = async (request: NextRequest) => {
   try {
     const body = await request.json();
     const updatedProfile = await updateProfile(body);
@@ -35,4 +35,4 @@ export async function PUT(request: NextRequest) {
       { status: 500 },
     );
   }
-}
+};

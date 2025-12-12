@@ -3,7 +3,7 @@ import { PageContainer, Button } from "@pegasus/design-system";
 import { ProfileCard } from "../components/ProfileCard";
 import { useProfile } from "../hooks/useProfile";
 
-export function ProfileScreen() {
+export const ProfileScreen = () => {
   const { profile, loading, error } = useProfile();
 
   if (loading) {
@@ -46,4 +46,4 @@ export function ProfileScreen() {
       </div>
     </PageContainer>
   );
-}
+};

@@ -8,8 +8,8 @@ type AppLayoutClientProps = {
   children: React.ReactNode;
 };
 
-export function AppLayoutClient({ children }: AppLayoutClientProps) {
+export const AppLayoutClient = ({ children }: AppLayoutClientProps) => {
   return (
     <AppLayout header={<HeaderWithState logoUrl="/" />}>{children}</AppLayout>
   );
-}
+};

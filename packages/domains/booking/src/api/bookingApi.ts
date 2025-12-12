@@ -58,7 +58,7 @@ export const bookingApi = baseApi.injectEndpoints({
       ],
 
       // Optimistic update
-      async onQueryStarted(id, { dispatch, queryFulfilled }) {
+      onQueryStarted: async (id, { dispatch, queryFulfilled }) => {
         const patchResult = dispatch(
           bookingApi.util.updateQueryData("getBookings", undefined, (draft) => {
             const booking = draft.find((b) => b.id === id);

@@ -25,19 +25,19 @@ const mockProfile: UserProfile = {
 /**
  * Get current user profile
  */
-export async function getProfile(): Promise<UserProfile> {
+export const getProfile = async (): Promise<UserProfile> => {
   // TODO: Add authentication check
   // TODO: Fetch from database using user ID from session/token
 
   return mockProfile;
-}
+};
 
 /**
  * Update current user profile
  */
-export async function updateProfile(
+export const updateProfile = async (
   profile: Partial<UserProfile>,
-): Promise<UserProfile> {
+): Promise<UserProfile> => {
   // TODO: Add authentication check
   // TODO: Validate profile data
   // TODO: Update in database
@@ -52,4 +52,4 @@ export async function updateProfile(
   Object.assign(mockProfile, updatedProfile);
 
   return updatedProfile;
-}
+};

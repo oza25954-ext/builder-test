@@ -20,19 +20,19 @@ export const bookingMetadata = {
 /**
  * Get metadata for booking list page
  */
-export function getBookingListMetadata(): Metadata {
+export const getBookingListMetadata = (): Metadata => {
   return {
     title: bookingMetadata.list.title,
     description: bookingMetadata.list.description,
   };
-}
+};
 
 /**
  * Get metadata for booking detail page
  */
-export function getBookingDetailMetadata(): Metadata {
+export const getBookingDetailMetadata = (): Metadata => {
   return {
     title: bookingMetadata.detail.title,
     description: bookingMetadata.detail.description,
   };
-}
+};

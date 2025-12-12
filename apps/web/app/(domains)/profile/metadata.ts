@@ -16,9 +16,9 @@ export const profileMetadata = {
 /**
  * Get metadata for profile main page
  */
-export function getProfileMetadata(): Metadata {
+export const getProfileMetadata = (): Metadata => {
   return {
     title: profileMetadata.main.title,
     description: profileMetadata.main.description,
   };
-}
+};

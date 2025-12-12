@@ -18,14 +18,14 @@ interface HeaderWithStateProps {
   showLoyaltyProgram?: boolean;
 }
 
-export function HeaderWithState({
+export const HeaderWithState = ({
   logoUrl,
   onLogoClick,
   onLoginClick,
   loginLabel,
   loyaltyProgramLabel,
   showLoyaltyProgram,
-}: HeaderWithStateProps) {
+}: HeaderWithStateProps) => {
   const language = useLanguage();
   const currency = useCurrency();
   const { setLanguage, setCurrency } = useUIStore();
@@ -67,4 +67,4 @@ export function HeaderWithState({
       ]}
     />
   );
-}
+};

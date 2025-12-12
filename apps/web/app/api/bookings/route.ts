@@ -6,7 +6,7 @@ import { getBookings, createBooking } from "@pegasus/domain-booking";
  * GET /api/bookings
  * Returns list of bookings
  */
-export async function GET() {
+export const GET = async () => {
   try {
     const bookings = await getBookings();
     return NextResponse.json(bookings, { status: 200 });
@@ -17,13 +17,13 @@ export async function GET() {
       { status: 500 },
     );
   }
-}
+};
 
 /**
  * POST /api/bookings
  * Creates a new booking
  */
-export async function POST(request: NextRequest) {
+export const POST = async (request: NextRequest) => {
   try {
     const body = await request.json();
     const newBooking = await createBooking(body);
@@ -35,4 +35,4 @@ export async function POST(request: NextRequest) {
       { status: 500 },
     );
   }
-}
+};

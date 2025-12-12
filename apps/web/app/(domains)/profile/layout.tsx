@@ -2,10 +2,12 @@ import { getProfileMetadata } from "./metadata";
 
 export const metadata = getProfileMetadata();
 
-export default function ProfileLayout({
+const ProfileLayout = ({
   children,
 }: Readonly<{
   children: React.ReactNode;
-}>) {
+}>) => {
   return <>{children}</>;
-}
+};
+
+export default ProfileLayout;

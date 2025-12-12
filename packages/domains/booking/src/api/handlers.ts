@@ -95,32 +95,32 @@ const mockBookingDetails: BookingDetail[] = [
 /**
  * Get all bookings
  */
-export async function getBookings(): Promise<Booking[]> {
+export const getBookings = async (): Promise<Booking[]> => {
   // TODO: Add authentication check
   // TODO: Fetch from database
   // TODO: Filter by user ID
 
   return mockBookings;
-}
+};
 
 /**
  * Get booking by ID
  */
-export async function getBookingById(
+export const getBookingById = async (
   id: string,
-): Promise<BookingDetail | null> {
+): Promise<BookingDetail | null> => {
   // TODO: Add authentication check
   // TODO: Fetch from database
 
   return mockBookingDetails.find((b) => b.id === id) ?? null;
-}
+};
 
 /**
  * Create a new booking
  */
-export async function createBooking(
+export const createBooking = async (
   booking: Partial<Booking>,
-): Promise<Booking> {
+): Promise<Booking> => {
   // TODO: Validate booking data
   // TODO: Create booking in database
   // TODO: Add authentication check
@@ -139,15 +139,15 @@ export async function createBooking(
   mockBookings.push(newBooking);
 
   return newBooking;
-}
+};
 
 /**
  * Update a booking
  */
-export async function updateBooking(
+export const updateBooking = async (
   id: string,
   data: Partial<Booking>,
-): Promise<BookingDetail | null> {
+): Promise<BookingDetail | null> => {
   // TODO: Add authentication check
   // TODO: Update in database
   // TODO: Validate update data
@@ -177,12 +177,12 @@ export async function updateBooking(
   mockBookingDetails[bookingIndex] = updatedBooking;
 
   return updatedBooking;
-}
+};
 
 /**
  * Cancel a booking
  */
-export async function cancelBooking(id: string): Promise<boolean> {
+export const cancelBooking = async (id: string): Promise<boolean> => {
   // TODO: Add authentication check
   // TODO: Update in database
   // TODO: Check cancellation policy
@@ -208,4 +208,4 @@ export async function cancelBooking(id: string): Promise<boolean> {
   mockBookings[bookingIndex] = booking;
 
   return true;
-}
+};

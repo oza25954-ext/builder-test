@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { Button, PageContainer } from "@pegasus/design-system";
 
-export default function Home() {
+const Home = () => {
   return (
     <PageContainer>
       <h1>Pegasus Airlines</h1>
@@ -23,4 +23,6 @@ export default function Home() {
       </div>
     </PageContainer>
   );
-}
+};
+
+export default Home;

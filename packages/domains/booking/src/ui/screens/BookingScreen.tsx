@@ -9,7 +9,7 @@ type BookingScreenProps = {
   LinkComponent?: ComponentType<{ href: string; children: ReactNode }>;
 };
 
-export function BookingScreen({ LinkComponent }: BookingScreenProps = {}) {
+export const BookingScreen = ({ LinkComponent }: BookingScreenProps = {}) => {
   const { bookings, loading, error } = useBooking();
 
   if (loading) {
@@ -60,4 +60,4 @@ export function BookingScreen({ LinkComponent }: BookingScreenProps = {}) {
       </div>
     </PageContainer>
   );
-}
+};

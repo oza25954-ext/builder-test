@@ -11,7 +11,7 @@ type BookingDetailPageProps = {
   }>;
 };
 
-export default function BookingDetailPage({ params }: BookingDetailPageProps) {
+const BookingDetailPage = ({ params }: BookingDetailPageProps) => {
   const router = useRouter();
   const [id, setId] = useState<string | null>(null);
 
@@ -28,4 +28,6 @@ export default function BookingDetailPage({ params }: BookingDetailPageProps) {
   return (
     <BookingDetailScreen id={id} onNavigate={(path) => router.push(path)} />
   );
-}
+};
+
+export default BookingDetailPage;

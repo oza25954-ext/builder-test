@@ -12,10 +12,10 @@ type ProvidersProps = {
  * Next.js App Router providers wrapper
  * Combines AppRouterCacheProvider and PegasusThemeProvider
  */
-export function Providers({ children }: ProvidersProps) {
+export const Providers = ({ children }: ProvidersProps) => {
   return (
     <AppRouterCacheProvider>
       <PegasusThemeProvider>{children}</PegasusThemeProvider>
     </AppRouterCacheProvider>
   );
-}
+};

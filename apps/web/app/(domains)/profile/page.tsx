@@ -4,6 +4,8 @@ import Link from "next/link";
 
 import { ProfileScreen } from "@pegasus/domain-profile";
 
-export default function ProfilePage() {
+const ProfilePage = () => {
   return <ProfileScreen LinkComponent={Link} />;
-}
+};
+
+export default ProfilePage;

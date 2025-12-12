@@ -6,10 +6,10 @@ import { getBookingById, updateBooking } from "@pegasus/domain-booking";
  * GET /api/bookings/:id
  * Returns booking details by ID
  */
-export async function GET(
+export const GET = async (
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
-) {
+) => {
   try {
     const { id } = await params;
     const booking = await getBookingById(id);
@@ -26,16 +26,16 @@ export async function GET(
       { status: 500 },
     );
   }
-}
+};
 
 /**
  * PUT /api/bookings/:id
  * Updates a booking
  */
-export async function PUT(
+export const PUT = async (
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
-) {
+) => {
   try {
     const { id } = await params;
     const body = await request.json();
@@ -53,4 +53,4 @@ export async function PUT(
       { status: 500 },
     );
   }
-}
+};

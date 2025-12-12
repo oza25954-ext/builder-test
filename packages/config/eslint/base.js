@@ -2,6 +2,7 @@ import js from "@eslint/js";
 import eslintConfigPrettier from "eslint-config-prettier";
 import turboPlugin from "eslint-plugin-turbo";
 import importPlugin from "eslint-plugin-import";
+import preferArrowPlugin from "eslint-plugin-prefer-arrow";
 import tseslint from "typescript-eslint";
 import globals from "globals";
 
@@ -19,6 +20,7 @@ export const config = [
     plugins: {
       turbo: turboPlugin,
       import: importPlugin,
+      "prefer-arrow": preferArrowPlugin,
     },
     rules: {
       "turbo/no-undeclared-env-vars": "warn",
@@ -31,6 +33,23 @@ export const config = [
           caughtErrorsIgnorePattern: "^_",
         },
       ],
+      // Enforce arrow functions and disallow function declarations
+      "prefer-arrow/prefer-arrow-functions": [
+        "warn",
+        {
+          classPropertiesAllowed: false,
+          disallowPrototype: true,
+          singleReturnOnly: false,
+          allowStandaloneDeclarations: false,
+        },
+      ],
+      // Encourage callbacks as arrows
+      "prefer-arrow-callback": [
+        "error",
+        { allowNamedFunctions: false, allowUnboundThis: true },
+      ],
+      // Prefer function expressions over declarations
+      "func-style": ["error", "expression", { allowArrowFunctions: true }],
       // Restrict relative imports: only allow 2-level (../../) within same package
       // 3+ levels require absolute imports for cross-package imports
       "no-restricted-imports": [

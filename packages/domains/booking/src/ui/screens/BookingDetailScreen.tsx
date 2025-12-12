@@ -17,10 +17,10 @@ type BookingDetailScreenProps = {
   onNavigate?: (path: string) => void;
 };
 
-export function BookingDetailScreen({
+export const BookingDetailScreen = ({
   id,
   onNavigate,
-}: BookingDetailScreenProps) {
+}: BookingDetailScreenProps) => {
   const { booking, loading, error } = useBookingDetail(id);
   const [cancelBooking, { isLoading: isCancelling }] =
     useCancelBookingMutation();
@@ -217,4 +217,4 @@ export function BookingDetailScreen({
       </div>
     </PageContainer>
   );
-}
+};

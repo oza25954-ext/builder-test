@@ -4,6 +4,8 @@ import Link from "next/link";
 
 import { BookingScreen } from "@pegasus/domain-booking";
 
-export default function BookingPage() {
+const BookingPage = () => {
   return <BookingScreen LinkComponent={Link} />;
-}
+};
+
+export default BookingPage;
