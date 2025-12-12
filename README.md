@@ -28,6 +28,17 @@ Tüm detaylı dokümantasyon [`docs/`](./docs/) klasöründe bulunmaktadır:
 - **[Migration Documentation](./docs/migration-documentation.md)** - Migration stratejisi
 - **[Implementation Plan](./docs/implementation-plan.md)** - Detaylı implementasyon planı
 
+## 🤖 AI Araçları Desteği
+
+Bu proje, tüm AI kodlama araçlarıyla çalışmak için optimize edilmiştir. Proje kök dizinindeki [`AGENTS.md`](./AGENTS.md) dosyası, GitHub Copilot, Cursor ve diğer AI araçları için özel talimatlar içerir.
+
+**AI araçları için yapılandırma:**
+
+- **GitHub Copilot**: [Repository Instructions](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions#creating-custom-instructions)
+- **Cursor**: [Agents.md Rules](https://cursor.com/tr/docs/context/rules#agentsmd)
+
+`AGENTS.md` dosyası, kod üretimi, stil rehberleri, test standartları ve proje mimarisi hakkında detaylı talimatlar içerir.
+
 ## 🛠️ Teknolojiler
 
 - **Next.js 16** (App Router)
