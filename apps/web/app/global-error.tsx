@@ -7,6 +7,8 @@ const GlobalError = ({
   error: Error & { digest?: string };
   reset: () => void;
 }) => {
+  // global-error must include html and body tags
+
   return (
     <html lang="tr">
       <body>

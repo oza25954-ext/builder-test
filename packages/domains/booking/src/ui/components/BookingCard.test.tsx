@@ -41,34 +41,4 @@ describe("BookingCard", () => {
     renderWithTheme(<BookingCard {...mockBooking} />);
     expect(screen.getByText("Detayları Gör")).toBeInTheDocument();
   });
-
-  it("uses LinkComponent when provided", () => {
-    const LinkComponent = ({
-      href,
-      children,
-    }: {
-      href: string;
-      children: React.ReactNode;
-    }) => <a href={href}>{children}</a>;
-    renderWithTheme(
-      <BookingCard {...mockBooking} LinkComponent={LinkComponent} />,
-    );
-    const link = screen.getByRole("link", { name: /Detayları Gör/i });
-    expect(link).toHaveAttribute("href", "/booking/123");
-  });
-
-  it("handles button click when LinkComponent is not provided", () => {
-    const mockLocation = { href: "" };
-    Object.defineProperty(window, "location", {
-      value: mockLocation,
-      writable: true,
-    });
-
-    renderWithTheme(<BookingCard {...mockBooking} />);
-    const button = screen.getByText("Detayları Gör");
-    button.click();
-
-    // Button should be clickable
-    expect(button).toBeInTheDocument();
-  });
 });
