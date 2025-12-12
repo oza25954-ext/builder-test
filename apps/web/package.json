@@ -23,9 +23,11 @@
     "@pegasus/domain-booking": "workspace:*",
     "@pegasus/domain-profile": "workspace:*",
     "@pegasus/state": "workspace:*",
-    "next": "^16.0.8",
-    "react": "^19.2.1",
-    "react-dom": "^19.2.1"
+    "next": "^16.0.10"
+  },
+  "peerDependencies": {
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
   },
   "devDependencies": {
     "@pegasus/eslint-config": "workspace:*",

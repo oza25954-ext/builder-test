@@ -142,9 +142,9 @@ export const Header = ({
           <Image
             src="/logo-pegasus.svg"
             alt="Pegasus Airlines"
-            width={120}
+            width={130}
             height={24}
-            style={{ height: "24px", width: "auto", objectFit: "contain" }}
+            style={{ height: "24px", width: "130px", objectFit: "contain" }}
           />
         </LogoImage>
         <NextBadge>Next</NextBadge>

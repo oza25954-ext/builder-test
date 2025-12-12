@@ -20,11 +20,11 @@
     "clean": "rm -rf .turbo node_modules"
   },
   "dependencies": {
-    "zustand": "^5.0.9"
+    "zustand": "5.0.9"
   },
   "peerDependencies": {
-    "react": "^19.2.1",
-    "react-dom": "^19.2.1"
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
   },
   "devDependencies": {
     "@pegasus/eslint-config": "workspace:*",

@@ -16,12 +16,12 @@
   ],
   "dependencies": {
     "@eslint/js": "^9.39.1",
-    "@next/eslint-plugin-next": "16.0.8",
+    "@next/eslint-plugin-next": "16.0.10",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.0.1",
-    "eslint-plugin-testing-library": "^7.13.5",
+    "eslint-plugin-testing-library": "^7.13.6",
     "eslint-plugin-turbo": "^2.6.3",
     "globals": "^16.5.0",
     "typescript-eslint": "^8.49.0"

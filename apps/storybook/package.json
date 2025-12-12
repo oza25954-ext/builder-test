@@ -14,17 +14,19 @@
   },
   "dependencies": {
     "@pegasus/design-system": "workspace:*",
-    "next": "^16.0.8",
-    "react": "^19.2.1",
-    "react-dom": "^19.2.1"
+    "next": "^16.0.10"
+  },
+  "peerDependencies": {
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
   },
   "devDependencies": {
     "@pegasus/eslint-config": "workspace:*",
     "@pegasus/typescript-config": "workspace:*",
-    "@storybook/addon-themes": "^10.1.6",
-    "@storybook/nextjs-vite": "^10.1.6",
-    "eslint-plugin-storybook": "^10.1.6",
-    "storybook": "^10.1.6",
+    "@storybook/addon-themes": "^10.1.7",
+    "@storybook/nextjs-vite": "^10.1.7",
+    "eslint-plugin-storybook": "^10.1.7",
+    "storybook": "^10.1.7",
     "vite": "^7.2.7"
   }
 }

@@ -1,6 +1,14 @@
 // Models
 export type { UserProfile, ProfileSettings } from "./models/UserProfile";
 
+// Schemas
+export {
+  profileSettingsSchema,
+  transformToApiFormat,
+  transformFromApiFormat,
+} from "./schemas/profileSchema";
+export type { ProfileSettingsFormData } from "./schemas/profileSchema";
+
 // RTK Query API
 export {
   profileApi,

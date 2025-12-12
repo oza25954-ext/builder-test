@@ -4,6 +4,11 @@ import { PageContainer, Button, Typography } from "@pegasus/design-system";
 
 import { ProfileForm } from "../components/ProfileForm";
 import { useProfileSettings } from "../hooks/useProfileSettings";
+import {
+  transformToApiFormat,
+  type ProfileSettingsFormData,
+} from "../../schemas/profileSchema";
+import type { ProfileSettings } from "../../models/UserProfile";
 
 type ProfileSettingsScreenProps = {
   onNavigate?: (path: string) => void;
@@ -52,12 +57,12 @@ export function ProfileSettingsScreen({
     );
   }
 
-  const handleSave = async () => {
-    if (!localSettings) return;
-
+  const handleFormSubmit = async (data: ProfileSettingsFormData) => {
     setSaveError(null);
     try {
-      await updateSettings(localSettings);
+      // Transform the form data to match the API format
+      const apiData = transformToApiFormat(data);
+      await updateSettings(apiData as ProfileSettings);
       if (onNavigate) {
         onNavigate("/profile");
       } else if (typeof window !== "undefined") {
@@ -92,6 +97,7 @@ export function ProfileSettingsScreen({
           key={settings ? JSON.stringify(settings) : "loading"}
           settings={localSettings ?? settings}
           onSettingsChange={setLocalSettings}
+          onSubmit={handleFormSubmit}
         />
       </div>
 
@@ -103,9 +109,10 @@ export function ProfileSettingsScreen({
         }}
       >
         <Button
+          type="submit"
+          form="profile-form"
           variant="contained"
           color="primary"
-          onClick={handleSave}
           disabled={isUpdating}
         >
           {isUpdating ? "Kaydediliyor..." : "Kaydet"}

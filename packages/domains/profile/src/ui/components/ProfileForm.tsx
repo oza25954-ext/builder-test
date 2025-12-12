@@ -1,163 +1,121 @@
+import React from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Box,
   Typography,
-  Switch,
-  FormControlLabel,
-  Select,
   MenuItem,
-  FormControl,
-  InputLabel,
   PageContainer,
+  FormSelect,
+  FormSwitch,
 } from "@pegasus/design-system";
 
+import {
+  profileSettingsSchema,
+  transformFromApiFormat,
+  transformToApiFormat,
+  type ProfileSettingsFormData,
+} from "../../schemas/profileSchema";
 import type { ProfileSettings as ProfileSettingsType } from "../../models/UserProfile";
 
 type ProfileFormProps = {
   settings: ProfileSettingsType;
   onSettingsChange?: (settings: ProfileSettingsType) => void;
+  onSubmit?: (data: ProfileSettingsFormData) => void | Promise<void>;
 };
 
 export const ProfileForm = ({
   settings,
   onSettingsChange,
+  onSubmit,
 }: ProfileFormProps) => {
-  const handleNotificationChange = (
-    key: keyof ProfileSettingsType["notifications"],
-    value: boolean,
-  ) => {
+  const { control, handleSubmit, watch } = useForm<ProfileSettingsFormData>({
+    resolver: zodResolver(profileSettingsSchema),
+    defaultValues: transformFromApiFormat(settings),
+    mode: "onChange",
+  });
+
+  // Watch for changes and call onSettingsChange if provided
+  const watchedValues = watch();
+
+  // Convert form data back to API format when values change
+  React.useEffect(() => {
     if (onSettingsChange) {
-      onSettingsChange({
-        ...settings,
-        notifications: {
-          ...settings.notifications,
-          [key]: value,
-        },
-      });
+      const transformedData = transformToApiFormat(watchedValues);
+      onSettingsChange(transformedData as ProfileSettingsType);
+    }
+  }, [watchedValues, onSettingsChange]);
+
+  const handleFormSubmit = (data: ProfileSettingsFormData) => {
+    if (onSubmit) {
+      const transformedData = transformToApiFormat(data);
+      onSubmit(transformedData);
     }
   };
 
   return (
     <PageContainer>
-      <Typography variant="h5" component="h2" mb={3}>
-        Ayarlar
-      </Typography>
-
-      <Box mb={4}>
-        <Typography variant="h6" component="h3" mb={2}>
-          Dil ve Para Birimi
+      <form id="profile-form" onSubmit={handleSubmit(handleFormSubmit)}>
+        <Typography variant="h5" component="h2" mb={3}>
+          Ayarlar
         </Typography>
-        <Box display="flex" gap={2} mb={2}>
-          <FormControl size="small" sx={{ minWidth: 200 }}>
-            <InputLabel>Dil</InputLabel>
-            <Select
-              value={settings.language}
-              label="Dil"
-              onChange={(e) => {
-                if (onSettingsChange) {
-                  onSettingsChange({
-                    ...settings,
-                    language: e.target.value as string,
-                  });
-                }
-              }}
-            >
+
+        <Box mb={4}>
+          <Typography variant="h6" component="h3" mb={2}>
+            Dil ve Para Birimi
+          </Typography>
+          <Box display="flex" gap={2} mb={2}>
+            <FormSelect name="language" control={control} label="Dil">
               <MenuItem value="tr">Türkçe</MenuItem>
               <MenuItem value="en">English</MenuItem>
-            </Select>
-          </FormControl>
-          <FormControl size="small" sx={{ minWidth: 200 }}>
-            <InputLabel>Para Birimi</InputLabel>
-            <Select
-              value={settings.currency}
-              label="Para Birimi"
-              onChange={(e) => {
-                if (onSettingsChange) {
-                  onSettingsChange({
-                    ...settings,
-                    currency: e.target.value as string,
-                  });
-                }
-              }}
-            >
+            </FormSelect>
+            <FormSelect name="currency" control={control} label="Para Birimi">
               <MenuItem value="TRY">TRY</MenuItem>
               <MenuItem value="EUR">EUR</MenuItem>
               <MenuItem value="USD">USD</MenuItem>
-            </Select>
-          </FormControl>
+            </FormSelect>
+          </Box>
         </Box>
-      </Box>
 
-      <Box mb={4}>
-        <Typography variant="h6" component="h3" mb={2}>
-          Bildirimler
-        </Typography>
-        <Box display="flex" flexDirection="column" gap={1}>
-          <FormControlLabel
-            control={
-              <Switch
-                checked={settings.notifications.email}
-                onChange={(e) =>
-                  handleNotificationChange("email", e.target.checked)
-                }
-              />
-            }
-            label="E-posta Bildirimleri"
-          />
-          <FormControlLabel
-            control={
-              <Switch
-                checked={settings.notifications.sms}
-                onChange={(e) =>
-                  handleNotificationChange("sms", e.target.checked)
-                }
-              />
-            }
-            label="SMS Bildirimleri"
-          />
-          <FormControlLabel
-            control={
-              <Switch
-                checked={settings.notifications.push}
-                onChange={(e) =>
-                  handleNotificationChange("push", e.target.checked)
-                }
-              />
-            }
-            label="Push Bildirimleri"
-          />
+        <Box mb={4}>
+          <Typography variant="h6" component="h3" mb={2}>
+            Bildirimler
+          </Typography>
+          <Box display="flex" flexDirection="column" gap={1}>
+            <FormSwitch
+              name="notifications.email"
+              control={control}
+              label="E-posta Bildirimleri"
+            />
+            <FormSwitch
+              name="notifications.sms"
+              control={control}
+              label="SMS Bildirimleri"
+            />
+            <FormSwitch
+              name="notifications.push"
+              control={control}
+              label="Push Bildirimleri"
+            />
+          </Box>
         </Box>
-      </Box>
 
-      <Box>
-        <Typography variant="h6" component="h3" mb={2}>
-          Tercihler
-        </Typography>
-        <FormControl size="small" sx={{ minWidth: 200 }}>
-          <InputLabel>Koltuk Tercihi</InputLabel>
-          <Select
-            value={settings.preferences.seatPreference || ""}
+        <Box>
+          <Typography variant="h6" component="h3" mb={2}>
+            Tercihler
+          </Typography>
+          <FormSelect
+            name="preferences.seatPreference"
+            control={control}
             label="Koltuk Tercihi"
-            onChange={(e) => {
-              if (onSettingsChange) {
-                onSettingsChange({
-                  ...settings,
-                  preferences: {
-                    ...settings.preferences,
-                    seatPreference: e.target.value as
-                      | "window"
-                      | "aisle"
-                      | "middle",
-                  },
-                });
-              }
-            }}
           >
+            <MenuItem value="">Seçiniz</MenuItem>
             <MenuItem value="window">Pencere</MenuItem>
             <MenuItem value="aisle">Koridor</MenuItem>
             <MenuItem value="middle">Orta</MenuItem>
-          </Select>
-        </FormControl>
-      </Box>
+          </FormSelect>
+        </Box>
+      </form>
     </PageContainer>
   );
 };

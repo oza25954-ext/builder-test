@@ -102,9 +102,9 @@ export const Footer = ({
           <Image
             src="/logo-pegasus.svg"
             alt="Pegasus Airlines"
-            style={{ height: "20px", width: "auto" }}
-            width={120}
+            width={130}
             height={24}
+            style={{ height: "24px", width: "130px" }}
           />
         </LogoContainer>
 
