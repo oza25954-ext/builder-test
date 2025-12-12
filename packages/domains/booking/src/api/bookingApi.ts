@@ -1,4 +1,4 @@
-import { baseApi, CACHE_TAGS } from "@pegasus/data-access";
+import { baseApi, CACHE_TAGS } from "@pegasus/services";
 
 import type { Booking, BookingDetail } from "../models/Booking";
 

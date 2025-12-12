@@ -112,9 +112,6 @@ importers:
       '@mui/material-nextjs':
         specifier: 7.3.6
         version: 7.3.6(@emotion/cache@11.14.0)(@emotion/react@11.14.0(@types/react@19.2.7)(react@19.2.3))(@types/react@19.2.7)(next@16.0.10(@babel/core@7.28.5)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react@19.2.3)
-      '@pegasus/data-access':
-        specifier: workspace:*
-        version: link:../../packages/data-access
       '@pegasus/design-system':
         specifier: workspace:*
         version: link:../../packages/design-system
@@ -124,6 +121,9 @@ importers:
       '@pegasus/domain-profile':
         specifier: workspace:*
         version: link:../../packages/domains/profile
+      '@pegasus/store':
+        specifier: workspace:*
+        version: link:../../packages/store
       next:
         specifier: ^16.0.10
         version: 16.0.10(@babel/core@7.28.5)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -219,31 +219,6 @@ importers:
         specifier: workspace:*
         version: link:../typescript
 
-  packages/data-access:
-    dependencies:
-      '@reduxjs/toolkit':
-        specifier: 2.11.1
-        version: 2.11.1(react-redux@9.2.0(@types/react@19.2.7)(react@19.2.3)(redux@5.0.1))(react@19.2.3)
-      react:
-        specifier: ^19.2.3
-        version: 19.2.3
-      react-dom:
-        specifier: ^19.2.3
-        version: 19.2.3(react@19.2.3)
-      react-redux:
-        specifier: 9.2.0
-        version: 9.2.0(@types/react@19.2.7)(react@19.2.3)(redux@5.0.1)
-    devDependencies:
-      '@pegasus/eslint-config':
-        specifier: workspace:*
-        version: link:../config/eslint
-      '@pegasus/typescript-config':
-        specifier: workspace:*
-        version: link:../config/typescript
-      '@pegasus/vitest-config':
-        specifier: workspace:*
-        version: link:../config/vitest
-
   packages/design-system:
     dependencies:
       '@emotion/cache':
@@ -280,12 +255,18 @@ importers:
 
   packages/domains/booking:
     dependencies:
-      '@pegasus/data-access':
-        specifier: workspace:*
-        version: link:../../data-access
       '@pegasus/design-system':
         specifier: workspace:*
         version: link:../../design-system
+      '@pegasus/services':
+        specifier: workspace:*
+        version: link:../../services
+      '@pegasus/store':
+        specifier: workspace:*
+        version: link:../../store
+      '@reduxjs/toolkit':
+        specifier: 2.11.1
+        version: 2.11.1(react-redux@9.2.0(@types/react@19.2.7)(react@19.2.3)(redux@5.0.1))(react@19.2.3)
       react:
         specifier: ^19.2.3
         version: 19.2.3
@@ -308,12 +289,15 @@ importers:
       '@hookform/resolvers':
         specifier: 5.2.2
         version: 5.2.2(react-hook-form@7.68.0(react@19.2.3))
-      '@pegasus/data-access':
-        specifier: workspace:*
-        version: link:../../data-access
       '@pegasus/design-system':
         specifier: workspace:*
         version: link:../../design-system
+      '@pegasus/services':
+        specifier: workspace:*
+        version: link:../../services
+      '@pegasus/store':
+        specifier: workspace:*
+        version: link:../../store
       react:
         specifier: ^19.2.3
         version: 19.2.3
@@ -336,6 +320,56 @@ importers:
       '@pegasus/vitest-config':
         specifier: workspace:*
         version: link:../../config/vitest
+
+  packages/services:
+    dependencies:
+      '@reduxjs/toolkit':
+        specifier: 2.11.1
+        version: 2.11.1(react-redux@9.2.0(@types/react@19.2.7)(react@19.2.3)(redux@5.0.1))(react@19.2.3)
+      react:
+        specifier: ^19.2.3
+        version: 19.2.3
+      react-dom:
+        specifier: ^19.2.3
+        version: 19.2.3(react@19.2.3)
+    devDependencies:
+      '@pegasus/eslint-config':
+        specifier: workspace:*
+        version: link:../config/eslint
+      '@pegasus/typescript-config':
+        specifier: workspace:*
+        version: link:../config/typescript
+      '@pegasus/vitest-config':
+        specifier: workspace:*
+        version: link:../config/vitest
+
+  packages/store:
+    dependencies:
+      '@pegasus/services':
+        specifier: workspace:*
+        version: link:../services
+      '@reduxjs/toolkit':
+        specifier: 2.11.1
+        version: 2.11.1(react-redux@9.2.0(@types/react@19.2.7)(react@19.2.3)(redux@5.0.1))(react@19.2.3)
+      react:
+        specifier: ^19.2.3
+        version: 19.2.3
+      react-dom:
+        specifier: ^19.2.3
+        version: 19.2.3(react@19.2.3)
+      react-redux:
+        specifier: 9.2.0
+        version: 9.2.0(@types/react@19.2.7)(react@19.2.3)(redux@5.0.1)
+    devDependencies:
+      '@pegasus/eslint-config':
+        specifier: workspace:*
+        version: link:../config/eslint
+      '@pegasus/typescript-config':
+        specifier: workspace:*
+        version: link:../config/typescript
+      '@pegasus/vitest-config':
+        specifier: workspace:*
+        version: link:../config/vitest
 
 packages:
 

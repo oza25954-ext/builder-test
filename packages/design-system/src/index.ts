@@ -6,15 +6,9 @@ export * from "./providers/PegasusThemeProvider";
 // Form components
 export * from "./components/form/TextField";
 export * from "./components/form/Switch";
-export * from "./components/form/FormControlLabel";
 export * from "./components/form/Select";
 export * from "./components/form/MenuItem";
-export * from "./components/form/FormControl";
 export * from "./components/form/InputLabel";
-// React Hook Form components
-export * from "./components/form/FormTextField";
-export * from "./components/form/FormSelect";
-export * from "./components/form/FormSwitch";
 
 // Layout components
 export * from "./components/layout/PageContainer";

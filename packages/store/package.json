@@ -1,8 +1,8 @@
 {
-  "name": "@pegasus/data-access",
+  "name": "@pegasus/store",
   "version": "0.1.0",
   "private": true,
-  "description": "RTK Query server state management for Pegasus",
+  "description": "Redux store state management for Pegasus",
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "exports": {
@@ -15,7 +15,6 @@
       "default": "./src/store/provider.tsx"
     }
   },
-  "sideEffects": false,
   "files": [
     "src",
     "package.json"
@@ -31,7 +30,8 @@
   },
   "dependencies": {
     "@reduxjs/toolkit": "2.11.1",
-    "react-redux": "9.2.0"
+    "react-redux": "9.2.0",
+    "@pegasus/services": "workspace:*"
   },
   "peerDependencies": {
     "react": "^19.2.3",

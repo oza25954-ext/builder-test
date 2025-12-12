@@ -1,6 +1,6 @@
 import localFont from "next/font/local";
 
-import { StoreProvider } from "@pegasus/data-access/provider";
+import { StoreProvider } from "@pegasus/store";
 
 import { Providers } from "../providers/Providers";
 

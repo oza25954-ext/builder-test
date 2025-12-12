@@ -277,7 +277,7 @@ RTK Query hook'larını test ederken:
 ```tsx
 import { renderHook, waitFor } from "@testing-library/react";
 import { Provider } from "react-redux";
-import { store } from "@pegasus/data-access";
+import { store } from "@pegasus/services";
 import { useGetProfileQuery } from "@pegasus/domain-profile";
 
 const wrapper = ({ children }: { children: React.ReactNode }) => (

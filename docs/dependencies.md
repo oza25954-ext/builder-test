@@ -123,7 +123,7 @@ Monorepo içinde paketler arası bağımlılıklar:
 {
   "dependencies": {
     "@pegasus/design-system": "workspace:*",
-    "@pegasus/data-access": "workspace:*",
+    "@pegasus/services": "workspace:*",
     "@pegasus/domain-profile": "workspace:*"
   }
 }

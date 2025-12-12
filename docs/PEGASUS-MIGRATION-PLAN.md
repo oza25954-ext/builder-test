@@ -281,17 +281,17 @@ location / {
 
 ### B. Eski → Yeni Path Mapping Tablosu
 
-| Eski Path             | Yeni Path             | Yeni Domain                  | UI Package               | API Package                     | State Strategy                      | Migration Priority |
-| --------------------- | --------------------- | ---------------------------- | ------------------------ | ------------------------------- | ----------------------------------- | ------------------ |
-| `/profile`            | `/profile`            | `domains/profile`            | `packages/design-system` | `packages/data-access/profile`  | Server Components + Client Boundary | 1 (High)           |
-| `/profile/membership` | `/profile/membership` | `domains/profile`            | `packages/design-system` | `packages/data-access/profile`  | Server Components + Client Boundary | 1 (High)           |
-| `/profile/settings`   | `/profile/settings`   | `domains/profile`            | `packages/design-system` | `packages/data-access/profile`  | Server Components + Client Boundary | 1 (High)           |
-| `/profile/bookings`   | `/profile/bookings`   | `domains/profile`            | `packages/design-system` | `packages/data-access/profile`  | Server Components + Client Boundary | 1 (High)           |
-| `/services`           | `/services`           | `domains/services`           | `packages/design-system` | `packages/data-access/services` | Server Components + Client Boundary | 2 (Medium)         |
-| `/gift-card`          | `/gift-card`          | `domains/services`           | `packages/design-system` | `packages/data-access/services` | Server Components + Client Boundary | 2 (Medium)         |
-| `/booking-management` | `/booking-management` | `domains/booking-management` | `packages/design-system` | `packages/data-access/booking`  | Server Components + Client Boundary | 3 (Medium)         |
-| `/check-in`           | `/check-in`           | `domains/checkin`            | `packages/design-system` | `packages/data-access/checkin`  | Server Components + Client Boundary | 4 (Low)            |
-| `/booking`            | `/booking`            | `domains/booking`            | `packages/design-system` | `packages/data-access/booking`  | Server Components + Client Boundary | 5 (Low)            |
+| Eski Path             | Yeni Path             | Yeni Domain                  | UI Package               | API Package                  | State Strategy                      | Migration Priority |
+| --------------------- | --------------------- | ---------------------------- | ------------------------ | ---------------------------- | ----------------------------------- | ------------------ |
+| `/profile`            | `/profile`            | `domains/profile`            | `packages/design-system` | `packages/services/profile`  | Server Components + Client Boundary | 1 (High)           |
+| `/profile/membership` | `/profile/membership` | `domains/profile`            | `packages/design-system` | `packages/services/profile`  | Server Components + Client Boundary | 1 (High)           |
+| `/profile/settings`   | `/profile/settings`   | `domains/profile`            | `packages/design-system` | `packages/services/profile`  | Server Components + Client Boundary | 1 (High)           |
+| `/profile/bookings`   | `/profile/bookings`   | `domains/profile`            | `packages/design-system` | `packages/services/profile`  | Server Components + Client Boundary | 1 (High)           |
+| `/services`           | `/services`           | `domains/services`           | `packages/design-system` | `packages/services/services` | Server Components + Client Boundary | 2 (Medium)         |
+| `/gift-card`          | `/gift-card`          | `domains/services`           | `packages/design-system` | `packages/services/services` | Server Components + Client Boundary | 2 (Medium)         |
+| `/booking-management` | `/booking-management` | `domains/booking-management` | `packages/design-system` | `packages/services/booking`  | Server Components + Client Boundary | 3 (Medium)         |
+| `/check-in`           | `/check-in`           | `domains/checkin`            | `packages/design-system` | `packages/services/checkin`  | Server Components + Client Boundary | 4 (Low)            |
+| `/booking`            | `/booking`            | `domains/booking`            | `packages/design-system` | `packages/services/booking`  | Server Components + Client Boundary | 5 (Low)            |
 
 ### C. Yeni Projedeki Mimari Yerleşim
 
@@ -624,7 +624,8 @@ pegasus-web-next/
 │   │   ├── booking/
 │   │   ├── checkin/
 │   │   └── services/
-│   ├── data-access/            # RTK Query APIs
+│   ├── services/               # API & RTK Query clients
+│   ├── store/                  # Redux Toolkit app state
 │   ├── design-system/          # UI components
 │   ├── state/                  # Zustand stores
 │   └── config/                 # Shared config

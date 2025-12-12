@@ -12,7 +12,6 @@ Bu uygulama, monorepo'daki domain paketlerini (`@pegasus/domain-booking`, `@pega
 
 Uygulama, monorepo'daki paketleri kullanır:
 
-- **`@pegasus/data-access`** - RTK Query server state management
 - **`@pegasus/design-system`** - UI bileşenleri ve tema
 - **`@pegasus/domain-booking`** - Rezervasyon domain'i (RTK Query endpoints, hooks, components)
 - **`@pegasus/domain-profile`** - Profil domain'i (RTK Query endpoints, hooks, components)
@@ -42,15 +41,11 @@ apps/web/
 
 ### State Management
 
-Uygulama, `@pegasus/data-access` paketinden gelen `StoreProvider` ile Redux store'u yönetir:
-
 ```tsx
 // app/layout.tsx
 <StoreProvider>
   <PegasusThemeProvider>
-    <AppLayout>
-      {children}
-    </AppLayout>
+    <AppLayout>{children}</AppLayout>
   </PegasusThemeProvider>
 </StoreProvider>
 ```
@@ -116,7 +111,10 @@ Next.js API routes, domain paketlerindeki RTK Query endpoints'lerine proxy göre
 ### Booking Domain
 
 ```tsx
-import { useGetBookingsQuery, useCancelBookingMutation } from "@pegasus/domain-booking";
+import {
+  useGetBookingsQuery,
+  useCancelBookingMutation,
+} from "@pegasus/domain-booking";
 
 function BookingList() {
   const { data: bookings, isLoading } = useGetBookingsQuery();
@@ -129,7 +127,10 @@ function BookingList() {
 ### Profile Domain
 
 ```tsx
-import { useGetProfileQuery, useUpdateProfileMutation } from "@pegasus/domain-profile";
+import {
+  useGetProfileQuery,
+  useUpdateProfileMutation,
+} from "@pegasus/domain-profile";
 
 function ProfilePage() {
   const { data: profile } = useGetProfileQuery();

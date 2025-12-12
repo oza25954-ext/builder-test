@@ -10,7 +10,7 @@ alwaysApply: true
 
 - `apps/web/` - Main Next.js app (App Router)
 - `packages/design-system/` - MUI v7 component library
-- `packages/data-access/` - RTK Query APIs
+
 - `packages/domains/` - Feature modules (booking, profile)
 
 ## Commands
@@ -139,9 +139,8 @@ const data: any = await response.json();
 
 ### Data Fetching
 
-- **RTK Query**: Use `@pegasus/data-access` for all API calls
 - **API routes**: Next.js API routes in `apps/web/app/api/*`
-- **API slices**: Define in `packages/data-access/src/api/`
+
 - **Cache tags**: Properly define and use cache tags for invalidation
 
 ### API Patterns

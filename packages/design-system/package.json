@@ -15,7 +15,6 @@
       "default": "./src/test-utils.tsx"
     }
   },
-  "sideEffects": false,
   "files": [
     "src",
     "package.json",

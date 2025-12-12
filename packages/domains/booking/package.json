@@ -11,7 +11,6 @@
       "default": "./src/index.ts"
     }
   },
-  "sideEffects": false,
   "files": [
     "src",
     "package.json"
@@ -26,8 +25,10 @@
     "clean": "rm -rf .turbo node_modules"
   },
   "dependencies": {
-    "@pegasus/data-access": "workspace:*",
-    "@pegasus/design-system": "workspace:*"
+    "@pegasus/store": "workspace:*",
+    "@pegasus/services": "workspace:*",
+    "@pegasus/design-system": "workspace:*",
+    "@reduxjs/toolkit": "2.11.1"
   },
   "peerDependencies": {
     "react": "^19.2.3",

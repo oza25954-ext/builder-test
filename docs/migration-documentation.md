@@ -82,7 +82,8 @@ pegasus-web-next/
 │   ├── web/                    # Main Next.js application
 │   └── storybook/              # Component documentation
 └── packages/
-    ├── data-access/            # RTK Query server state
+    ├── services/               # API layer + RTK Query clients
+    ├── store/                  # Redux Toolkit app state
     ├── design-system/          # UI components & theme
     ├── domains/
     │   ├── booking/            # Booking domain
@@ -117,7 +118,7 @@ packages/domains/{domain}/
 #### Server State (RTK Query)
 
 ```typescript
-// packages/data-access/src/api/baseApi.ts
+// packages/services/src/api/baseApi.ts
 export const baseApi = createApi({
   reducerPath: "api",
   baseQuery: fetchBaseQuery({
@@ -224,7 +225,7 @@ cancelBooking: builder.mutation<void, string>({
 
 #### Phase 2: Core Architecture (Week 3-4)
 
-**Objective**: Implement foundational architecture and data access layer
+**Objective**: Implement foundational architecture with `services` and `store`
 
 **Tasks**:
 
@@ -236,7 +237,7 @@ cancelBooking: builder.mutation<void, string>({
 
 **Deliverables**:
 
-- Working data access layer
+- Working `services` API layer and `store` state setup
 - Reusable design system
 - Domain package templates
 
@@ -384,7 +385,7 @@ Backend Service
 #### RTK Query Caching Configuration
 
 ```typescript
-// packages/data-access/src/api/baseApi.ts
+// packages/services/src/api/baseApi.ts
 export const baseApi = createApi({
   refetchOnReconnect: true,
   refetchOnFocus: false,
@@ -396,7 +397,7 @@ export const baseApi = createApi({
 #### Cache Tag Strategy
 
 ```typescript
-// packages/data-access/src/api/tags.ts
+// packages/services/src/api/tags.ts
 export const CACHE_TAGS = {
   // Profile domain
   PROFILE: "Profile",
@@ -414,7 +415,7 @@ export const CACHE_TAGS = {
 #### Global Error Handling
 
 ```typescript
-// packages/data-access/src/api/baseApi.ts
+// packages/services/src/api/baseApi.ts
 baseQuery: async (args, api, extraOptions) => {
   const result = await fetchBaseQuery({...})(args, api, extraOptions);
 
@@ -518,14 +519,14 @@ module.exports = {
 
 ### 6.3 Detailed Timeline
 
-| Phase                         | Duration | Key Milestones                       | Dependencies       |
-| ----------------------------- | -------- | ------------------------------------ | ------------------ |
-| Phase 1: Infrastructure       | 2 weeks  | Dev environment, CI/CD, Docker setup | Team allocation    |
-| Phase 2: Core Architecture    | 2 weeks  | Data access layer, design system     | Phase 1 completion |
-| Phase 3: Profile Domain       | 2 weeks  | Profile features migrated            | Phase 2 completion |
-| Phase 4: Booking Domain       | 2 weeks  | Booking features migrated            | Phase 3 completion |
-| Phase 5: Advanced Features    | 2 weeks  | Performance, monitoring, analytics   | Phase 4 completion |
-| Phase 6: Testing & Deployment | 2 weeks  | Production ready, cutover complete   | Phase 5 completion |
+| Phase                         | Duration | Key Milestones                           | Dependencies       |
+| ----------------------------- | -------- | ---------------------------------------- | ------------------ |
+| Phase 1: Infrastructure       | 2 weeks  | Dev environment, CI/CD, Docker setup     | Team allocation    |
+| Phase 2: Core Architecture    | 2 weeks  | Services API layer, store, design system | Phase 1 completion |
+| Phase 3: Profile Domain       | 2 weeks  | Profile features migrated                | Phase 2 completion |
+| Phase 4: Booking Domain       | 2 weeks  | Booking features migrated                | Phase 3 completion |
+| Phase 5: Advanced Features    | 2 weeks  | Performance, monitoring, analytics       | Phase 4 completion |
+| Phase 6: Testing & Deployment | 2 weeks  | Production ready, cutover complete       | Phase 5 completion |
 
 **Total Estimated Timeline: 12 weeks**
 
@@ -771,7 +772,7 @@ describe('Component', () => {
 // __tests__/integration/ProfileFlow.test.tsx
 import { render, screen, waitFor } from '@testing-library/react';
 import { Provider } from 'react-redux';
-import { store } from '@pegasus/data-access';
+import { store } from '@pegasus/services';
 import { ProfileScreen } from '@pegasus/domain-profile';
 
 describe('Profile Integration', () => {

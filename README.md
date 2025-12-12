@@ -58,7 +58,7 @@ pegasus-web-next/
 │   └── storybook/              # UI Component showcase
 │
 └── packages/
-    ├── data-access/            # RTK Query server state management
+
     ├── design-system/          # Design system (UI bileşenleri ve tema)
     ├── domains/
     │   ├── booking/            # Rezervasyon modülü

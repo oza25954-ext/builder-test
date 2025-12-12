@@ -1,4 +1,4 @@
-# @pegasus/data-access
+# @pegasus/services
 
 RTK Query server state management for Pegasus monorepo.
 
@@ -19,7 +19,7 @@ Inject endpoints into baseApi:
 
 ```typescript
 // packages/domains/booking/src/core/api/bookingApi.ts
-import { baseApi, CACHE_TAGS } from "@pegasus/data-access";
+import { baseApi, CACHE_TAGS } from "@pegasus/services";
 import type { Booking } from "../models/Booking";
 
 export const bookingApi = baseApi.injectEndpoints({
@@ -39,7 +39,7 @@ export const { useGetBookingsQuery } = bookingApi;
 Wrap with StoreProvider:
 
 ```typescript
-import { StoreProvider } from "@pegasus/data-access/provider";
+import { StoreProvider } from "@pegasus/services/provider";
 
 export default function RootLayout({ children }) {
   return (
@@ -107,7 +107,7 @@ createBooking: builder.mutation({
 ## Architecture
 
 ```
-@pegasus/data-access/
+@pegasus/services/
 ├── api/
 │   ├── baseApi.ts     # RTK Query base configuration
 │   └── tags.ts        # Centralized cache tags

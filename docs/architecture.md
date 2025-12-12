@@ -29,12 +29,14 @@ packages/domains/{domain}/
 ### Core Layer (Pure TypeScript)
 
 **İçerik:**
+
 - Models (Type definitions)
 - API endpoints (RTK Query)
 - Validation schemas
 - Value objects
 
 **Özellikler:**
+
 - React/MUI'ye bağımlı değil
 - Pure TypeScript/JavaScript
 - Diğer ortamlarda (Node.js, React Native) kullanılabilir
@@ -42,11 +44,13 @@ packages/domains/{domain}/
 ### UI Layer (React Components)
 
 **İçerik:**
+
 - Screens (Page components)
 - Components (Reusable UI)
 - Hooks (Business logic)
 
 **Özellikler:**
+
 - React ve MUI kullanır
 - Core layer'ı kullanır
 - Web uygulamasına özel
@@ -56,6 +60,7 @@ packages/domains/{domain}/
 ### 1. Booking Domain
 
 Rezervasyon işlemleri:
+
 - `Booking`, `BookingDetail` modelleri
 - `bookingApi` - RTK Query endpoints
 - `BookingScreen`, `BookingCard` - UI components
@@ -64,6 +69,7 @@ Rezervasyon işlemleri:
 ### 2. Profile Domain
 
 Kullanıcı profil yönetimi:
+
 - `UserProfile`, `ProfileSettings` modelleri
 - `profileApi` - RTK Query endpoints
 - `ProfileScreen`, `ProfileCard` - UI components
@@ -77,7 +83,7 @@ Server state management için RTK Query kullanılır:
 
 ```typescript
 // Domain'den endpoint inject edilir
-import { baseApi } from "@pegasus/data-access";
+import { baseApi } from "@pegasus/services";
 
 export const bookingApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -92,6 +98,7 @@ export const { useGetBookingsQuery } = bookingApi;
 ```
 
 **Özellikler:**
+
 - Otomatik caching ve invalidation
 - Optimistic updates
 - Domain'ler arası veri paylaşımı
@@ -102,21 +109,24 @@ export const { useGetBookingsQuery } = bookingApi;
 ### @pegasus/design-system
 
 Material UI v7 tabanlı design system:
+
 - UI bileşenleri (Button, TextField, Card, etc.)
 - Pegasus tema ve marka renkleri
 - PegasusThemeProvider
 
-### @pegasus/data-access
+### @pegasus/services
 
 RTK Query server state management:
+
 - baseApi configuration
 - Cache tag yönetimi
 - StoreProvider component
 - Minimal Redux store (sadece RTK Query)
 
-### @pegasus/domains/*
+### @pegasus/domains/\*
 
 Domain-specific packages:
+
 - Booking domain
 - Profile domain
 - (Gelecekte daha fazla)
@@ -134,7 +144,7 @@ import { useGetBookingsQuery } from "@pegasus/domain-booking";
 function MyComponent() {
   const { data: profile } = useGetProfileQuery();
   const { data: bookings } = useGetBookingsQuery();
-  
+
   return <div>Merhaba {profile?.firstName}</div>;
 }
 ```

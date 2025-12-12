@@ -26,7 +26,8 @@ pegasus-web-next/
 │   └── storybook/              # UI Component showcase
 │
 └── packages/
-    ├── data-access/            # RTK Query server state management
+    ├── services/               # API & RTK Query clients (data access)
+    ├── store/                  # Redux Toolkit app state (client state)
     ├── design-system/          # Design system (UI bileşenleri ve tema)
     ├── domains/
     │   ├── booking/            # Rezervasyon modülü (RTK Query endpoints)
