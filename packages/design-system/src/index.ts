@@ -10,6 +10,7 @@ export * from "./components/form/Switch";
 export * from "./components/form/Select";
 export * from "./components/form/MenuItem";
 export * from "./components/form/InputLabel";
+export * from "./components/form/FormControl";
 
 // Layout components
 export * from "./components/layout/PageContainer";
