@@ -107,6 +107,18 @@ import { Button } from "@pegasus/design-system";
 <Box sx={{ color: "primary.main" }}>
 ```
 
+## Storybook
+
+### Import Rules
+
+**✅ DO:**
+
+- Import `Meta` and `StoryObj` from `@storybook/nextjs-vite`: `import type { Meta, StoryObj } from "@storybook/nextjs-vite";`
+
+**❌ DON'T:**
+
+- Import from `@storybook/react`
+
 ## TypeScript
 
 ### Type System

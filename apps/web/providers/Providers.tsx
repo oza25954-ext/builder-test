@@ -1,7 +1,7 @@
 "use client";
 
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
-import { PegasusThemeProvider } from "@pegasus/design-system";
+import { PegasusThemeProvider, SnackbarProvider } from "@pegasus/design-system";
 import { ReactNode } from "react";
 import { StoreProvider } from "./StoreProvider";
 
@@ -17,7 +17,9 @@ export const Providers = ({ children }: ProvidersProps) => {
   return (
     <AppRouterCacheProvider>
       <PegasusThemeProvider>
-        <StoreProvider>{children}</StoreProvider>
+        <SnackbarProvider>
+          <StoreProvider>{children}</StoreProvider>
+        </SnackbarProvider>
       </PegasusThemeProvider>
     </AppRouterCacheProvider>
   );

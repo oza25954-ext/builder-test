@@ -18,11 +18,12 @@
   },
   "dependencies": {
     "@mui/material-nextjs": "7.3.6",
-    "@pegasus/store": "workspace:*",
     "@pegasus/design-system": "workspace:*",
     "@pegasus/domain-booking": "workspace:*",
     "@pegasus/domain-profile": "workspace:*",
-    "next": "^16.0.10"
+    "@pegasus/store": "workspace:*",
+    "next": "^16.0.10",
+    "react-hook-form": "7.68.0"
   },
   "peerDependencies": {
     "react": "^19.2.3",

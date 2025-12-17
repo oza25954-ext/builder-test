@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Button, PageContainer } from "@pegasus/design-system";
+import { SnackbarTest } from "./components/SnackbarTest";
 
 const Home = () => {
   return (
@@ -18,6 +19,7 @@ const Home = () => {
             Profilim
           </Button>
         </Link>
+        <SnackbarTest />
       </div>
     </PageContainer>
   );
