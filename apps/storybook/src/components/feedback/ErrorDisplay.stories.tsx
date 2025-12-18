@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { ErrorDisplay } from "@pegasus/design-system";
-import { fn } from "@storybook/test";
 
 const meta = {
   title: "Feedback/ErrorDisplay",
@@ -30,6 +29,6 @@ export const Default: Story = {
 export const WithRetry: Story = {
   args: {
     error: "Bağlantı hatası.",
-    onRetry: fn(),
+    onRetry: () => {},
   },
 };

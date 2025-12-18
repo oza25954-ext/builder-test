@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Switch } from "@pegasus/design-system";
-import { fn } from "@storybook/test";
 
 const meta = {
   title: "Inputs/Switch",
@@ -24,7 +23,7 @@ const meta = {
       ],
     },
   },
-  args: { onChange: fn() },
+  args: { onChange: () => {} },
 } satisfies Meta<typeof Switch>;
 
 export default meta;
