@@ -1,10 +1,22 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Container } from "@pegasus/design-system";
+import { Container, Box } from "@pegasus/design-system";
 
 const meta = {
   title: "Layout/Container",
   component: Container,
   tags: ["autodocs"],
+  argTypes: {
+    maxWidth: {
+      control: "select",
+      options: ["xs", "sm", "md", "lg", "xl", false],
+    },
+    fixed: {
+      control: "boolean",
+    },
+    disableGutters: {
+      control: "boolean",
+    },
+  },
 } satisfies Meta<typeof Container>;
 
 export default meta;
@@ -14,15 +26,21 @@ export const Default: Story = {
   args: {
     maxWidth: "md",
     children: (
-      <div style={{ backgroundColor: "#f0f0f0", padding: "20px" }}>
-        Container Content
-      </div>
+      <Box sx={{ bgcolor: "#cfe8fc", height: "50vh", p: 2 }}>
+        The container centers your content horizontally. the most basic layout
+        element.
+      </Box>
     ),
   },
-  argTypes: {
-    maxWidth: {
-      control: "select",
-      options: ["xs", "sm", "md", "lg", "xl", false],
-    },
+};
+
+export const Fixed: Story = {
+  args: {
+    fixed: true,
+    children: (
+      <Box sx={{ bgcolor: "#cfe8fc", height: "50vh", p: 2 }}>
+        Fixed Container
+      </Box>
+    ),
   },
 };

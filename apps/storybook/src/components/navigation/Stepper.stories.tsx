@@ -1,12 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import {
-  Stepper,
-  Step,
-  StepLabel,
-  Button,
-  Box,
-  Typography,
-} from "@pegasus/design-system";
+import { Stepper, Step, StepLabel, Button, Box } from "@pegasus/design-system";
 import { useState } from "react";
 
 const steps = [
@@ -22,12 +15,28 @@ const meta = {
     layout: "centered",
   },
   tags: ["autodocs"],
+  argTypes: {
+    orientation: {
+      control: "select",
+      options: ["horizontal", "vertical"],
+    },
+    alternativeLabel: {
+      control: "boolean",
+    },
+    nonLinear: {
+      control: "boolean",
+    },
+  },
 } satisfies Meta<typeof Stepper>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+  args: {
+    orientation: "horizontal",
+    alternativeLabel: false,
+  },
   render: (args) => {
     const [activeStep, setActiveStep] = useState(0);
 
@@ -39,12 +48,8 @@ export const Default: Story = {
       setActiveStep((prevActiveStep) => prevActiveStep - 1);
     };
 
-    const handleReset = () => {
-      setActiveStep(0);
-    };
-
     return (
-      <Box sx={{ width: "100%", minWidth: 600 }}>
+      <Box sx={{ width: "100%" }}>
         <Stepper activeStep={activeStep} {...args}>
           {steps.map((label) => (
             <Step key={label}>
@@ -52,35 +57,24 @@ export const Default: Story = {
             </Step>
           ))}
         </Stepper>
-        {activeStep === steps.length ? (
-          <>
-            <Typography sx={{ mt: 2, mb: 1 }}>
-              All steps completed - you&apos;re finished
-            </Typography>
-            <Box sx={{ display: "flex", flexDirection: "row", pt: 2 }}>
-              <Box sx={{ flex: "1 1 auto" }} />
-              <Button onClick={handleReset}>Reset</Button>
-            </Box>
-          </>
-        ) : (
-          <>
-            <Typography sx={{ mt: 2, mb: 1 }}>Step {activeStep + 1}</Typography>
-            <Box sx={{ display: "flex", flexDirection: "row", pt: 2 }}>
-              <Button
-                color="inherit"
-                disabled={activeStep === 0}
-                onClick={handleBack}
-                sx={{ mr: 1 }}
-              >
-                Back
-              </Button>
-              <Box sx={{ flex: "1 1 auto" }} />
-              <Button onClick={handleNext}>
-                {activeStep === steps.length - 1 ? "Finish" : "Next"}
-              </Button>
-            </Box>
-          </>
-        )}
+        <Box sx={{ display: "flex", flexDirection: "row", pt: 2 }}>
+          <Button
+            color="inherit"
+            disabled={activeStep === 0}
+            onClick={handleBack}
+            sx={{ mr: 1 }}
+          >
+            Back
+          </Button>
+          <Box sx={{ flex: "1 1 auto" }} />
+          <Button onClick={handleNext} disabled={activeStep === steps.length}>
+            {activeStep === steps.length - 1
+              ? "Finish"
+              : activeStep >= steps.length
+                ? "Done"
+                : "Next"}
+          </Button>
+        </Box>
       </Box>
     );
   },

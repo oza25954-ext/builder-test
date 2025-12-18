@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { FormTextField } from "@pegasus/design-system";
+import { FormTextField, Button } from "@pegasus/design-system";
 import { useForm, FormProvider } from "react-hook-form";
-import { Button } from "@pegasus/design-system";
 
 const meta: Meta<typeof FormTextField> = {
   title: "Inputs/Hook Form/FormTextField",
@@ -10,6 +9,29 @@ const meta: Meta<typeof FormTextField> = {
     layout: "centered",
   },
   tags: ["autodocs"],
+  argTypes: {
+    variant: {
+      control: "select",
+      options: ["filled", "outlined", "standard"],
+    },
+    size: {
+      control: "select",
+      options: ["small", "medium"],
+    },
+    fullWidth: {
+      control: "boolean",
+    },
+    disabled: {
+      control: "boolean",
+    },
+    required: {
+      control: "boolean",
+    },
+    color: {
+      control: "select",
+      options: ["primary", "secondary", "error", "info", "success", "warning"],
+    },
+  },
   decorators: [
     (Story) => {
       const methods = useForm({
@@ -28,7 +50,7 @@ const meta: Meta<typeof FormTextField> = {
               display: "flex",
               flexDirection: "column",
               gap: "16px",
-              minWidth: "300px",
+              minWidth: "350px",
             }}
           >
             <Story />
@@ -48,45 +70,17 @@ type Story = StoryObj<typeof FormTextField>;
 export const Default: Story = {
   args: {
     name: "testField",
-    label: "Test Field",
-    helperText: "This is a helper text",
+    label: "Username",
+    helperText: "Enter your username",
+    fullWidth: true,
   },
 };
 
-export const WithError: Story = {
+export const Password: Story = {
   args: {
     name: "testField",
-    label: "Error Field",
+    label: "Password",
+    type: "password",
+    fullWidth: true,
   },
-  decorators: [
-    (Story) => {
-      const methods = useForm({
-        defaultValues: {
-          testField: "",
-        },
-        mode: "onChange",
-      });
-
-      // Force an error
-      methods.setError("testField", {
-        type: "manual",
-        message: "This field has an error",
-      });
-
-      return (
-        <FormProvider {...methods}>
-          <form
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "16px",
-              minWidth: "300px",
-            }}
-          >
-            <Story />
-          </form>
-        </FormProvider>
-      );
-    },
-  ],
 };

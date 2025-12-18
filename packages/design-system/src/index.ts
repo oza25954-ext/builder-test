@@ -40,10 +40,14 @@ export * from "./components/surfaces/appbar/AppBar";
 export * from "./components/surfaces/toolbar/Toolbar";
 export * from "./components/surfaces/card/Card";
 export * from "./components/surfaces/card/CardContent";
+export * from "./components/surfaces/card/CardActions";
+export * from "./components/surfaces/card/CardHeader";
+export * from "./components/surfaces/card/CardMedia";
 export * from "./components/surfaces/accordion";
 
 // Button components
 export * from "./components/inputs/button/Button";
+export * from "./components/inputs/button/IconButton";
 
 // Typography (Data Display)
 export * from "./components/data-display/typography/Typography";

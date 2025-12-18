@@ -16,6 +16,18 @@ const meta: Meta<typeof Dialog> = {
     layout: "centered",
   },
   tags: ["autodocs"],
+  argTypes: {
+    fullWidth: {
+      control: "boolean",
+    },
+    maxWidth: {
+      control: "select",
+      options: ["xs", "sm", "md", "lg", "xl", false],
+    },
+    open: {
+      control: "boolean",
+    },
+  },
 };
 
 export default meta;
@@ -40,7 +52,7 @@ export const Default: Story = {
         </Button>
         <Dialog
           {...args}
-          open={open}
+          open={open || args.open}
           onClose={handleClose}
           aria-labelledby="alert-dialog-title"
           aria-describedby="alert-dialog-description"

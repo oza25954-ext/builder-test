@@ -1,0 +1,12 @@
+"use client";
+
+import {
+  IconButton as MUIIconButton,
+  IconButtonProps as MUIIconButtonProps,
+} from "@mui/material";
+
+export type IconButtonProps = MUIIconButtonProps;
+
+export const IconButton = (props: IconButtonProps) => {
+  return <MUIIconButton {...props} />;
+};

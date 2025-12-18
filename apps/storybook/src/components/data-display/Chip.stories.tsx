@@ -25,6 +25,16 @@ const meta = {
         "warning",
       ],
     },
+    size: {
+      control: "select",
+      options: ["small", "medium"],
+    },
+    disabled: {
+      control: "boolean",
+    },
+    label: {
+      control: "text",
+    },
   },
 } satisfies Meta<typeof Chip>;
 
@@ -34,6 +44,15 @@ type Story = StoryObj<typeof meta>;
 export const Basic: Story = {
   args: {
     label: "Chip",
+    color: "primary",
+  },
+};
+
+export const Outlined: Story = {
+  args: {
+    label: "Outlined Chip",
+    variant: "outlined",
+    color: "secondary",
   },
 };
 

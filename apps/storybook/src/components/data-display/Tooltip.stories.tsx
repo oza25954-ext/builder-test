@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Tooltip, Button, Box, Typography } from "@pegasus/design-system";
+import { Tooltip, Button } from "@pegasus/design-system";
 
 const meta: Meta<typeof Tooltip> = {
   title: "Data Display/Tooltip",
@@ -8,6 +8,34 @@ const meta: Meta<typeof Tooltip> = {
     layout: "centered",
   },
   tags: ["autodocs"],
+  argTypes: {
+    placement: {
+      control: "select",
+      options: [
+        "bottom-end",
+        "bottom-start",
+        "bottom",
+        "left-end",
+        "left-start",
+        "left",
+        "right-end",
+        "right-start",
+        "right",
+        "top-end",
+        "top-start",
+        "top",
+      ],
+    },
+    arrow: {
+      control: "boolean",
+    },
+    open: {
+      control: "boolean",
+    },
+    title: {
+      control: "text",
+    },
+  },
 };
 
 export default meta;
@@ -20,47 +48,18 @@ export const Default: Story = {
   },
 };
 
-export const Positioned: Story = {
-  render: () => (
-    <Box sx={{ width: 500 }}>
-      <Typography variant="h6" gutterBottom>
-        Positioning
-      </Typography>
-      <Box
-        sx={{
-          display: "grid",
-          gridTemplateColumns: "repeat(3, 1fr)",
-          gap: 2,
-          alignItems: "center",
-          justifyItems: "center",
-        }}
-      >
-        <Box></Box>
-        <Tooltip title="Add" placement="top" arrow>
-          <Button>Top</Button>
-        </Tooltip>
-        <Box></Box>
-        <Tooltip title="Add" placement="left" arrow>
-          <Button>Left</Button>
-        </Tooltip>
-        <Box></Box>
-        <Tooltip title="Add" placement="right" arrow>
-          <Button>Right</Button>
-        </Tooltip>
-        <Box></Box>
-        <Tooltip title="Add" placement="bottom" arrow>
-          <Button>Bottom</Button>
-        </Tooltip>
-        <Box></Box>
-      </Box>
-    </Box>
-  ),
-};
-
 export const Arrow: Story = {
   args: {
     title: "Arrow Tooltip",
     arrow: true,
     children: <Button variant="outlined">Arrow</Button>,
+  },
+};
+
+export const Controlled: Story = {
+  args: {
+    title: "Always Open",
+    open: true,
+    children: <Button variant="outlined">Always Open</Button>,
   },
 };

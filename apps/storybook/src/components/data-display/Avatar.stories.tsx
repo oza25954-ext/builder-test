@@ -8,6 +8,18 @@ const meta = {
     layout: "centered",
   },
   tags: ["autodocs"],
+  argTypes: {
+    variant: {
+      control: "select",
+      options: ["circular", "rounded", "square"],
+    },
+    src: {
+      control: "text",
+    },
+    alt: {
+      control: "text",
+    },
+  },
 } satisfies Meta<typeof Avatar>;
 
 export default meta;

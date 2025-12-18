@@ -1,12 +1,34 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { CircularProgress, LinearProgress, Box } from "@pegasus/design-system";
 
+const colors = [
+  "primary",
+  "secondary",
+  "error",
+  "info",
+  "success",
+  "warning",
+] as const;
+
 const meta: Meta = {
   title: "Feedback/Progress",
   parameters: {
     layout: "centered",
   },
   tags: ["autodocs"],
+  argTypes: {
+    color: {
+      control: "select",
+      options: colors,
+    },
+    variant: {
+      control: "select",
+      options: ["determinate", "indeterminate", "buffer", "query"],
+    },
+    value: {
+      control: { type: "range", min: 0, max: 100, step: 1 },
+    },
+  },
 };
 
 export default meta;
@@ -54,11 +76,18 @@ export const LinearBuffer: StoryObj<typeof LinearProgress> = {
         variant="buffer"
         value={args.value}
         valueBuffer={args.valueBuffer}
+        color={args.color}
       />
     </Box>
   ),
   args: {
     value: 30,
     valueBuffer: 50,
+    color: "primary",
+  },
+  argTypes: {
+    valueBuffer: {
+      control: { type: "range", min: 0, max: 100, step: 1 },
+    },
   },
 };

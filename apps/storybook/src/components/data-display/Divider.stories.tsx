@@ -8,6 +8,23 @@ const meta: Meta<typeof Divider> = {
     layout: "centered",
   },
   tags: ["autodocs"],
+  argTypes: {
+    variant: {
+      control: "select",
+      options: ["fullWidth", "inset", "middle"],
+    },
+    orientation: {
+      control: "select",
+      options: ["horizontal", "vertical"],
+    },
+    flexItem: {
+      control: "boolean",
+    },
+    textAlign: {
+      control: "select",
+      options: ["center", "left", "right"],
+    },
+  },
 };
 
 export default meta;
@@ -15,31 +32,30 @@ type Story = StoryObj<typeof Divider>;
 
 export const Horizontal: Story = {
   render: (args) => (
-    <Box sx={{ width: "100%", maxWidth: 360, bgcolor: "background.paper" }}>
-      <Box sx={{ my: 3, mx: 2 }}>
-        <Typography variant="h4" gutterBottom>
-          Title
-        </Typography>
-        <Typography color="text.secondary" variant="body2">
-          Pinstriped cornflower blue cotton blouse takes you on a walk to the
-          park or just down the hall.
-        </Typography>
-      </Box>
-      <Divider variant="middle" {...args} />
-      <Box sx={{ m: 2 }}>
-        <Typography gutterBottom variant="body1">
-          Select type
-        </Typography>
-      </Box>
+    <Box sx={{ width: "300px", bgcolor: "background.paper", p: 2 }}>
+      <Typography variant="body1">Top Section</Typography>
+      <Divider {...args} sx={{ my: 2 }} />
+      <Typography variant="body1">Bottom Section</Typography>
+    </Box>
+  ),
+};
+
+export const WithText: Story = {
+  args: {
+    children: "CENTER",
+  },
+  render: (args) => (
+    <Box sx={{ width: "300px" }}>
+      <Divider {...args} />
     </Box>
   ),
 };
 
 export const Inset: Story = {
   render: (args) => (
-    <Box sx={{ width: "100%", maxWidth: 360, bgcolor: "background.paper" }}>
+    <Box sx={{ width: "300px", bgcolor: "background.paper" }}>
       <Typography sx={{ p: 2 }}>Item 1</Typography>
-      <Divider variant="inset" component="li" {...args} />
+      <Divider variant="inset" {...args} />
       <Typography sx={{ p: 2 }}>Item 2</Typography>
     </Box>
   ),
@@ -56,17 +72,12 @@ export const Vertical: Story = {
         borderRadius: 1,
         bgcolor: "background.paper",
         color: "text.secondary",
-        "& svg": {
-          m: 1.5,
-        },
-        "& hr": {
-          mx: 0.5,
-        },
+        p: 1,
       }}
     >
-      <Typography sx={{ p: 1 }}>Item 1</Typography>
+      <Typography sx={{ px: 1 }}>Item 1</Typography>
       <Divider orientation="vertical" flexItem {...args} />
-      <Typography sx={{ p: 1 }}>Item 2</Typography>
+      <Typography sx={{ px: 1 }}>Item 2</Typography>
     </Box>
   ),
 };

@@ -1,10 +1,26 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Skeleton, Box } from "@pegasus/design-system";
+import { Skeleton } from "@pegasus/design-system";
 
 const meta: Meta<typeof Skeleton> = {
   title: "Feedback/Skeleton",
   component: Skeleton,
   tags: ["autodocs"],
+  argTypes: {
+    variant: {
+      control: "select",
+      options: ["text", "circular", "rectangular", "rounded"],
+    },
+    animation: {
+      control: "select",
+      options: ["pulse", "wave", false],
+    },
+    width: {
+      control: "text",
+    },
+    height: {
+      control: "text",
+    },
+  },
 };
 
 export default meta;
@@ -41,23 +57,10 @@ export const Rounded: Story = {
   },
 };
 
-export const Example: Story = {
-  render: () => (
-    <Box sx={{ width: 300 }}>
-      <Box sx={{ display: "flex", alignItems: "center" }}>
-        <Box sx={{ margin: 1 }}>
-          <Skeleton variant="circular" width={40} height={40} />
-        </Box>
-        <Box sx={{ width: "100%" }}>
-          <Skeleton width="100%" />
-          <Skeleton width="60%" />
-        </Box>
-      </Box>
-      <Skeleton variant="rectangular" width="100%" height={118} />
-      <Box sx={{ pt: 0.5 }}>
-        <Skeleton />
-        <Skeleton width="60%" />
-      </Box>
-    </Box>
-  ),
+export const Wave: Story = {
+  args: {
+    animation: "wave",
+    width: 210,
+    height: 118,
+  },
 };
