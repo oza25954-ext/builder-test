@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 import {
   StyledFooter,
@@ -14,6 +15,8 @@ import {
 } from "./Footer.styled";
 
 export const Footer = () => {
+  const t = useTranslations("common.footer");
+
   return (
     <StyledFooter as="footer">
       <FooterContainer maxWidth="lg">
@@ -28,24 +31,22 @@ export const Footer = () => {
         </LogoContainer>
 
         <LinksContainer>
-          <FooterLink href="#">Çerez Tercihleri</FooterLink>
-          <FooterLink href="#">Genel Kurallar</FooterLink>
-          <FooterLink href="#">Gizlilik</FooterLink>
-          <FooterLink href="#">Uyumluluk</FooterLink>
+          <FooterLink href="#">{t("cookies")}</FooterLink>
+          <FooterLink href="#">{t("generalRules")}</FooterLink>
+          <FooterLink href="#">{t("privacy")}</FooterLink>
+          <FooterLink href="#">{t("compatibility")}</FooterLink>
           <Separator>|</Separator>
-          <FooterLink href="#">Bize Yazın</FooterLink>
+          <FooterLink href="#">{t("contactUs")}</FooterLink>
         </LinksContainer>
 
         <BottomSection>
-          <CopyrightItem>
-            Pegasus Hava Taşımacılığı A.Ş. Tüm Hakları Saklıdır © 2005 - 2023
-          </CopyrightItem>
+          <CopyrightItem>{t("copyright")}</CopyrightItem>
 
           <Separator>|</Separator>
 
           <IataContainer>
             <Image src="/iata-logo.png" alt="IATA" width={50} height={32} />
-            <IataText variant="body2">Pegasus, IATA Üyesidir.</IataText>
+            <IataText variant="body2">{t("iataMember")}</IataText>
           </IataContainer>
         </BottomSection>
       </FooterContainer>

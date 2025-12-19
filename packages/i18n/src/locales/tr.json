@@ -1,0 +1,16 @@
+{
+    "common": {
+        "footer": {
+            "cookies": "Çerez Tercihleri",
+            "generalRules": "Genel Kurallar",
+            "privacy": "Gizlilik",
+            "compatibility": "Uyumluluk",
+            "contactUs": "Bize Yazın",
+            "copyright": "Pegasus Hava Taşımacılığı A.Ş. Tüm Hakları Saklıdır © 2005 - 2023",
+            "iataMember": "Pegasus, IATA Üyesidir."
+        },
+        "header": {
+            "languageSelection": "Dil Seçimi"
+        }
+    }
+}

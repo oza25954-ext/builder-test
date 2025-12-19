@@ -8,6 +8,7 @@ import {
   NextBadge,
   RightSection,
 } from "./Header.styled";
+import { LanguageSelector } from "./LanguageSelector";
 import { ImageWithRedirect } from "../ImageWithRedirect";
 
 export const Header = () => {
@@ -23,7 +24,9 @@ export const Header = () => {
           </Box>
         </LogoContainer>
 
-        <RightSection></RightSection>
+        <RightSection>
+          <LanguageSelector />
+        </RightSection>
       </StyledToolbar>
     </StyledAppBar>
   );

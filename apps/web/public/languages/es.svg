@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32" height="32" viewBox="0 0 32 32">
+    <defs>
+        <rect id="twr2lahmza" width="28" height="20" x="0" y="0" rx="2"/>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <g transform="translate(2 6)">
+            <mask id="jzn59kojab" fill="#fff">
+                <use xlink:href="#twr2lahmza"/>
+            </mask>
+            <use fill="#FFF" xlink:href="#twr2lahmza"/>
+            <path fill="#DD172C" d="M0 0H28V5.333H0zM0 14.667H28V20H0z" mask="url(#jzn59kojab)"/>
+            <path fill="#FFD133" d="M0 5.333H28V14.666H0z" mask="url(#jzn59kojab)"/>
+            <path fill="#FFEDB1" d="M7.333 9.333L8.667 9.333 8.667 10 7.333 10z" mask="url(#jzn59kojab)"/>
+            <path stroke="#A41517" stroke-width=".667" d="M8.36 9.002l.084 2.317c-.024.26-.144.496-.32.675-.178.18-.413.303-.671.333-.336-.001-.63-.11-.85-.292-.218-.183-.358-.44-.382-.728h0l-.144-1.726L8.361 9z" mask="url(#jzn59kojab)"/>
+            <path fill="#A41517" d="M6 10L8.667 10 8.667 10.667 8 10.667 7.333 12 6.667 10.667 6 10.667zM4 8H5.333V12.667H4zM9.333 8H10.666V12.667H9.333zM6 7.333c0-.368.306-.666.673-.666h1.32c.372 0 .674.296.674.666v.33c0 .186-.144.337-.327.337H6.327C6.147 8 6 7.857 6 7.664v-.33z" mask="url(#jzn59kojab)"/>
+        </g>
+    </g>
+</svg>

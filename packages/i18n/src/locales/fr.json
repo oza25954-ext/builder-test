@@ -1,0 +1,16 @@
+{
+    "common": {
+        "footer": {
+            "cookies": "Cookie Preferences",
+            "generalRules": "General Rules",
+            "privacy": "Privacy",
+            "compatibility": "Compliance",
+            "contactUs": "Contact Us",
+            "copyright": "Pegasus Airlines. All Rights Reserved © 2005 - 2023",
+            "iataMember": "Pegasus is a member of IATA."
+        },
+        "header": {
+            "languageSelection": "Language Selection"
+        }
+    }
+}

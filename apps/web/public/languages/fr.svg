@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32" height="32" viewBox="0 0 32 32">
+    <defs>
+        <rect id="wiftcb0tka" width="28" height="20" x="0" y="0" rx="2"/>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <g transform="translate(2 6)">
+            <mask id="68tdqasjtb" fill="#fff">
+                <use xlink:href="#wiftcb0tka"/>
+            </mask>
+            <rect width="27.5" height="19.5" x=".25" y=".25" stroke="#F5F5F5" stroke-width=".5" rx="2"/>
+            <path fill="#F44653" d="M18.667 0H28V20H18.667z" mask="url(#68tdqasjtb)"/>
+            <path fill="#1035BB" d="M0 0H9.333V20H0z" mask="url(#68tdqasjtb)"/>
+        </g>
+    </g>
+</svg>

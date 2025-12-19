@@ -21,8 +21,10 @@
     "@pegasus/design-system": "workspace:*",
     "@pegasus/domain-booking": "workspace:*",
     "@pegasus/domain-profile": "workspace:*",
+    "@pegasus/i18n": "workspace:*",
     "@pegasus/store": "workspace:*",
     "next": "^16.1.0",
+    "next-intl": "^4.6.1",
     "react-hook-form": "7.68.0"
   },
   "peerDependencies": {

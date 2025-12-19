@@ -1,5 +1,5 @@
-import { styled } from "@mui/material/styles";
-export { styled };
+import { styled, alpha, darken, lighten } from "@mui/material/styles";
+export { styled, alpha, darken, lighten };
 
 export * from "./theme";
 export * from "./providers/PegasusThemeProvider";

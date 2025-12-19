@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { Button, PageContainer } from "@pegasus/design-system";
-import { SnackbarTest } from "./components/SnackbarTest";
+import { SnackbarTest } from "../components/SnackbarTest";
 
 const Home = () => {
   return (
