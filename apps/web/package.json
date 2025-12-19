@@ -5,7 +5,7 @@
   "private": true,
   "description": "Pegasus Airlines main web application",
   "scripts": {
-    "dev": "next dev --port 4000",
+    "dev": "next dev --port 3001",
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --max-warnings 0",

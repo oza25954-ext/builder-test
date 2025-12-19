@@ -1,0 +1,14 @@
+:4000 {
+	@app2 {
+		path /profile* /_next* /api*
+		path *.svg *.png *.jpg *.jpeg *.gif *.ico *.webp
+	}
+
+	handle @app2 {
+		reverse_proxy localhost:3001
+	}
+
+	handle {
+		reverse_proxy localhost:3000
+	}
+}

@@ -4,8 +4,13 @@
   "private": true,
   "description": "Pegasus Airlines web application with Next.js 16 and Turborepo",
   "scripts": {
+    "caddy:install": "node ./scripts/install-caddy.js",
+    "caddy:run": "caddy run --config ./Caddyfile",
     "build": "turbo run build --filter=@pegasus/web",
     "dev": "turbo run dev",
+    "dev:next": "turbo run dev --filter=@pegasus/web",
+    "dev:legacy": "bash -lc 'cd ./legacy-web && nvm exec 12 yarn dev'",
+    "dev:gateway": "concurrently -k -n LEGACY,NEXT,CADDY -c blue,green,magenta \"pnpm dev:legacy\" \"pnpm dev:next\" \"pnpm caddy:run\"",
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
     "check-types": "turbo run check-types",

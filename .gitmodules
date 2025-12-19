@@ -1,0 +1,3 @@
+[submodule "legecy-web"]
+	path = legacy-web
+	url = flypgs@flypgs.ghe.com:PGS/pegasus-web.git
