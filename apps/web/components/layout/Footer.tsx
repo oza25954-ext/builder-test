@@ -1,4 +1,3 @@
-import { Typography } from "@pegasus/design-system";
 import Image from "next/image";
 
 import {
@@ -8,15 +7,11 @@ import {
   LinksContainer,
   FooterLink,
   BottomSection,
+  Separator,
+  IataContainer,
+  CopyrightItem,
+  IataText,
 } from "./Footer.styled";
-
-const defaultLinks = [
-  { label: "Çerez Tercihleri", href: "#" },
-  { label: "Genel Kurallar", href: "#" },
-  { label: "Gizlilik", href: "#" },
-  { label: "Uyumluluk", href: "#" },
-  { label: "Bize Yazın", href: "#" },
-];
 
 export const Footer = () => {
   return (
@@ -25,29 +20,33 @@ export const Footer = () => {
         <LogoContainer>
           <Image
             src="/logo-pegasus.svg"
-            alt="Pegasus Airlines"
+            alt="logo-pegasus"
             width={130}
-            height={24}
-            style={{ height: "24px", width: "130px" }}
+            height={23}
+            className="pegasus-logo"
           />
         </LogoContainer>
 
         <LinksContainer>
-          {defaultLinks.map((link, index) => (
-            <FooterLink key={index} href={link.href}>
-              {link.label}
-            </FooterLink>
-          ))}
+          <FooterLink href="#">Çerez Tercihleri</FooterLink>
+          <FooterLink href="#">Genel Kurallar</FooterLink>
+          <FooterLink href="#">Gizlilik</FooterLink>
+          <FooterLink href="#">Uyumluluk</FooterLink>
+          <Separator>|</Separator>
+          <FooterLink href="#">Bize Yazın</FooterLink>
         </LinksContainer>
 
         <BottomSection>
-          <Typography variant="body2" color="inherit">
-            Pegasus Hava Taşımacılığı A.Ş. Tüm Hakları Saklıdır © 2005 - 2025
-          </Typography>
+          <CopyrightItem>
+            Pegasus Hava Taşımacılığı A.Ş. Tüm Hakları Saklıdır © 2005 - 2023
+          </CopyrightItem>
 
-          <Typography variant="body2" color="inherit">
-            Pegasus, IATA Üyesidir.
-          </Typography>
+          <Separator>|</Separator>
+
+          <IataContainer>
+            <Image src="/iata-logo.png" alt="IATA" width={50} height={32} />
+            <IataText variant="body2">Pegasus, IATA Üyesidir.</IataText>
+          </IataContainer>
         </BottomSection>
       </FooterContainer>
     </StyledFooter>

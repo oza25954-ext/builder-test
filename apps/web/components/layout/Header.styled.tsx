@@ -14,23 +14,23 @@ export const StyledToolbar = styled(Toolbar)(({ theme }) => ({
   justifyContent: "space-between",
   alignItems: "center",
   padding: theme.spacing(1, 2),
-  minHeight: "64px !important",
+  minHeight: "64px",
   [theme.breakpoints.down("sm")]: {
     padding: theme.spacing(1),
   },
 }));
 
-export const LogoContainer = styled(Box)({
+export const LogoContainer = styled(Box)(({ theme }) => ({
   display: "flex",
   alignItems: "center",
-  gap: 8,
+  gap: theme.spacing(1),
   cursor: "pointer",
-});
+}));
 
-export const LogoImage = styled(Box)({
+export const LogoImage = styled(Box)(({ theme }) => ({
   display: "flex",
   alignItems: "center",
-  height: 24,
+  height: theme.spacing(3),
   "& > span": {
     display: "flex",
     alignItems: "center",
@@ -40,22 +40,22 @@ export const LogoImage = styled(Box)({
     height: "100%",
     width: "auto",
   },
-});
+}));
 
 export const NextBadge = styled(Box)(({ theme }) => ({
   display: "inline-flex",
   alignItems: "center",
   justifyContent: "center",
   padding: theme.spacing(0.25, 0.75),
-  backgroundColor: theme.palette.mode === "dark" ? "#000000" : "#000000",
-  color: "#ffffff",
-  borderRadius: "4px",
+  backgroundColor: theme.palette.common.black,
+  color: theme.palette.common.white,
+  borderRadius: theme.shape.borderRadius,
   fontSize: "10px",
   fontWeight: 600,
   letterSpacing: "0.5px",
   marginLeft: theme.spacing(0.5),
   lineHeight: 1,
-  height: "18px",
+  height: theme.spacing(2.25),
 }));
 
 export const RightSection = styled(Box)(({ theme }) => ({

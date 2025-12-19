@@ -64,6 +64,16 @@ export const config = [
           ],
         },
       ],
+      // Disallow hardcoded colors in styled components and other styles
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "Literal[value=/^#([A-Fa-f0-9]{3}){1,2}$|^rgb\\(|^rgba\\(|^hsl\\(/]",
+          message:
+            "Do not use hardcoded colors. Use theme colors (e.g., theme.palette.text.primary) instead.",
+        },
+      ],
     },
   },
   {
@@ -84,5 +94,11 @@ export const config = [
       "pnpm-lock.yaml",
       "pnpm-workspace.yaml",
     ],
+  },
+  {
+    files: ["**/palette.ts"],
+    rules: {
+      "no-restricted-syntax": "off",
+    },
   },
 ];

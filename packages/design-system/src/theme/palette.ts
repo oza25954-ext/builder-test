@@ -63,4 +63,22 @@ export const palette: PaletteOptions = {
     default: "#ffffff",
     paper: "#ffffff",
   },
+  // COMMON
+  common: {
+    black: "#000000",
+    white: "#ffffff",
+  },
+  // GREY
+  grey: {
+    50: "#f8fcff",
+    100: "#f4f9fe",
+    200: "#f3f6f8",
+    300: "#e0e0e0",
+    400: "#cad0db",
+    500: "#9e9e9e",
+    600: "#7c8594",
+    700: "#616161",
+    800: "#4a5261",
+    900: "#212121",
+  },
 };
