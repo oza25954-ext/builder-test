@@ -9,7 +9,7 @@
     "build": "turbo run build --filter=@pegasus/web",
     "dev": "turbo run dev",
     "dev:next": "turbo run dev --filter=@pegasus/web",
-    "dev:legacy": "bash -lc 'cd ./legacy-web && nvm exec 12 yarn dev'",
+    "dev:legacy": "export NVM_DIR=\"$HOME/.nvm\" && [ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && cd ./legacy-web && nvm exec 12 yarn dev",
     "dev:gateway": "concurrently -k -n LEGACY,NEXT,CADDY -c blue,green,magenta \"pnpm dev:legacy\" \"pnpm dev:next\" \"pnpm caddy:run\"",
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
@@ -43,6 +43,7 @@
     "@vitejs/plugin-react": "^5.1.2",
     "@vitest/coverage-v8": "^4.0.16",
     "@vitest/ui": "^4.0.16",
+    "concurrently": "^9.2.1",
     "eslint": "^9.39.2",
     "happy-dom": "^20.0.11",
     "husky": "^9.1.7",
@@ -53,7 +54,7 @@
     "typescript": "5.9.3",
     "vitest": "^4.0.16"
   },
-  "packageManager": "pnpm@10.26.0",
+  "packageManager": "pnpm@10.26.1",
   "engines": {
     "node": ">=22",
     "pnpm": ">=10"

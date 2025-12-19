@@ -22,7 +22,7 @@
     "@pegasus/domain-booking": "workspace:*",
     "@pegasus/domain-profile": "workspace:*",
     "@pegasus/store": "workspace:*",
-    "next": "^16.0.10",
+    "next": "^16.1.0",
     "react-hook-form": "7.68.0"
   },
   "peerDependencies": {
