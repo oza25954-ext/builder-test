@@ -14,12 +14,39 @@
         }
     },
     "profile": {
+        "layout": {
+            "memberSince": "Pegasus BolBol Member Since {date}",
+            "menu": {
+                "points": "BolPoints Details",
+                "travel": "Travel Information",
+                "campaigns": "Campaigns",
+                "settings": "Membership Settings"
+            },
+            "support": "For your requests and questions regarding BolBol, you can call our free call center at {phone}."
+        },
         "points": {
             "title": "My BolBol Points",
             "description": "Manage your points and earn new rewards.",
             "totalPoints": "Total Points",
             "recentTransactions": "Recent Transactions",
-            "noTransactions": "No transactions found yet."
+            "noTransactions": "No transactions found yet.",
+            "status": {
+                "title": "BolPoints Status",
+                "noPoints": "You have no BolPoints",
+                "domestic": "Domestic",
+                "international": "International",
+                "benefitMessage": "You can immediately benefit from the BolPoints advantages that your balance is enough for!",
+                "benefits": {
+                    "winter": "Winter Ticket",
+                    "summer": "Summer Ticket",
+                    "flex": "Flex",
+                    "sandwich": "Sandwich Selection",
+                    "seat": "Standard Seat",
+                    "baggage": "+5kg Baggage"
+                },
+                "pointsPerItem": "{points} BolPoints*",
+                "disclaimer": "*Average BolPoints values of products are shown. 20 kg baggage fee is for our members who have not purchased baggage for international flights."
+            }
         }
     }
 }

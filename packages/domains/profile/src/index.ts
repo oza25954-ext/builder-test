@@ -11,6 +11,7 @@ export {
 
 // UI Components
 export { ProfileCard } from "./ui/components/ProfileCard";
+export { PointStatus } from "./ui/components/PointStatus";
 
 // UI Hooks
 export { useProfile } from "./ui/hooks/useProfile";

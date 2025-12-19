@@ -14,12 +14,39 @@
         }
     },
     "profile": {
+        "layout": {
+            "memberSince": "{date} Tarihinden Beri Pegasus BolBol Üyesi",
+            "menu": {
+                "points": "BolPuan Detayları",
+                "travel": "Seyahat Bilgileri",
+                "campaigns": "Kampanyalar",
+                "settings": "Üyelik Ayarları"
+            },
+            "support": "BolBol ile ilgili talep ve sorularınız için {phone} no’lu ücretsiz çağrı merkezimizi arayabilirsiniz."
+        },
         "points": {
             "title": "BolBol Puanlarım",
             "description": "Puanlarınızı yönetin ve yeni ödüller kazanın.",
             "totalPoints": "Toplam Puan",
             "recentTransactions": "Son İşlemler",
-            "noTransactions": "Henüz bir işlem bulunamadı."
+            "noTransactions": "Henüz bir işlem bulunamadı.",
+            "status": {
+                "title": "BolPuan Durumu",
+                "noPoints": "BolPuanınız Bulunmuyor",
+                "domestic": "Yurt İçi",
+                "international": "Yurt Dışı",
+                "benefitMessage": "Mevcut puanınız yettiği BolPuan avantajlarından hemen faydalanabilirsiniz!",
+                "benefits": {
+                    "winter": "Kış Bileti",
+                    "summer": "Yaz Bileti",
+                    "flex": "Flex",
+                    "sandwich": "Sandviç Seçimi",
+                    "seat": "Standart Koltuk",
+                    "baggage": "+5kg Bagaj"
+                },
+                "pointsPerItem": "{points} BolPuan*",
+                "disclaimer": "*Ürünlerin ortalama BolPuan değerleri gösterilmektedir. 20 kg bagaj tutarı yurt dışı uçuşlarında bagaj almamış üyelerimiz içindir."
+            }
         }
     }
 }

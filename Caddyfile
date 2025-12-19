@@ -1,6 +1,6 @@
 :4000 {
 	@app2 {
-		path /profile* /_next* /api*
+		path /profile/points /_next* /api*
 		path *.svg *.png *.jpg *.jpeg *.gif *.ico *.webp
 	}
 

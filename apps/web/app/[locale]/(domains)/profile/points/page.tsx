@@ -2,15 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Box, Typography, Card, styled } from "@pegasus/design-system";
-
-const PointsSummaryCard = styled(Card)(({ theme }) => ({
-  background: `linear-gradient(135deg, ${theme.palette.primary.main} 0%, ${theme.palette.primary.dark} 100%)`,
-  color: theme.palette.common.white,
-  padding: theme.spacing(4),
-  borderRadius: "6px",
-  boxShadow: "0 10px 30px rgba(0,0,0,0.1)",
-  marginBottom: theme.spacing(4),
-}));
+import { PointStatus } from "@pegasus/domain-profile";
 
 const TransactionItem = styled(Box)(({ theme }) => ({
   display: "flex",
@@ -25,9 +17,9 @@ const TransactionItem = styled(Box)(({ theme }) => ({
 
 const PointsPage = () => {
   const t = useTranslations("profile.points");
+  const ts = useTranslations("profile.points.status");
 
   // Mock data for demonstration
-  const points = 12540;
   const transactions = [
     {
       id: 1,
@@ -49,78 +41,108 @@ const PointsPage = () => {
     },
   ];
 
+  const benefits = [
+    {
+      id: 1,
+      label: ts("benefits.winter"),
+      points: ts("pointsPerItem", { points: "2000" }),
+      icon: "/icons/benefit-winter.svg",
+    },
+    {
+      id: 2,
+      label: ts("benefits.summer"),
+      points: ts("pointsPerItem", { points: "2000" }),
+      icon: "/icons/benefit-summer.svg",
+    },
+    {
+      id: 3,
+      label: ts("benefits.flex"),
+      points: ts("pointsPerItem", { points: "2925" }),
+      icon: "/icons/benefit-flex.svg",
+    },
+    {
+      id: 4,
+      label: ts("benefits.sandwich"),
+      points: ts("pointsPerItem", { points: "3520" }),
+      icon: "/icons/benefit-sandwich.svg",
+    },
+    {
+      id: 5,
+      label: ts("benefits.seat"),
+      points: ts("pointsPerItem", { points: "6400" }),
+      icon: "/icons/benefit-seat.svg",
+    },
+    {
+      id: 6,
+      label: ts("benefits.baggage"),
+      points: ts("pointsPerItem", { points: "9900" }),
+      icon: "/icons/benefit-baggage.svg",
+    },
+  ];
+
   return (
-    <Box sx={{ maxWidth: 800, mx: "auto", py: 4 }}>
-      <Typography
-        variant="h4"
-        fontWeight={900}
-        sx={{ mb: 1, color: "text.primary" }}
-      >
-        {t("title")}
-      </Typography>
-      <Typography variant="body1" sx={{ mb: 4, color: "text.secondary" }}>
-        {t("description")}
-      </Typography>
+    <Box sx={{ py: 2 }}>
+      <PointStatus
+        title={ts("title")}
+        noPointsText={ts("noPoints")}
+        domesticLabel={ts("domestic")}
+        internationalLabel={ts("international")}
+        benefitMessage={ts("benefitMessage")}
+        disclaimer={ts("disclaimer")}
+        benefits={benefits}
+      />
 
-      <PointsSummaryCard>
-        <Typography variant="overline" sx={{ opacity: 0.8, letterSpacing: 1 }}>
-          {t("totalPoints")}
-        </Typography>
-        <Typography variant="h2" fontWeight={900} sx={{ mt: 1 }}>
-          {points}
-          <Typography
-            component="span"
-            variant="h5"
-            sx={{ ml: 1, opacity: 0.7 }}
-          >
-            BolBol
+      <Box sx={{ mt: 4 }}>
+        <Card
+          sx={{
+            p: 4,
+            borderRadius: "4px",
+            boxShadow: "0 2px 10px rgba(0,0,0,0.05)",
+          }}
+        >
+          <Typography variant="h6" fontWeight={700} sx={{ mb: 3 }}>
+            {t("recentTransactions")}
           </Typography>
-        </Typography>
-      </PointsSummaryCard>
 
-      <Card sx={{ p: 4, borderRadius: 3 }}>
-        <Typography variant="h6" fontWeight={700} sx={{ mb: 3 }}>
-          {t("recentTransactions")}
-        </Typography>
-
-        {transactions.length > 0 ? (
-          <Box>
-            {transactions.map((tx) => (
-              <TransactionItem key={tx.id}>
-                <Box>
-                  <Typography variant="subtitle2" fontWeight={700}>
-                    {tx.description}
-                  </Typography>
+          {transactions.length > 0 ? (
+            <Box>
+              {transactions.map((tx) => (
+                <TransactionItem key={tx.id}>
+                  <Box>
+                    <Typography variant="subtitle2" fontWeight={700}>
+                      {tx.description}
+                    </Typography>
+                    <Typography
+                      variant="caption"
+                      sx={{ color: "text.secondary" }}
+                    >
+                      {tx.date}
+                    </Typography>
+                  </Box>
                   <Typography
-                    variant="caption"
-                    sx={{ color: "text.secondary" }}
+                    variant="subtitle1"
+                    fontWeight={900}
+                    sx={{
+                      color: tx.amount.startsWith("+")
+                        ? "success.main"
+                        : "error.main",
+                    }}
                   >
-                    {tx.date}
+                    {tx.amount}
                   </Typography>
-                </Box>
-                <Typography
-                  variant="subtitle1"
-                  fontWeight={900}
-                  sx={{
-                    color: tx.amount.startsWith("+")
-                      ? "success.main"
-                      : "error.main",
-                  }}
-                >
-                  {tx.amount}
-                </Typography>
-              </TransactionItem>
-            ))}
-          </Box>
-        ) : (
-          <Typography
-            variant="body2"
-            sx={{ textAlign: "center", py: 4, color: "text.secondary" }}
-          >
-            {t("noTransactions")}
-          </Typography>
-        )}
-      </Card>
+                </TransactionItem>
+              ))}
+            </Box>
+          ) : (
+            <Typography
+              variant="body2"
+              sx={{ textAlign: "center", py: 4, color: "text.secondary" }}
+            >
+              {t("noTransactions")}
+            </Typography>
+          )}
+        </Card>
+      </Box>
     </Box>
   );
 };
