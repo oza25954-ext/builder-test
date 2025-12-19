@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { usePathname, useRouter } from "../../i18n/routing";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import {
   Box,
   Typography,
@@ -76,11 +75,11 @@ const FlagContainer = styled(Box)({
   },
 });
 
+import { useLocaleSync } from "../../hooks/useLocaleSync";
+
 export const LanguageSelector = () => {
-  const locale = useLocale() as Locale;
+  const { currentLocale: locale, setLocale } = useLocaleSync();
   const t = useTranslations("common.header");
-  const router = useRouter();
-  const pathname = usePathname();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
 
@@ -93,7 +92,7 @@ export const LanguageSelector = () => {
   };
 
   const handleLanguageChange = (newLocale: Locale) => {
-    router.push(pathname, { locale: newLocale });
+    setLocale(newLocale);
     handleClose();
   };
 

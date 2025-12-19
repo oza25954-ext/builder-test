@@ -12,5 +12,14 @@
         "header": {
             "languageSelection": "Dil Seçimi"
         }
+    },
+    "profile": {
+        "points": {
+            "title": "BolBol Puanlarım",
+            "description": "Puanlarınızı yönetin ve yeni ödüller kazanın.",
+            "totalPoints": "Toplam Puan",
+            "recentTransactions": "Son İşlemler",
+            "noTransactions": "Henüz bir işlem bulunamadı."
+        }
     }
 }

@@ -5,7 +5,7 @@ import { locales, defaultLocale } from "@pegasus/i18n";
 export const routing = defineRouting({
   locales,
   defaultLocale,
-  localePrefix: "as-needed",
+  localePrefix: "never",
 });
 
 export const { Link, redirect, usePathname, useRouter, getPathname } =

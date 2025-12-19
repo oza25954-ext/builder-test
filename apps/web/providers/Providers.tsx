@@ -3,6 +3,7 @@
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import { PegasusThemeProvider, SnackbarProvider } from "@pegasus/design-system";
 import { ReactNode } from "react";
+import { LanguageSync } from "../components/LanguageSync";
 import { StoreProvider } from "./StoreProvider";
 
 type ProvidersProps = {
@@ -18,7 +19,10 @@ export const Providers = ({ children }: ProvidersProps) => {
     <AppRouterCacheProvider>
       <PegasusThemeProvider>
         <SnackbarProvider>
-          <StoreProvider>{children}</StoreProvider>
+          <StoreProvider>
+            <LanguageSync />
+            {children}
+          </StoreProvider>
         </SnackbarProvider>
       </PegasusThemeProvider>
     </AppRouterCacheProvider>
