@@ -40,6 +40,11 @@ export default defineConfig({
         "**/types/**",
       ],
     },
+    server: {
+      deps: {
+        inline: ["next", "next-intl"],
+      },
+    },
   },
   resolve: {
     extensions: [".ts", ".tsx", ".js", ".jsx", ".json"],
