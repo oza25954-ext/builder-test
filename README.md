@@ -47,7 +47,7 @@ Bu proje, tüm AI kodlama araçlarıyla çalışmak için optimize edilmiştir. 
 - **Material-UI v7**
 - **TypeScript**
 - **Turborepo** (Monorepo)
-- **pnpm 10.25.0**
+- **pnpm 10.26.1**
 
 ## 📂 Proje Yapısı
 
@@ -64,6 +64,24 @@ pegasus-web-next/
     │   ├── booking/            # Rezervasyon modülü
     │   └── profile/            # Profil modülü
     └── config/                 # Shared configurations
+```
+
+## 🏗️ Proje Mimarisi ve Yönlendirme (Caddy)
+
+Bu proje, legacy uygulamadan Next.js'e kademeli geçiş (Incremental Migration) stratejisini kullanır. Tüm trafik **Caddy Gateway** üzerinden yönetilir.
+
+- **Gateway (Port 4000):** Ana giriş noktası.
+- **Next.js (Port 3001):** Yeni geliştirilen sayfalar (`/profile/points` vb.).
+- **Legacy App (Port 3000):** Henüz taşınmamış olan tüm diğer sayfalar.
+
+```mermaid
+graph LR
+    User([Kullanıcı]) --- Gateway[Caddy Gateway<br/>:4000]
+
+    subgraph "Yönlendirme Kuralları"
+        Gateway -->|"/profile/points"<br/>"/_next*"| NextApp[Next.js Uygulaması<br/>:3001]
+        Gateway -->|"Diğer Tüm Pathler"| LegacyApp[Legacy Uygulama<br/>:3000]
+    end
 ```
 
 ## 📝 Temel Komutlar

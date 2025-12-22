@@ -8,7 +8,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  PNPM_VERSION: 10.25.0
+  PNPM_VERSION: 10.16.1
   NODE_VERSION: 22
 
 jobs:

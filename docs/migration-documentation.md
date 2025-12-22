@@ -70,7 +70,7 @@ Legacy System (Port 3000)
 - **State Management**: Redux Toolkit + RTK Query
 - **UI Framework**: Material-UI v7
 - **Language**: TypeScript 5.9.3
-- **Package Manager**: pnpm 10.25.0
+- **Package Manager**: pnpm 10.26.1
 - **Monorepo**: Turborepo
 - **Node.js**: Version 22+ (current LTS)
 
@@ -535,7 +535,7 @@ module.exports = {
 #### Development Environment
 
 - **Node.js**: Version 22+
-- **pnpm**: Version 10.25.0+
+- **pnpm**: Version 10.26.1+
 - **Docker**: Latest stable version
 - **Git**: Version 2.30+
 
