@@ -8,6 +8,7 @@
     "caddy:run": "caddy run --config ./Caddyfile",
     "build": "turbo run build --filter=@pegasus/web",
     "dev": "turbo run dev",
+    "dev:storybook": "turbo run dev --filter=@pegasus/storybook",
     "dev:next": "turbo run dev --filter=@pegasus/web",
     "dev:legacy": "export NVM_DIR=\"$HOME/.nvm\" && [ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && cd ./legacy-web && nvm exec 12 yarn dev",
     "dev:gateway": "concurrently -k -n LEGACY,NEXT,CADDY -c blue,green,magenta \"pnpm dev:legacy\" \"pnpm dev:next\" \"pnpm caddy:run\"",
