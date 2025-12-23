@@ -14,11 +14,6 @@ const Home = () => {
             Rezervasyonlarım
           </Button>
         </Link>
-        <Link href="/profile">
-          <Button variant="outlined" color="primary">
-            Profilim
-          </Button>
-        </Link>
         <SnackbarTest />
       </div>
     </PageContainer>
