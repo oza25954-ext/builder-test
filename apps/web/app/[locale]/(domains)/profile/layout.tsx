@@ -1,9 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { Avatar, Box, Typography, Divider } from "@pegasus/design-system";
-import { useTranslations } from "next-intl";
+import {
+  Avatar,
+  Box,
+  Typography,
+  Skeleton,
+  useTheme,
+} from "@pegasus/design-system";
+import { useTranslations, useLocale } from "next-intl";
 import { Link, usePathname } from "@/i18n/routing";
+import { PROFILE_PATHS } from "@/constants/paths";
+import { formatDate } from "@pegasus/utils";
+import { useGetProfileOverallQuery } from "@pegasus/domain-profile";
 import {
   ProfileLayoutContainer,
   ImageHeaderContainer,
@@ -18,40 +27,65 @@ import {
   SidebarSupport,
 } from "./ProfileLayout.styled";
 
+const PersonIcon = ({ color }: { color?: string }) => {
+  const theme = useTheme();
+  const iconColor = color || theme.palette.primary.main;
+  return (
+    <svg
+      width="32"
+      height="32"
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle cx="16" cy="11" r="5" stroke={iconColor} strokeWidth="1.5" />
+      <path
+        d="M7 27C7 22.0294 11.0294 18 16 18C20.9706 18 25 22.0294 25 27"
+        stroke={iconColor}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+};
+
 const ProfileLayout = ({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) => {
   const t = useTranslations("profile.layout");
+  const theme = useTheme();
+  const locale = useLocale();
   const pathname = usePathname();
+  const { data: profile, isLoading } = useGetProfileOverallQuery();
 
   const menuItems = [
     {
       id: "points",
       label: t("menu.points"),
-      href: "/profile/points",
+      href: PROFILE_PATHS.POINTS,
       icon: "/icons/sidebar-points.svg",
       migrated: true,
     },
     {
       id: "travel",
       label: t("menu.travel"),
-      href: "/profile/travel",
+      href: PROFILE_PATHS.TRAVEL,
       icon: "/icons/sidebar-travel.svg",
       migrated: false,
     },
     {
       id: "campaigns",
       label: t("menu.campaigns"),
-      href: "/profile/campaigns",
+      href: PROFILE_PATHS.CAMPAIGNS,
       icon: "/icons/sidebar-campaigns.svg",
       migrated: false,
     },
     {
       id: "membership",
       label: t("menu.settings"),
-      href: "/profile/membership",
+      href: PROFILE_PATHS.MEMBERSHIP,
       icon: "/icons/sidebar-settings.svg",
       migrated: false,
     },
@@ -66,43 +100,67 @@ const ProfileLayout = ({
             <SidebarUserSection>
               <Box display="flex" alignItems="center" gap={2}>
                 <SidebarAvatarContainer>
-                  <Avatar
+                  {isLoading ? (
+                    <Skeleton variant="circular" width="100%" height="100%" />
+                  ) : (
+                    <Avatar
+                      src={undefined}
+                      sx={{
+                        width: "100%",
+                        height: "100%",
+                        bgcolor: "transparent",
+                      }}
+                    >
+                      <PersonIcon />
+                    </Avatar>
+                  )}
+                </SidebarAvatarContainer>
+                {isLoading ? (
+                  <Skeleton width={120} height={24} />
+                ) : (
+                  <Typography
+                    variant="h6"
                     sx={{
-                      width: "100%",
-                      height: "100%",
-                      bgcolor: "transparent",
-                      color: "primary.main",
+                      fontSize: "24px",
+                      fontWeight: 700,
+                      color: theme.palette.text.primary,
+                      letterSpacing: "0.2px",
+                      lineHeight: 1.2,
                     }}
                   >
-                    <span style={{ fontSize: "28px" }}>👤</span>
-                  </Avatar>
-                </SidebarAvatarContainer>
-                <Typography
-                  variant="h6"
-                  sx={{
-                    fontSize: "16px",
-                    fontWeight: 700,
-                    color: "text.primary",
-                    letterSpacing: "0.5px",
-                  }}
-                >
-                  OZAN MANAV
-                </Typography>
+                    {profile
+                      ? `${profile.memberProfileResponse.member.name} ${profile.memberProfileResponse.member.surname}`
+                      : "---"}
+                  </Typography>
+                )}
               </Box>
-              <Typography
-                variant="caption"
-                sx={{
-                  mt: 1.5,
-                  color: "text.secondary",
-                  fontSize: "12px",
-                  lineHeight: 1.4,
-                }}
-              >
-                {t("memberSince", { date: "23 Ekim 2025" })}
-              </Typography>
+              {isLoading ? (
+                <Skeleton width="100%" height={20} sx={{ mt: 1 }} />
+              ) : (
+                <Box sx={{ width: "100%", mt: 1 }}>
+                  <Typography
+                    variant="caption"
+                    sx={{
+                      color: theme.palette.text.secondary,
+                      fontSize: "16px",
+                      lineHeight: 1.5,
+                      display: "block",
+                      borderBottom: `1px solid ${theme.palette.divider}`,
+                      pb: 2,
+                    }}
+                  >
+                    {profile?.memberProfileResponse.member.startDate
+                      ? t("memberSince", {
+                          date: formatDate(
+                            profile.memberProfileResponse.member.startDate,
+                            locale,
+                          ),
+                        })
+                      : "---"}
+                  </Typography>
+                </Box>
+              )}
             </SidebarUserSection>
-
-            <Divider sx={{ mx: 3, opacity: 0.6 }} />
 
             <SidebarMenu>
               {menuItems.map((item) => {

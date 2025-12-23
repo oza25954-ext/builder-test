@@ -142,6 +142,9 @@ importers:
       '@pegasus/store':
         specifier: workspace:*
         version: link:../../packages/store
+      '@pegasus/utils':
+        specifier: workspace:*
+        version: link:../../packages/utils
       next:
         specifier: ^16.1.0
         version: 16.1.0(@babel/core@7.28.5)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -408,6 +411,12 @@ importers:
       '@pegasus/vitest-config':
         specifier: workspace:*
         version: link:../config/vitest
+
+  packages/utils:
+    devDependencies:
+      '@pegasus/typescript-config':
+        specifier: workspace:*
+        version: link:../config/typescript
 
 packages:
 

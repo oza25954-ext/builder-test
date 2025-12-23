@@ -58,22 +58,22 @@ export const Sidebar = styled(Box)(({ theme }) => ({
 }));
 
 export const SidebarUserSection = styled(Box)(({ theme }) => ({
-  padding: theme.spacing(4, 3, 2, 3),
+  padding: theme.spacing(4, 3, 3, 3),
   display: "flex",
   flexDirection: "column",
-  gap: theme.spacing(1),
+  gap: theme.spacing(2),
   alignItems: "flex-start",
 }));
 
 export const SidebarAvatarContainer = styled(Box)(({ theme }) => ({
-  width: 52,
-  height: 52,
+  width: 56,
+  height: 56,
   borderRadius: "50%",
   border: `1.5px solid ${theme.palette.primary.main}`,
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  padding: "2px",
+  flexShrink: 0,
 }));
 
 export const SidebarMenu = styled(Box)(({ theme }) => ({

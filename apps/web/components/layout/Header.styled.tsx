@@ -13,10 +13,9 @@ export const StyledToolbar = styled(Toolbar)(({ theme }) => ({
   display: "flex",
   justifyContent: "space-between",
   alignItems: "center",
-  padding: theme.spacing(1, 2),
   minHeight: "64px",
   [theme.breakpoints.down("sm")]: {
-    padding: theme.spacing(1),
+    minHeight: "56px",
   },
 }));
 
@@ -60,9 +59,10 @@ export const NextBadge = styled(Box)(({ theme }) => ({
 
 export const RightSection = styled(Box)(({ theme }) => ({
   display: "flex",
-  alignItems: "center",
-  gap: theme.spacing(1),
+  alignItems: "stretch",
+  height: "64px",
+  gap: 0,
   [theme.breakpoints.down("sm")]: {
-    gap: theme.spacing(0.5),
+    height: "56px",
   },
 }));

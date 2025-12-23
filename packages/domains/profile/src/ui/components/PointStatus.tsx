@@ -1,6 +1,13 @@
 "use client";
 
-import { Box, styled, Typography, Card } from "@pegasus/design-system";
+import {
+  Box,
+  styled,
+  Typography,
+  Card,
+  useTheme,
+  alpha,
+} from "@pegasus/design-system";
 import { useState } from "react";
 
 const Container = styled(Card)(({ theme }) => ({
@@ -13,8 +20,8 @@ const Container = styled(Card)(({ theme }) => ({
 const Header = styled(Box)({
   display: "flex",
   flexDirection: "column",
-  gap: "4px",
-  marginBottom: "24px",
+  gap: "8px",
+  marginBottom: "32px",
 });
 
 const StatusRow = styled(Box)({
@@ -27,14 +34,14 @@ const StatusRow = styled(Box)({
 const PointsPill = styled(Box)(({ theme }) => ({
   display: "flex",
   alignItems: "center",
-  padding: "8px 24px 8px 12px",
-  backgroundColor: theme.palette.grey[50],
+  padding: "4px 32px 4px 6px",
+  backgroundColor: theme.palette.grey[100],
   borderRadius: "100px",
-  gap: "12px",
+  gap: "16px",
 }));
 
 const PointsText = styled(Typography)(({ theme }) => ({
-  fontSize: "36px",
+  fontSize: "48px",
   fontWeight: 700,
   color: theme.palette.secondary.main,
   lineHeight: 1,
@@ -45,21 +52,22 @@ const ToggleContainer = styled(Box)(({ theme }) => ({
   backgroundColor: theme.palette.grey[100],
   borderRadius: "100px",
   padding: "4px",
-  gap: "4px",
 }));
 
 const ToggleButton = styled(Box, {
   shouldForwardProp: (prop) => prop !== "active",
 })<{ active?: boolean }>(({ theme, active }) => ({
-  padding: "8px 24px",
+  padding: "12px 32px",
   borderRadius: "100px",
-  fontSize: "14px",
-  fontWeight: 600,
+  fontSize: "15px",
+  fontWeight: 700,
   cursor: "pointer",
-  transition: "all 0.2s ease",
-  backgroundColor: active ? theme.palette.background.paper : "transparent",
-  color: active ? theme.palette.text.primary : theme.palette.text.secondary,
-  boxShadow: active ? "0 2px 8px rgba(0,0,0,0.1)" : "none",
+  transition: "all 0.3s ease",
+  backgroundColor: active ? theme.palette.common.white : "transparent",
+  color: active ? theme.palette.text.primary : theme.palette.grey[600],
+  boxShadow: active ? "0 4px 12px rgba(0,0,0,0.08)" : "none",
+  textAlign: "center",
+  minWidth: "120px",
 }));
 
 const TimelineWrapper = styled(Box)({
@@ -69,17 +77,27 @@ const TimelineWrapper = styled(Box)({
 });
 
 const TimelineBar = styled(Box)(({ theme }) => ({
-  height: "4px",
+  height: "6px",
   backgroundColor: theme.palette.grey[300],
-  borderRadius: "2px",
+  borderRadius: "3px",
   position: "relative",
-  marginBottom: "12px",
+  marginBottom: "16px",
+  "&::after": {
+    content: '""',
+    position: "absolute",
+    top: 0,
+    left: 0,
+    height: "100%",
+    width: "0%",
+    backgroundColor: theme.palette.primary.main,
+    borderRadius: "3px",
+  },
 }));
 
 const TimelineAirplane = styled(Box)({
   position: "absolute",
-  top: "-15px",
-  left: "-10px",
+  top: "-10px",
+  left: "-12px",
   zIndex: 3,
 });
 
@@ -99,36 +117,47 @@ const BenefitItem = styled(Box)({
 });
 
 const BenefitIconWrapper = styled(Box)(({ theme }) => ({
-  width: "56px",
-  height: "56px",
+  width: "64px",
+  height: "64px",
   borderRadius: "50%",
-  backgroundColor: theme.palette.background.paper,
+  backgroundColor: theme.palette.common.white,
   border: `1px solid ${theme.palette.grey[300]}`,
+  boxShadow: "0 4px 10px rgba(0,0,0,0.05)",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  marginBottom: "12px",
+  marginBottom: "16px",
   position: "relative",
   zIndex: 2,
   "&::before": {
     content: '""',
     position: "absolute",
-    top: "-30px",
+    top: "-38px",
     left: "50%",
-    width: "1px",
-    height: "26px",
+    width: "2px",
+    height: "38px",
+    backgroundColor: theme.palette.grey[300],
+  },
+  "&::after": {
+    content: '""',
+    position: "absolute",
+    top: "-42px",
+    left: "calc(50% - 4px)",
+    width: "8px",
+    height: "8px",
+    borderRadius: "50%",
     backgroundColor: theme.palette.grey[300],
   },
 }));
 
 const DisclaimerBox = styled(Box)(({ theme }) => ({
-  backgroundColor: theme.palette.warning.light,
-  padding: theme.spacing(2, 3),
+  backgroundColor: alpha(theme.palette.primary.main, 0.08),
+  padding: theme.spacing(3, 4),
   borderRadius: "4px",
   display: "flex",
-  gap: "12px",
-  marginTop: "32px",
-  borderLeft: `3px solid ${theme.palette.primary.main}`,
+  gap: "16px",
+  marginTop: "40px",
+  borderLeft: `5px solid ${theme.palette.primary.main}`,
 }));
 
 interface PointStatusProps {
@@ -156,14 +185,21 @@ export const PointStatus = ({
   benefits,
 }: PointStatusProps) => {
   const [activeTab, setActiveTab] = useState("domestic");
+  const theme = useTheme();
 
   return (
     <Container>
       <Header>
-        <Typography variant="h5" fontWeight={700}>
+        <Typography
+          variant="h4"
+          sx={{ fontWeight: 800, color: theme.palette.text.primary }}
+        >
           {title}
         </Typography>
-        <Typography variant="body1" color="text.secondary">
+        <Typography
+          variant="h6"
+          sx={{ fontWeight: 700, color: theme.palette.grey[700] }}
+        >
           {noPointsText}
         </Typography>
       </Header>
@@ -190,7 +226,10 @@ export const PointStatus = ({
         </ToggleContainer>
       </StatusRow>
 
-      <Typography variant="body2" fontWeight={600} sx={{ mb: 4 }}>
+      <Typography
+        variant="body1"
+        sx={{ mb: 6, fontWeight: 500, color: theme.palette.text.primary }}
+      >
         {benefitMessage}
       </Typography>
 
@@ -208,13 +247,20 @@ export const PointStatus = ({
                 <img src={benefit.icon} alt={benefit.label} width={32} />
               </BenefitIconWrapper>
               <Typography
-                variant="caption"
-                fontWeight={700}
-                sx={{ display: "block", mb: 0.5 }}
+                variant="body2"
+                sx={{
+                  display: "block",
+                  mb: 0.5,
+                  fontWeight: 800,
+                  color: theme.palette.text.primary,
+                }}
               >
                 {benefit.label}
               </Typography>
-              <Typography variant="caption" color="text.secondary">
+              <Typography
+                variant="caption"
+                sx={{ fontWeight: 500, color: theme.palette.grey[600] }}
+              >
                 {benefit.points}
               </Typography>
             </BenefitItem>
@@ -228,8 +274,11 @@ export const PointStatus = ({
         </Box>
         <Typography
           variant="caption"
-          color="text.secondary"
-          sx={{ lineHeight: 1.5 }}
+          sx={{
+            lineHeight: 1.6,
+            fontSize: "14px",
+            color: theme.palette.text.primary,
+          }}
         >
           {disclaimer}
         </Typography>

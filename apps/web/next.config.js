@@ -15,6 +15,7 @@ const nextConfig = {
     "@pegasus/domain-booking",
     "@pegasus/domain-profile",
     "@pegasus/i18n",
+    "@pegasus/utils",
   ],
   // ... rest of config
 
@@ -43,6 +44,16 @@ const nextConfig = {
     fetches: {
       fullUrl: true,
     },
+  },
+
+  // Proxy rewrites for local development (CORS workaround)
+  rewrites: async () => {
+    return [
+      {
+        source: "/local/mw/:path*",
+        destination: "https://s1.ext.pozitron.com/butterfly-server/:path*",
+      },
+    ];
   },
 
   // Security Headers

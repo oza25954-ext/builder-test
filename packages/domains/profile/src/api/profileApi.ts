@@ -1,6 +1,6 @@
 import { baseApi, CACHE_TAGS } from "@pegasus/services";
 
-import type { UserProfile } from "../models/UserProfile";
+import type { ProfileOverall } from "../models/ProfileOverall";
 
 /**
  * Profile API - RTK Query Endpoints
@@ -13,44 +13,14 @@ import type { UserProfile } from "../models/UserProfile";
 
 export const profileApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    // GET /api/profile
-    getProfile: builder.query<UserProfile, void>({
-      query: () => "/profile",
+    // GET /api/profile/overall
+    getProfileOverall: builder.query<ProfileOverall, void>({
+      query: () => "/profile/overall",
 
-      providesTags: [{ type: CACHE_TAGS.PROFILE, id: "CURRENT" }],
-    }),
-
-    // PUT /api/profile
-    updateProfile: builder.mutation<UserProfile, Partial<UserProfile>>({
-      query: (profile) => ({
-        url: "/profile",
-        method: "PUT",
-        body: profile,
-      }),
-
-      invalidatesTags: [{ type: CACHE_TAGS.PROFILE, id: "CURRENT" }],
-
-      // Optimistic update
-      onQueryStarted: async (patch, { dispatch, queryFulfilled }) => {
-        const patchResult = dispatch(
-          profileApi.util.updateQueryData("getProfile", undefined, (draft) => {
-            Object.assign(draft, patch);
-          }),
-        );
-
-        try {
-          await queryFulfilled;
-        } catch {
-          patchResult.undo();
-        }
-      },
+      providesTags: [{ type: CACHE_TAGS.PROFILE, id: "OVERALL" }],
     }),
   }),
 });
 
 // Auto-generated hooks
-export const {
-  useGetProfileQuery,
-  useUpdateProfileMutation,
-  useLazyGetProfileQuery,
-} = profileApi;
+export const { useGetProfileOverallQuery } = profileApi;

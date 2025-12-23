@@ -1,13 +1,9 @@
 // Models
 export type { UserProfile } from "./models/UserProfile";
+export type { ProfileOverall } from "./models/ProfileOverall";
 
 // RTK Query API
-export {
-  profileApi,
-  useGetProfileQuery,
-  useUpdateProfileMutation,
-  useLazyGetProfileQuery,
-} from "./api/profileApi";
+export { profileApi, useGetProfileOverallQuery } from "./api/profileApi";
 
 // UI Components
 export { ProfileCard } from "./ui/components/ProfileCard";

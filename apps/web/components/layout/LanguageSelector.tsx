@@ -18,8 +18,9 @@ const LanguageButton = styled(Box)(({ theme }) => ({
   alignItems: "center",
   gap: theme.spacing(1),
   cursor: "pointer",
-  padding: theme.spacing(0.5, 1),
-  borderRadius: theme.shape.borderRadius,
+  padding: theme.spacing(0, 3),
+  height: "100%",
+  borderRadius: 0,
   transition: theme.transitions.create("background-color"),
   "&:hover": {
     backgroundColor: alpha(theme.palette.common.white, 0.1),
@@ -99,7 +100,7 @@ export const LanguageSelector = () => {
   const getFlagPath = (loc: string) => `/languages/${loc.toLowerCase()}.svg`;
 
   return (
-    <Box>
+    <Box sx={{ height: "100%" }}>
       <LanguageButton onClick={handleClick}>
         <Typography
           variant="body2"

@@ -4,6 +4,8 @@ import { components } from "./components";
 import { palette } from "./palette";
 import { typography } from "./typography";
 
+export { components, palette, typography };
+
 const baseOptions: ThemeOptions = {
   palette,
   typography,

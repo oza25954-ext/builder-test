@@ -13,43 +13,43 @@ import { CACHE_TAG_TYPES } from "./tags";
  * - Next.js App Router compatible
  */
 
+const rawBaseQuery = fetchBaseQuery({
+  baseUrl: process.env.NEXT_PUBLIC_API_URL || "/local/mw",
+
+  prepareHeaders: (headers) => {
+    // Default headers
+    headers.set("Content-Type", "application/json");
+    headers.set("Accept", "application/json, text/plain, */*");
+    headers.set("Cache-Control", "no-cache, no-store, must-revalidate");
+    headers.set("X-Requested-With", "XMLHttpRequest");
+
+    // Mimic legacy header if present in their request
+    headers.set("Access-Control-Allow-Origin", "*");
+    headers.set("X-Platform", "web");
+
+    // Language header (default: tr, can be overridden by domains)
+    const language =
+      (typeof window !== "undefined" &&
+        localStorage.getItem("pegasus_language")) ||
+      "tr";
+    headers.set("Accept-Language", language);
+
+    return headers;
+  },
+
+  credentials: "include",
+
+  // Response validation
+  validateStatus: (response) => {
+    return response.status >= 200 && response.status < 300;
+  },
+});
+
 export const baseApi = createApi({
   reducerPath: "api",
 
   baseQuery: async (args, api, extraOptions) => {
-    const baseQueryResult = await fetchBaseQuery({
-      baseUrl: process.env.NEXT_PUBLIC_API_URL || "/api",
-
-      prepareHeaders: (headers) => {
-        // Token from localStorage (client-side only)
-        if (typeof window !== "undefined") {
-          const localToken = localStorage.getItem("pegasus_auth_token");
-          if (localToken) {
-            headers.set("Authorization", `Bearer ${localToken}`);
-          }
-        }
-
-        // Default headers
-        headers.set("Content-Type", "application/json");
-        headers.set("Accept", "application/json");
-
-        // Language header (default: tr, can be overridden by domains)
-        const language =
-          (typeof window !== "undefined" &&
-            localStorage.getItem("pegasus_language")) ||
-          "tr";
-        headers.set("Accept-Language", language);
-
-        return headers;
-      },
-
-      credentials: "include",
-
-      // Response validation
-      validateStatus: (response) => {
-        return response.status >= 200 && response.status < 300;
-      },
-    })(args, api, extraOptions);
+    const baseQueryResult = await rawBaseQuery(args, api, extraOptions);
 
     // Centralized error handling
     if (baseQueryResult.error) {
@@ -59,13 +59,9 @@ export const baseApi = createApi({
       // Handle 401 Unauthorized
       if (error.status === 401) {
         if (process.env.NODE_ENV === "development") {
-          console.warn("Unauthorized request - token may be invalid", {
+          console.warn("Unauthorized request - session may be expired", {
             endpoint,
           });
-        }
-        // Clear token from localStorage
-        if (typeof window !== "undefined") {
-          localStorage.removeItem("pegasus_auth_token");
         }
       }
 
