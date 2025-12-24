@@ -25,13 +25,13 @@ export const FormSelect = ({
       name={name}
       render={({ field, fieldState: { error } }) => (
         <FormControl error={!!error} fullWidth>
-          {label && <InputLabel>{label}</InputLabel>}
+          {label ? <InputLabel>{label}</InputLabel> : null}
           <Select {...field} error={!!error} label={label} {...other} />
-          {(!!error || helperText) && (
+          {!!error || helperText ? (
             <FormHelperText>
               {error ? error.message : helperText}
             </FormHelperText>
-          )}
+          ) : null}
         </FormControl>
       )}
     />

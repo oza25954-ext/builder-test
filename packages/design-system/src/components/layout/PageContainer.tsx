@@ -1,11 +1,11 @@
 import { Container, type ContainerProps } from "@mui/material";
 
 export type PageContainerProps = {
-  fullHeight?: boolean;
+  isFullHeight?: boolean;
 } & ContainerProps;
 
 export const PageContainer = ({
-  fullHeight = false,
+  isFullHeight = false,
   ...rest
 }: PageContainerProps) => {
   return (
@@ -13,7 +13,7 @@ export const PageContainer = ({
       maxWidth="lg"
       sx={{
         py: 3,
-        ...(fullHeight && { minHeight: "100vh" }),
+        ...(isFullHeight && { minHeight: "100vh" }),
       }}
       {...rest}
     />

@@ -1,27 +1,13 @@
 {
   "name": "@pegasus/storybook",
-  "version": "0.1.0",
-  "private": true,
   "description": "Pegasus Design System Storybook",
-  "scripts": {
-    "dev": "storybook dev -p 6006",
-    "dev:app": "next dev --port 4001",
-    "build": "storybook build",
-    "build:app": "next build",
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
-    "clean": "rm -rf storybook-static .turbo node_modules"
-  },
+  "version": "0.1.0",
   "dependencies": {
     "@hookform/resolvers": "5.2.2",
     "@pegasus/design-system": "workspace:*",
     "next": "16.1.1",
     "react-hook-form": "7.69.0",
     "zod": "4.2.1"
-  },
-  "peerDependencies": {
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3"
   },
   "devDependencies": {
     "@pegasus/eslint-config": "workspace:*",
@@ -32,5 +18,19 @@
     "eslint-plugin-storybook": "10.1.10",
     "storybook": "10.1.10",
     "vite": "7.3.0"
+  },
+  "peerDependencies": {
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "private": true,
+  "scripts": {
+    "build": "storybook build",
+    "build-storybook": "storybook build",
+    "build:app": "next build",
+    "clean": "rm -rf storybook-static .turbo node_modules",
+    "dev": "storybook dev -p 6006",
+    "dev:app": "next dev --port 4001",
+    "storybook": "storybook dev -p 6006"
   }
 }

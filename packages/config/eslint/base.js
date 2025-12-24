@@ -1,10 +1,57 @@
 import js from "@eslint/js";
 import eslintConfigPrettier from "eslint-config-prettier";
-import turboPlugin from "eslint-plugin-turbo";
 import importPlugin from "eslint-plugin-import";
-import preferArrowPlugin from "eslint-plugin-prefer-arrow";
-import tseslint from "typescript-eslint";
+import perfectionist from "eslint-plugin-perfectionist";
+import turboPlugin from "eslint-plugin-turbo";
 import globals from "globals";
+import tseslint from "typescript-eslint";
+
+/**
+ * Shared constants and restrictions
+ */
+export const relativeImportRestriction = {
+  group: ["../../../*", "../../../../*", "../../../../../*"],
+  message:
+    "Relative imports with 3+ levels are not allowed. Use absolute imports for cross-package imports. Only 2-level relative imports (../../) are allowed within the same package.",
+};
+
+export const muiRestriction = {
+  group: [
+    "@mui/material",
+    "@mui/material/**",
+    "@mui/system",
+    "@mui/system/**",
+    "@mui/icons-material",
+    "@mui/icons-material/**",
+    "@mui/lab",
+    "@mui/lab/**",
+  ],
+  message:
+    "Direct MUI imports are not allowed. Please use @pegasus/design-system instead. Example: import { Button } from '@pegasus/design-system'",
+};
+
+export const crossDomainRestriction = {
+  group: ["@pegasus/domain-*"],
+  message:
+    "Cross-domain imports are not allowed to prevent circular dependencies and maintain modularity. Domains should be independent.",
+};
+
+export const testFiles = [
+  "**/*.test.{js,ts,jsx,tsx}",
+  "**/*.spec.{js,ts,jsx,tsx}",
+];
+
+export const testRules = {
+  "@typescript-eslint/no-explicit-any": "off",
+  "@typescript-eslint/no-unused-vars": [
+    "error",
+    {
+      varsIgnorePattern: "^_|^(mock|test|spec)",
+      argsIgnorePattern: "^_",
+      caughtErrorsIgnorePattern: "^_",
+    },
+  ],
+};
 
 /**
  * A shared ESLint configuration for the repository.
@@ -20,14 +67,25 @@ export const config = [
     plugins: {
       turbo: turboPlugin,
       import: importPlugin,
-      "prefer-arrow": preferArrowPlugin,
+      perfectionist,
     },
     rules: {
       "turbo/no-undeclared-env-vars": "warn",
-      // Circular dependency detection
-      "import/no-cycle": ["error", { maxDepth: Infinity }],
-      "import/no-self-import": "error",
-      // Allow unused variables that start with underscore
+
+      // --- Safety & Best Practices ---
+      "no-console": ["warn", { allow: ["warn", "error"] }],
+      eqeqeq: ["error", "always", { null: "ignore" }],
+      "no-param-reassign": "error",
+      "no-unneeded-ternary": "error",
+
+      // --- TypeScript ---
+      "@typescript-eslint/consistent-type-imports": [
+        "error",
+        {
+          prefer: "type-imports",
+          fixStyle: "inline-type-imports",
+        },
+      ],
       "@typescript-eslint/no-unused-vars": [
         "error",
         {
@@ -36,38 +94,66 @@ export const config = [
           caughtErrorsIgnorePattern: "^_",
         },
       ],
-      // Enforce arrow functions and disallow function declarations
-      "prefer-arrow/prefer-arrow-functions": [
-        "warn",
+
+      // --- Import Safety ---
+      "import/no-cycle": ["error", { maxDepth: Infinity }],
+      "import/no-self-import": "error",
+
+      // --- Sorting & Consistency (Perfectionist) ---
+      "perfectionist/sort-imports": [
+        "error",
         {
-          classPropertiesAllowed: false,
-          disallowPrototype: true,
-          singleReturnOnly: false,
-          allowStandaloneDeclarations: false,
+          type: "natural",
+          order: "asc",
+          groups: [
+            "type",
+            "builtin",
+            "external",
+            "internal-type",
+            "internal",
+            "parent-type",
+            "sibling-type",
+            "index-type",
+            "parent",
+            "sibling",
+            "index",
+            "side-effect",
+            "object",
+            "unknown",
+          ],
+          customGroups: {
+            value: {
+              internal: "^@pegasus/.*",
+            },
+            type: {
+              "internal-type": "^@pegasus/.*",
+            },
+          },
+          newlinesBetween: "always",
         },
       ],
-      // Encourage callbacks as arrows
-      "prefer-arrow-callback": [
+      "perfectionist/sort-named-imports": [
         "error",
-        { allowNamedFunctions: false, allowUnboundThis: true },
+        {
+          type: "natural",
+          order: "asc",
+        },
       ],
-      // Prefer function expressions over declarations
-      "func-style": ["error", "expression", { allowArrowFunctions: true }],
-      // Restrict relative imports: only allow 2-level (../../) within same package
-      // 3+ levels require absolute imports for cross-package imports
+      "perfectionist/sort-exports": [
+        "error",
+        {
+          type: "natural",
+          order: "asc",
+        },
+      ],
+
+      // --- Global Restrictions ---
       "no-restricted-imports": [
         "error",
         {
-          patterns: [
-            {
-              group: ["../../../*", "../../../../*", "../../../../../*"],
-              message:
-                "Relative imports with 3+ levels are not allowed. Use absolute imports (e.g., @pegasus/domain-booking) for cross-package imports. Only 2-level relative imports (../../) are allowed within the same package.",
-            },
-          ],
+          patterns: [relativeImportRestriction],
         },
       ],
-      // Disallow hardcoded colors in styled components and other styles
       "no-restricted-syntax": [
         "error",
         {
@@ -75,6 +161,18 @@ export const config = [
             "Literal[value=/^#([A-Fa-f0-9]{3}){1,2}$|^rgb\\(|^rgba\\(|^hsl\\(/]",
           message:
             "Do not use hardcoded colors. Use theme colors (e.g., theme.palette.text.primary) instead.",
+        },
+      ],
+    },
+  },
+  {
+    // MUI Restriction for everyone EXCEPT design-system
+    ignores: ["**/packages/design-system/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [relativeImportRestriction, muiRestriction],
         },
       ],
     },
@@ -99,23 +197,16 @@ export const config = [
     ],
   },
   {
-    // Prevent circular dependencies and enforce domain boundaries
-    files: ["packages/domains/*/src/**/*"],
+    // Enforce domain boundaries & preserve relative import rules
+    files: ["**/packages/domains/*/src/**/*"],
     rules: {
       "no-restricted-imports": [
         "error",
         {
           patterns: [
-            {
-              group: ["../../../*", "../../../../*", "../../../../../*"],
-              message:
-                "Relative imports with 3+ levels are not allowed. Use absolute imports (e.g., @pegasus/domain-booking) for cross-package imports.",
-            },
-            {
-              group: ["@pegasus/domain-*"],
-              message:
-                "Cross-domain imports are not allowed to prevent circular dependencies and maintain modularity. Domains should be independent.",
-            },
+            relativeImportRestriction,
+            crossDomainRestriction,
+            muiRestriction,
           ],
         },
       ],

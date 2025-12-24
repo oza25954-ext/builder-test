@@ -1,6 +1,7 @@
-import { render as renderWithTheme } from "@pegasus/design-system/src/test-utils";
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+
+import { render as renderWithTheme } from "@pegasus/design-system/src/test-utils";
 
 import type { UserProfile } from "../../models/UserProfile";
 

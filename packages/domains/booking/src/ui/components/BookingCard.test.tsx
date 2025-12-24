@@ -1,12 +1,14 @@
-import { render as renderWithTheme } from "@pegasus/design-system/src/test-utils";
-import { createAppStore } from "@pegasus/store";
 import { screen } from "@testing-library/react";
-import "@testing-library/jest-dom/vitest";
 import React from "react";
 import { Provider } from "react-redux";
 import { describe, expect, it } from "vitest";
 
+import { render as renderWithTheme } from "@pegasus/design-system/src/test-utils";
+import { createAppStore } from "@pegasus/store";
+
 import { BookingCard } from "./BookingCard";
+
+import "@testing-library/jest-dom/vitest";
 
 describe("BookingCard", () => {
   const mockBooking = {

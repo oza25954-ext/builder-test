@@ -1,35 +1,7 @@
 {
   "name": "pegasus-web-next",
-  "version": "0.1.0",
-  "private": true,
   "description": "Pegasus Airlines web application with Next.js 16 and Turborepo",
-  "scripts": {
-    "caddy:install": "node ./scripts/install-caddy.js",
-    "caddy:run": "caddy run --config ./Caddyfile",
-    "build": "turbo run build --filter=@pegasus/web",
-    "dev": "turbo run dev",
-    "dev:storybook": "turbo run dev --filter=@pegasus/storybook",
-    "dev:next": "turbo run dev --filter=@pegasus/web",
-    "dev:legacy": "export NVM_DIR=\"$HOME/.nvm\" && [ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && cd ./legacy-web && nvm exec 12 yarn dev",
-    "dev:gateway": "concurrently -k -n LEGACY,NEXT,CADDY -c blue,green,magenta \"pnpm dev:legacy\" \"pnpm dev:next\" \"pnpm caddy:run\"",
-    "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
-    "check-types": "turbo run check-types",
-    "test": "turbo run test -- --passWithNoTests",
-    "test:watch": "turbo run test -- --watch",
-    "test:ui": "turbo run test -- --ui",
-    "test:coverage": "turbo run test -- --coverage",
-    "storybook": "turbo run storybook",
-    "build-storybook": "turbo run build-storybook",
-    "clean": "turbo run clean && rm -rf node_modules .turbo",
-    "prepare": "husky",
-    "ncu:check": "ncu --workspaces --root",
-    "ncu:update": "ncu --workspaces --root --upgrade",
-    "ncu:interactive": "ncu --workspaces --root --interactive",
-    "docker": "docker-compose -f docker/next/docker-compose.yml up --build",
-    "docker:legacy": "docker-compose -f docker/legacy/docker-compose.yml up --build",
-    "docker:hybrid": "docker-compose -f docker/hybrid/docker-compose.yml up --build"
-  },
+  "version": "0.1.0",
   "dependencies": {
     "react": "19.2.3",
     "react-dom": "19.2.3"
@@ -51,11 +23,11 @@
     "lint-staged": "16.2.7",
     "npm-check-updates": "19.2.0",
     "prettier": "3.7.4",
+    "syncpack": "13.0.2",
     "turbo": "2.7.2",
     "typescript": "5.9.3",
     "vitest": "4.0.16"
   },
-  "packageManager": "pnpm@10.26.2",
   "engines": {
     "node": ">=22",
     "pnpm": ">=10"
@@ -65,5 +37,34 @@
       "eslint --fix --max-warnings=0 --no-ignore",
       "prettier --write"
     ]
+  },
+  "packageManager": "pnpm@10.26.2",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build --filter=@pegasus/web",
+    "build-storybook": "turbo run build-storybook",
+    "caddy:install": "node ./scripts/install-caddy.js",
+    "caddy:run": "caddy run --config ./Caddyfile",
+    "check-types": "turbo run check-types",
+    "clean": "turbo run clean && rm -rf node_modules .turbo",
+    "dev": "turbo run dev",
+    "dev:gateway": "concurrently -k -n LEGACY,NEXT,CADDY -c blue,green,magenta \"pnpm dev:legacy\" \"pnpm dev:next\" \"pnpm caddy:run\"",
+    "dev:legacy": "export NVM_DIR=\"$HOME/.nvm\" && [ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && cd ./legacy-web && nvm exec 12 yarn dev",
+    "dev:next": "turbo run dev --filter=@pegasus/web",
+    "dev:storybook": "turbo run dev --filter=@pegasus/storybook",
+    "docker": "docker-compose -f docker/next/docker-compose.yml up --build",
+    "docker:hybrid": "docker-compose -f docker/hybrid/docker-compose.yml up --build",
+    "docker:legacy": "docker-compose -f docker/legacy/docker-compose.yml up --build",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "lint": "turbo run lint",
+    "ncu:check": "ncu --workspaces --root",
+    "ncu:interactive": "ncu --workspaces --root --interactive",
+    "ncu:update": "ncu --workspaces --root --upgrade",
+    "prepare": "husky",
+    "storybook": "turbo run storybook",
+    "test": "turbo run test -- --passWithNoTests",
+    "test:coverage": "turbo run test -- --coverage",
+    "test:ui": "turbo run test -- --ui",
+    "test:watch": "turbo run test -- --watch"
   }
 }

@@ -27,13 +27,13 @@ export const ErrorDisplay = ({
       <Alert severity={severity}>
         <AlertTitle>{title}</AlertTitle>
         {errorMessage}
-        {onRetry && (
+        {onRetry ? (
           <Box marginTop={2}>
             <Button onClick={onRetry} size="small" variant="outlined">
               {retryLabel}
             </Button>
           </Box>
-        )}
+        ) : null}
       </Alert>
     </Box>
   );

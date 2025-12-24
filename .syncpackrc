@@ -1,0 +1,39 @@
+{
+  "dependencyTypes": ["dev", "prod", "peer", "local"],
+  "format": {
+    "indent": "  ",
+    "lineEnding": "\n",
+    "sortFirst": [
+      "name",
+      "version",
+      "private",
+      "description",
+      "main",
+      "author",
+      "license",
+      "scripts",
+      "dependencies",
+      "devDependencies",
+      "peerDependencies",
+      "workspaces"
+    ]
+  },
+  "semverGroups": [
+    {
+      "range": "",
+      "dependencyTypes": ["prod", "dev"],
+      "dependencies": ["**"],
+      "packages": ["**"],
+      "label": "Use exact versions for dependencies"
+    }
+  ],
+  "versionGroups": [
+    {
+      "label": "Internal workspace packages should use 'workspace:*'",
+      "packages": ["**"],
+      "dependencies": ["@pegasus/*"],
+      "dependencyTypes": ["prod", "dev"],
+      "pinVersion": "workspace:*"
+    }
+  ]
+}

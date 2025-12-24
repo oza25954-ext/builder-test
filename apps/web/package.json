@@ -1,21 +1,7 @@
 {
   "name": "@pegasus/web",
-  "version": "0.1.0",
-  "type": "module",
-  "private": true,
   "description": "Pegasus Airlines main web application",
-  "scripts": {
-    "dev": "next dev --port 3001",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint . --max-warnings 0",
-    "check-types": "tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:ui": "vitest --ui",
-    "test:coverage": "vitest run --coverage",
-    "clean": "rm -rf .next .turbo node_modules"
-  },
+  "version": "0.1.0",
   "dependencies": {
     "@mui/material-nextjs": "7.3.6",
     "@pegasus/design-system": "workspace:*",
@@ -28,13 +14,27 @@
     "next-intl": "4.6.1",
     "react-hook-form": "7.69.0"
   },
-  "peerDependencies": {
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3"
-  },
   "devDependencies": {
     "@pegasus/eslint-config": "workspace:*",
     "@pegasus/typescript-config": "workspace:*",
     "@pegasus/vitest-config": "workspace:*"
-  }
+  },
+  "peerDependencies": {
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "check-types": "tsc --noEmit",
+    "clean": "rm -rf .next .turbo node_modules",
+    "dev": "next dev --port 3001",
+    "lint": "eslint . --max-warnings 0",
+    "start": "next start",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:ui": "vitest --ui",
+    "test:watch": "vitest"
+  },
+  "type": "module"
 }

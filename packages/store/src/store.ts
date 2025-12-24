@@ -1,5 +1,6 @@
-import { baseApi } from "@pegasus/services";
 import { configureStore, type Reducer } from "@reduxjs/toolkit";
+
+import { baseApi } from "@pegasus/services";
 
 // We allow injecting domain reducers to avoid circular dependencies
 // where 'store' depends on 'domain' and 'domain' depends on 'store'.

@@ -11,4 +11,5 @@ export const locales: Locale[] = [
 ];
 export const defaultLocale: Locale = "tr";
 
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
 export type Messages = typeof import("./locales/tr.json");

@@ -1,6 +1,7 @@
-import "@testing-library/jest-dom/vitest";
 import React from "react";
 import { vi } from "vitest";
+
+import "@testing-library/jest-dom/vitest";
 
 // Note: cleanup is performed automatically by Vitest, no manual cleanup needed
 

@@ -28,11 +28,11 @@ const Error = ({
         <Typography color="textSecondary" variant="body1">
           {error.message || "Beklenmeyen bir hata meydana geldi."}
         </Typography>
-        {error.digest && (
+        {error.digest ? (
           <Typography color="textSecondary" variant="body2">
             Hata Kodu: {error.digest}
           </Typography>
-        )}
+        ) : null}
         <div style={{ display: "flex", gap: "16px", marginTop: "16px" }}>
           <Button color="primary" onClick={reset} variant="contained">
             Tekrar Dene

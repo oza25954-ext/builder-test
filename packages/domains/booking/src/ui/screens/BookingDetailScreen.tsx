@@ -129,23 +129,23 @@ export const BookingDetailScreen = ({ id }: BookingDetailScreenProps) => {
               <Typography variant="body1">{booking.duration}</Typography>
             </div>
 
-            {booking.passengerName && (
+            {booking.passengerName ? (
               <div>
                 <Typography color="textSecondary" gutterBottom variant="body2">
                   Yolcu Adı
                 </Typography>
                 <Typography variant="body1">{booking.passengerName}</Typography>
               </div>
-            )}
+            ) : null}
 
-            {booking.seatNumber && (
+            {booking.seatNumber ? (
               <div>
                 <Typography color="textSecondary" gutterBottom variant="body2">
                   Koltuk Numarası
                 </Typography>
                 <Typography variant="body1">{booking.seatNumber}</Typography>
               </div>
-            )}
+            ) : null}
 
             <div>
               <Typography color="textSecondary" gutterBottom variant="body2">

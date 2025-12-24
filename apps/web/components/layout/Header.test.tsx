@@ -1,9 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import React, { type ImgHTMLAttributes, type ReactNode } from "react";
-import "@testing-library/jest-dom/vitest";
 import { describe, expect, it, vi } from "vitest";
 
 import { Header } from "./Header";
+
+import "@testing-library/jest-dom/vitest";
 
 // Mock useRouter
 vi.mock("next/navigation", () => ({

@@ -1,8 +1,9 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { Box, Card, styled, Typography } from "@pegasus/design-system";
 import { PointStatus } from "@pegasus/domain-profile";
-import { useTranslations } from "next-intl";
 
 const TransactionItem = styled(Box)(({ theme }) => ({
   "&:last-child": {

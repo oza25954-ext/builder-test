@@ -303,7 +303,7 @@ vi.mock("next/navigation", () => ({
 
 ### Commit Format
 
-Use Conventional Commits:
+Use strict, descriptive commit messages. While not enforced by linting, following a standard format helps changelog generation and history readability.
 
 - `feat:` - New feature
 - `fix:` - Bug fix

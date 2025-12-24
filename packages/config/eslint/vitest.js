@@ -1,8 +1,6 @@
-import js from "@eslint/js";
-import eslintConfigPrettier from "eslint-config-prettier";
-import tseslint from "typescript-eslint";
 import globals from "globals";
-import { config as baseConfig } from "./base.js";
+
+import { config as baseConfig, testFiles, testRules } from "./base.js";
 
 /**
  * ESLint configuration for Vitest test files
@@ -12,9 +10,6 @@ import { config as baseConfig } from "./base.js";
  */
 export const config = [
   ...baseConfig,
-  js.configs.recommended,
-  eslintConfigPrettier,
-  ...tseslint.configs.recommended,
   {
     languageOptions: {
       globals: {
@@ -24,20 +19,8 @@ export const config = [
     },
   },
   {
-    files: ["**/*.test.{js,ts,jsx,tsx}", "**/*.spec.{js,ts,jsx,tsx}"],
-    rules: {
-      // Allow any type in test files for mocks
-      "@typescript-eslint/no-explicit-any": "off",
-      // Allow unused variables in tests (for test data)
-      "@typescript-eslint/no-unused-vars": [
-        "error",
-        {
-          varsIgnorePattern: "^_|^(mock|test|spec)",
-          argsIgnorePattern: "^_",
-          caughtErrorsIgnorePattern: "^_",
-        },
-      ],
-    },
+    files: testFiles,
+    rules: testRules,
   },
 ];
 
@@ -45,24 +28,12 @@ export const config = [
  * Export test-specific config for easy merging
  */
 export const testConfig = {
-  files: ["**/*.test.{js,ts,jsx,tsx}", "**/*.spec.{js,ts,jsx,tsx}"],
+  files: testFiles,
   languageOptions: {
     globals: {
       ...globals.node,
       ...globals.vitest,
     },
   },
-  rules: {
-    // Allow any type in test files for mocks
-    "@typescript-eslint/no-explicit-any": "off",
-    // Allow unused variables in tests (for test data)
-    "@typescript-eslint/no-unused-vars": [
-      "error",
-      {
-        varsIgnorePattern: "^_|^(mock|test|spec)",
-        argsIgnorePattern: "^_",
-        caughtErrorsIgnorePattern: "^_",
-      },
-    ],
-  },
+  rules: testRules,
 };

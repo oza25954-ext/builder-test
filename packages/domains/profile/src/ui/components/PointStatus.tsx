@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import {
   alpha,
   Box,
@@ -8,7 +10,6 @@ import {
   Typography,
   useTheme,
 } from "@pegasus/design-system";
-import { useState } from "react";
 
 const Container = styled(Card)(({ theme }) => ({
   backgroundColor: theme.palette.background.paper,

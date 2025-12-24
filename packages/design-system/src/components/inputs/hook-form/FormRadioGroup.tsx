@@ -27,15 +27,15 @@ export const FormRadioGroup = ({
       name={name}
       render={({ field, fieldState: { error } }) => (
         <FormControl component="fieldset" error={!!error} variant="standard">
-          {label && <FormLabel component="legend">{label}</FormLabel>}
+          {label ? <FormLabel component="legend">{label}</FormLabel> : null}
           <RadioGroup {...field} {...other}>
             {children}
           </RadioGroup>
-          {(!!error || helperText) && (
+          {!!error || helperText ? (
             <FormHelperText>
               {error ? error.message : helperText}
             </FormHelperText>
-          )}
+          ) : null}
         </FormControl>
       )}
     />

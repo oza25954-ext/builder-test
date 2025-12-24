@@ -1,10 +1,21 @@
-import js from "@eslint/js";
-import eslintConfigPrettier from "eslint-config-prettier";
-import tseslint from "typescript-eslint";
-import pluginReactHooks from "eslint-plugin-react-hooks";
 import pluginReact from "eslint-plugin-react";
+import pluginReactHooks from "eslint-plugin-react-hooks";
 import globals from "globals";
+
 import { config as baseConfig } from "./base.js";
+
+export const reactRules = {
+  ...pluginReactHooks.configs.recommended.rules,
+  "react/react-in-jsx-scope": "off",
+  "react/jsx-no-leaked-render": ["error", { validStrategies: ["ternary"] }],
+  "react/boolean-prop-naming": [
+    "warn",
+    {
+      rule: "^(is|has|should|can|did|will)[A-Z]([A-Za-z0-9]?)+",
+      validateNested: true,
+    },
+  ],
+};
 
 /**
  * A custom ESLint configuration for libraries that use React.
@@ -12,9 +23,6 @@ import { config as baseConfig } from "./base.js";
  * @type {import("eslint").Linter.Config[]} */
 export const config = [
   ...baseConfig,
-  js.configs.recommended,
-  eslintConfigPrettier,
-  ...tseslint.configs.recommended,
   pluginReact.configs.flat.recommended,
   {
     languageOptions: {
@@ -31,22 +39,7 @@ export const config = [
     },
     settings: { react: { version: "detect" } },
     rules: {
-      ...pluginReactHooks.configs.recommended.rules,
-      // React scope no longer necessary with new JSX transform.
-      "react/react-in-jsx-scope": "off",
-      // Prevent direct MUI imports - use @pegasus/design-system instead
-      "no-restricted-imports": [
-        "error",
-        {
-          patterns: [
-            {
-              group: ["@mui/*"],
-              message:
-                "Direct MUI imports are not allowed. Please use @pegasus/design-system instead. Example: import { Button } from '@pegasus/design-system'",
-            },
-          ],
-        },
-      ],
+      ...reactRules,
     },
   },
 ];

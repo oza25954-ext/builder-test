@@ -30,11 +30,11 @@ export const FormCheckbox = ({
             control={<Checkbox {...field} checked={field.value} {...other} />}
             label={label}
           />
-          {(!!error || helperText) && (
+          {!!error || helperText ? (
             <FormHelperText>
               {error ? error.message : helperText}
             </FormHelperText>
-          )}
+          ) : null}
         </FormControl>
       )}
     />

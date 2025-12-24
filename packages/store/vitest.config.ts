@@ -1,5 +1,6 @@
-import baseConfig from "@pegasus/vitest-config/base";
 import { defineConfig, mergeConfig } from "vitest/config";
+
+import baseConfig from "@pegasus/vitest-config/base";
 
 export default mergeConfig(
   baseConfig,

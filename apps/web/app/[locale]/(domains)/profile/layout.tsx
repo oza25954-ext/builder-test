@@ -1,5 +1,10 @@
 "use client";
 
+import { PROFILE_PATHS } from "@/constants/paths";
+import { Link, usePathname } from "@/i18n/routing";
+import { useLocale, useTranslations } from "next-intl";
+import Image from "next/image";
+
 import {
   Avatar,
   Box,
@@ -9,11 +14,6 @@ import {
 } from "@pegasus/design-system";
 import { useGetProfileOverallQuery } from "@pegasus/domain-profile";
 import { formatDate } from "@pegasus/utils";
-import { useLocale, useTranslations } from "next-intl";
-import Image from "next/image";
-
-import { PROFILE_PATHS } from "@/constants/paths";
-import { Link, usePathname } from "@/i18n/routing";
 
 import {
   ContentContainer,

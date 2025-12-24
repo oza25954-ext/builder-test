@@ -2,106 +2,182 @@
 
 # Pegasus Web Next
 
-Next.js 16 ve Turborepo ile geliştirilmiş modern Pegasus Airlines web uygulaması.
+**High-performance, scalable web application for Pegasus Airlines built with Next.js 16, React 19, and Turborepo.**
 
-## 🚀 Hızlı Başlangıç
-
-```bash
-# Bağımlılıkları yükle
-pnpm install
-
-# Geliştirme sunucusunu başlat
-pnpm dev
-```
-
-Uygulama: http://localhost:3000
-
-## 📚 Dokümantasyon
-
-Tüm detaylı dokümantasyon [`docs/`](./docs/) klasöründe bulunmaktadır:
-
-- **[Getting Started](./docs/getting-started.md)** - Kurulum ve komutlar
-- **[Architecture](./docs/architecture.md)** - Mimari ve Domain-Driven Design
-- **[Development Guide](./docs/development.md)** - Geliştirme rehberi ve kod kalitesi
-- **[Testing Guide](./docs/testing.md)** - Test yazma rehberi
-- **[Dependency Management](./docs/dependencies.md)** - Dependency yönetimi
-- **[Migration Documentation](./docs/migration-documentation.md)** - Migration stratejisi
-- **[Implementation Plan](./docs/implementation-plan.md)** - Detaylı implementasyon planı
-
-## 🤖 AI Araçları Desteği
-
-Bu proje, tüm AI kodlama araçlarıyla çalışmak için optimize edilmiştir. Proje kök dizinindeki [`AGENTS.md`](./AGENTS.md) dosyası, GitHub Copilot, Cursor ve diğer AI araçları için özel talimatlar içerir.
-
-**AI araçları için yapılandırma:**
-
-- **GitHub Copilot**: [Repository Instructions](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions#creating-custom-instructions)
-- **Cursor**: [Agents.md Rules](https://cursor.com/tr/docs/context/rules#agentsmd)
-
-`AGENTS.md` dosyası, kod üretimi, stil rehberleri, test standartları ve proje mimarisi hakkında detaylı talimatlar içerir.
-
-## 🛠️ Teknolojiler
-
-- **Next.js 16** (App Router)
-- **React 19**
-- **Redux Toolkit** + **RTK Query** (State Management)
-- **Material-UI v7**
-- **TypeScript**
-- **Turborepo** (Monorepo)
-- **pnpm 10.26.2**
-
-## 📂 Proje Yapısı
-
-```
-pegasus-web-next/
-├── apps/
-│   ├── web/                    # Ana uygulama (Next.js)
-│   └── storybook/              # UI Component showcase
-│
-└── packages/
-
-    ├── design-system/          # Design system (UI bileşenleri ve tema)
-    ├── domains/
-    │   ├── booking/            # Rezervasyon modülü
-    │   └── profile/            # Profil modülü
-    └── config/                 # Shared configurations
-```
-
-## 🏗️ Proje Mimarisi ve Yönlendirme (Caddy)
-
-Bu proje, legacy uygulamadan Next.js'e kademeli geçiş (Incremental Migration) stratejisini kullanır. Tüm trafik **Caddy Gateway** üzerinden yönetilir.
-
-- **Gateway (Port 4000):** Ana giriş noktası.
-- **Next.js (Port 3001):** Yeni geliştirilen sayfalar (`/profile/points` vb.).
-- **Legacy App (Port 3000):** Henüz taşınmamış olan tüm diğer sayfalar.
-
-```mermaid
-graph LR
-    User([Kullanıcı]) --- Gateway[Caddy Gateway<br/>:4000]
-
-    subgraph "Yönlendirme Kuralları"
-        Gateway -->|"/profile/points"<br/>"/_next*"| NextApp[Next.js Uygulaması<br/>:3001]
-        Gateway -->|"Diğer Tüm Pathler"| LegacyApp[Legacy Uygulama<br/>:3000]
-    end
-```
-
-## 📝 Temel Komutlar
-
-```bash
-pnpm dev              # Development server
-pnpm build            # Production build
-pnpm test             # Testleri çalıştır
-pnpm lint             # ESLint
-pnpm format           # Prettier formatla
-pnpm storybook        # Storybook
-```
-
-Tüm komutlar için: [Getting Started](./docs/getting-started.md)
-
-## 🔗 Bağlantılar
-
-- **GitHub Repository**: https://flypgs.ghe.com/PGS/pegasus-web-next
-- **CI/CD Pipeline**: [GitHub Actions](https://flypgs.ghe.com/PGS/pegasus-web-next/actions)
+This repository hosts the modern frontend architecture designed to progressively replace the legacy web application. It features a hybrid routing strategy using Caddy Gateway, a robust domain-driven monorepo structure, and a comprehensive design system based on MUI v7.
 
 ---
 
-**Detaylı bilgi için [`docs/`](./docs/) klasöründeki dokümantasyonu inceleyin.**
+## 🚀 Key Features
+
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router) & [React 19](https://react.dev/)
+- **Monorepo**: Powered by [Turborepo](https://turbo.build/) for high-performance builds
+- **Design System**: Custom [MUI v7](https://mui.com/) implementation with strictly typed tokens
+- **Hybrid Architecture**: Seamless integration with legacy apps via **Caddy Gateway**
+- **State Management**: Redux Toolkit & RTK Query
+- **Testing**: Vitest, React Testing Library, and Happy DOM
+- **Quality**: ESLint (Flat Config), Prettier, and TypeScript Strict Mode
+
+---
+
+## 🛠️ Prerequisites
+
+- **Node.js**: v22.0.0 or higher
+- **pnpm**: v10.0.0 or higher
+- **Docker**: (Optional) For containerized development
+
+---
+
+## 🏁 Getting Started
+
+### 1. Installation
+
+```bash
+# Install dependencies using pnpm
+pnpm install
+```
+
+### 2. Development Modes
+
+We offer multiple development modes depending on your focus:
+
+#### ⚡️ Hybrid Mode (Recommended)
+
+Runs the entire ecosystem: Legacy Web, Next.js App, and the Caddy Gateway. This simulates the production routing environment.
+
+```bash
+pnpm dev:gateway
+```
+
+- **Gateway**: http://localhost:4000 (Entry Point)
+- **Next.js**: http://localhost:3001
+- **Legacy**: http://localhost:3000
+
+#### 🎯 Isolated Mode
+
+Focus only on the Next.js application without the legacy overhead.
+
+```bash
+pnpm dev:next
+```
+
+- **Url**: http://localhost:3000
+
+#### 🎨 Storybook
+
+Develop and showcase UI components in isolation.
+
+```bash
+pnpm storybook
+```
+
+- **Url**: http://localhost:6006
+
+---
+
+## 🏗️ Architecture & Routing
+
+The application uses an **Incremental Migration** strategy. A **Caddy Gateway** sits in front of both the new Next.js app and the existing legacy app, routing traffic based on URL paths.
+
+```mermaid
+graph LR
+    User([User]) --> Gateway[Caddy Gateway<br/>:4000]
+
+    subgraph "Routing Logic"
+        Gateway -->|"/profile/points"<br/>"/_next/*"| NextApp[Next.js 16 App<br/>:3001]
+        Gateway -->|"All Other Routes"| LegacyApp[Legacy Web App<br/>:3000]
+    end
+```
+
+### Workspace Structure
+
+```bash
+pegasus-web-next/
+├── apps/
+│   ├── web/                    # Main Next.js 16 Application (App Router)
+│   └── storybook/              # Design System Documentation
+│
+├── packages/
+│   ├── design-system/          # Core UI Library (MUI v7, Theme, Components)
+│   ├── domains/                # Feature Modules (Domain-Driven Design)
+│   │   ├── booking/            # Booking Domain Logic & UI
+│   │   └── profile/            # User Profile Domain Logic & UI
+│   ├── services/               # Shared API Services & Clients
+│   ├── store/                  # Root Redux Store & Slices
+│   ├── i18n/                   # Internationalization Logic
+│   └── utils/                  # Shared Utility Functions
+│
+└── packages/config/            # Shared Configurations
+    ├── eslint/                 # Monorepo-wide ESLint Rules
+    ├── typescript/             # Shared TypeScript Configs
+    └── vitest/                 # Shared Test Configs
+```
+
+---
+
+## 📜 Scripts
+
+| Command              | Description                                             |
+| :------------------- | :------------------------------------------------------ |
+| `pnpm dev:gateway`   | Start full hybrid environment (Gateway + Next + Legacy) |
+| `pnpm dev`           | Start all apps in parallel (via Turbo)                  |
+| `pnpm build`         | Build the application for production                    |
+| `pnpm test`          | Run unit and integration tests                          |
+| `pnpm lint`          | Run ESLint across all packages                          |
+| `pnpm check-types`   | Run TypeScript type checking                            |
+| `pnpm format`        | Format code with Prettier                               |
+| `pnpm docker:hybrid` | Run the hybrid environment in Docker containers         |
+
+---
+
+## 🧩 Tooling & Code Quality
+
+### ESLint & Prettier
+
+We use a centralized **ESLint Flat Config** to enforce code quality and consistnecy across the monorepo.
+
+- **Base Rules**: Handle imports, sorting (`perfectionist`), and standard JS/TS practices.
+- **React/Next.js**: Specialized rules for performance and best practices.
+- **Boundaries**: Strictly enforces imports between domains (e.g., `booking` cannot import `profile` directly).
+
+### Testing Strategy
+
+- **Unit/Integration**: Powered by **Vitest** and **React Testing Library**.
+- **Environment**: **Happy DOM** for fast execution.
+- **Mocks**: Setup files automatically mock Next.js routing and essential browser APIs.
+
+Run tests:
+
+```bash
+pnpm test          # Run once
+pnpm test:watch    # Watch mode
+pnpm test:coverage # Generate coverage report
+```
+
+### Dependency Management
+
+- **Syncpack**: Ensures consistent dependency versions across all packages.
+- **Renovate**: Automated dependency updates (configured).
+
+---
+
+## 📚 Documentation
+
+For more detailed information, please refer to the `docs/` directory:
+
+- **[Getting Started](./docs/getting-started.md)**: Extended setup & workflow guide.
+- **[Architecture](./docs/architecture.md)**: Deep dive into the technical design.
+- **[Migration Guide](./docs/migration-documentation.md)**: How to migrate features from legacy.
+- **[Development](./docs/development.md)**: Coding standards and guidelines.
+- **[Testing](./docs/testing.md)**: Writing and running tests.
+
+---
+
+## 🔗 Useful Links
+
+- **Repository**: [flypgs/pegasus-web-next](https://flypgs.ghe.com/PGS/pegasus-web-next)
+- **CI/CD**: [GitHub Actions](https://flypgs.ghe.com/PGS/pegasus-web-next/actions)
+
+---
+
+**Pegasus Digital Transformation Team**

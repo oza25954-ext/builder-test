@@ -1,9 +1,11 @@
 {
   "name": "@pegasus/utils",
   "version": "0.1.0",
-  "private": true,
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "devDependencies": {
+    "@pegasus/eslint-config": "workspace:*",
+    "@pegasus/typescript-config": "workspace:*",
+    "@pegasus/vitest-config": "workspace:*"
+  },
   "exports": {
     ".": {
       "types": "./src/index.ts",
@@ -14,18 +16,16 @@
       "default": "./src/date.ts"
     }
   },
+  "main": "./src/index.ts",
+  "private": true,
   "scripts": {
-    "lint": "eslint . --max-warnings 0",
     "check-types": "tsc --noEmit",
+    "clean": "rm -rf .turbo node_modules dist",
+    "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
-    "test:watch": "vitest",
-    "test:ui": "vitest --ui",
     "test:coverage": "vitest run --coverage",
-    "clean": "rm -rf .turbo node_modules dist"
+    "test:ui": "vitest --ui",
+    "test:watch": "vitest"
   },
-  "devDependencies": {
-    "@pegasus/eslint-config": "workspace:*",
-    "@pegasus/typescript-config": "workspace:*",
-    "@pegasus/vitest-config": "workspace:*"
-  }
+  "types": "./src/index.ts"
 }

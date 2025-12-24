@@ -24,7 +24,7 @@ export const ProfileCard = ({ profile }: ProfileCardProps) => {
             src={profile.avatar}
             sx={{ bgcolor: "primary.main", height: 64, width: 64 }}
           >
-            {!profile.avatar && initials}
+            {!profile.avatar ? initials : null}
           </Avatar>
           <Box>
             <Typography component="h3" variant="h6">
@@ -33,11 +33,11 @@ export const ProfileCard = ({ profile }: ProfileCardProps) => {
             <Typography color="text.secondary" variant="body2">
               {profile.email}
             </Typography>
-            {profile.phone && (
+            {profile.phone ? (
               <Typography color="text.secondary" variant="body2">
                 {profile.phone}
               </Typography>
-            )}
+            ) : null}
           </Box>
         </Box>
       </CardContent>

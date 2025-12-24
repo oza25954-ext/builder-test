@@ -1,6 +1,7 @@
 import { Box, Container } from "@pegasus/design-system";
 
 import { ImageWithRedirect } from "../ImageWithRedirect";
+
 import {
   LogoContainer,
   LogoImage,

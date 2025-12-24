@@ -1,5 +1,9 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+import Image from "next/image";
+import React, { useState } from "react";
+
 import {
   alpha,
   Box,
@@ -9,9 +13,6 @@ import {
   Typography,
 } from "@pegasus/design-system";
 import { type Locale, locales } from "@pegasus/i18n";
-import { useTranslations } from "next-intl";
-import Image from "next/image";
-import React, { useState } from "react";
 
 const LanguageButton = styled(Box)(({ theme }) => ({
   "&:hover": {
@@ -142,11 +143,11 @@ export const LanguageSelector = () => {
             >
               {loc}
             </Typography>
-            {loc !== "ar" && (
+            {loc !== "ar" ? (
               <FlagContainer>
                 <Image alt={loc} fill sizes="24px" src={getFlagPath(loc)} />
               </FlagContainer>
-            )}
+            ) : null}
           </StyledMenuItem>
         ))}
       </StyledMenu>

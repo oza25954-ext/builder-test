@@ -1,6 +1,7 @@
-import { type Locale } from "@pegasus/i18n";
 import { useLocale } from "next-intl";
 import { useCallback } from "react";
+
+import { type Locale } from "@pegasus/i18n";
 
 import { useRouter } from "../i18n/routing";
 

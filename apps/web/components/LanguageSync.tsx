@@ -1,5 +1,6 @@
-import { type Locale, locales } from "@pegasus/i18n";
 import { useEffect } from "react";
+
+import { type Locale, locales } from "@pegasus/i18n";
 
 import { useLocaleSync } from "../hooks/useLocaleSync";
 
