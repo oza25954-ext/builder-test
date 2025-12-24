@@ -36,6 +36,9 @@
     "*.{js,ts,jsx,tsx}": [
       "eslint --fix --max-warnings=0 --no-ignore",
       "prettier --write"
+    ],
+    "*.{json,md}": [
+      "prettier --write"
     ]
   },
   "packageManager": "pnpm@10.26.2",
