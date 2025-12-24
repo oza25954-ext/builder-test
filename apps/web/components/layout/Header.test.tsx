@@ -51,6 +51,23 @@ vi.mock("next-intl/navigation", () => ({
   }),
 }));
 
+vi.mock("@pegasus/domain-profile", () => ({
+  useGetProfileOverallQuery: () => ({
+    data: {
+      memberProfileResponse: {
+        member: {
+          name: "Test",
+          surname: "User",
+        },
+      },
+      memberCardDetailResponse: {
+        totalPoints: 1000,
+      },
+    },
+    isLoading: false,
+  }),
+}));
+
 describe("Header", () => {
   it("renders header with logo", () => {
     render(<Header />);
