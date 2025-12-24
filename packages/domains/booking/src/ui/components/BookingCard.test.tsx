@@ -1,19 +1,20 @@
-import { describe, it, expect } from "vitest";
-import { screen } from "@testing-library/react";
-import React from "react";
-import "@testing-library/jest-dom/vitest";
-import { BookingCard } from "./BookingCard";
 import { render as renderWithTheme } from "@pegasus/design-system/src/test-utils";
-import { Provider } from "react-redux";
 import { createAppStore } from "@pegasus/store";
+import { screen } from "@testing-library/react";
+import "@testing-library/jest-dom/vitest";
+import React from "react";
+import { Provider } from "react-redux";
+import { describe, expect, it } from "vitest";
+
+import { BookingCard } from "./BookingCard";
 
 describe("BookingCard", () => {
   const mockBooking = {
-    id: "123",
-    flightNumber: "PC1234",
-    origin: "IST",
-    destination: "LHR",
     date: "2024-01-15",
+    destination: "LHR",
+    flightNumber: "PC1234",
+    id: "123",
+    origin: "IST",
     status: "confirmed" as const,
   };
 

@@ -1,31 +1,32 @@
 "use client";
 
-import { Controller, useFormContext } from "react-hook-form";
-import { Select, SelectProps } from "../Select";
 import { FormControl, FormHelperText, InputLabel } from "@mui/material";
+import { Controller, useFormContext } from "react-hook-form";
 
-export type FormSelectProps = SelectProps & {
-  name: string;
-  label?: string;
+import { Select, type SelectProps } from "../Select";
+
+export type FormSelectProps = {
   helperText?: string;
-};
+  label?: string;
+  name: string;
+} & SelectProps;
 
 export const FormSelect = ({
-  name,
-  label,
   helperText,
+  label,
+  name,
   ...other
 }: FormSelectProps) => {
   const { control } = useFormContext();
 
   return (
     <Controller
-      name={name}
       control={control}
+      name={name}
       render={({ field, fieldState: { error } }) => (
-        <FormControl fullWidth error={!!error}>
+        <FormControl error={!!error} fullWidth>
           {label && <InputLabel>{label}</InputLabel>}
-          <Select {...field} label={label} error={!!error} {...other} />
+          <Select {...field} error={!!error} label={label} {...other} />
           {(!!error || helperText) && (
             <FormHelperText>
               {error ? error.message : helperText}

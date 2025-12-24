@@ -1,6 +1,6 @@
 import {
   CardContent as MUICardContent,
-  CardContentProps as MUICardContentProps,
+  type CardContentProps as MUICardContentProps,
 } from "@mui/material";
 
 export type CardContentProps = MUICardContentProps;

@@ -1,6 +1,6 @@
 import {
   Container as MUIContainer,
-  ContainerProps as MUIContainerProps,
+  type ContainerProps as MUIContainerProps,
 } from "@mui/material";
 
 export type ContainerProps = MUIContainerProps;

@@ -1,6 +1,6 @@
 import {
   StepContent as MUIStepContent,
-  StepContentProps as MUIStepContentProps,
+  type StepContentProps as MUIStepContentProps,
 } from "@mui/material";
 
 export type StepContentProps = MUIStepContentProps;

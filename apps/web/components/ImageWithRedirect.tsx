@@ -8,14 +8,14 @@ export const ImageWithRedirect = () => {
 
   return (
     <Image
-      src="/logo-pegasus.svg"
       alt="Pegasus Airlines"
-      width={130}
       height={24}
-      style={{ height: "24px", width: "130px", objectFit: "contain" }}
       onClick={() => {
         router.push("/");
       }}
+      src="/logo-pegasus.svg"
+      style={{ height: "24px", objectFit: "contain", width: "130px" }}
+      width={130}
     />
   );
 };

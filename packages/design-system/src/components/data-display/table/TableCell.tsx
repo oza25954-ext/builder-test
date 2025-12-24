@@ -1,6 +1,6 @@
 import {
   TableCell as MUITableCell,
-  TableCellProps as MUITableCellProps,
+  type TableCellProps as MUITableCellProps,
 } from "@mui/material";
 
 export type TableCellProps = MUITableCellProps;

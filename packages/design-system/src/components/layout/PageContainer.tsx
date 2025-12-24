@@ -1,8 +1,8 @@
-import { Container, ContainerProps } from "@mui/material";
+import { Container, type ContainerProps } from "@mui/material";
 
-export type PageContainerProps = ContainerProps & {
+export type PageContainerProps = {
   fullHeight?: boolean;
-};
+} & ContainerProps;
 
 export const PageContainer = ({
   fullHeight = false,

@@ -1,4 +1,4 @@
-import { List as MUIList, ListProps as MUIListProps } from "@mui/material";
+import { List as MUIList, type ListProps as MUIListProps } from "@mui/material";
 
 export type ListProps = MUIListProps;
 

@@ -1,6 +1,6 @@
 import {
   Switch as MUISwitch,
-  SwitchProps as MUISwitchProps,
+  type SwitchProps as MUISwitchProps,
 } from "@mui/material";
 
 export type SwitchProps = MUISwitchProps;

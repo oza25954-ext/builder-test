@@ -1,16 +1,16 @@
 import { Box, Container } from "@pegasus/design-system";
 
+import { ImageWithRedirect } from "../ImageWithRedirect";
 import {
-  StyledAppBar,
-  StyledToolbar,
   LogoContainer,
   LogoImage,
   NextBadge,
   RightSection,
+  StyledAppBar,
+  StyledToolbar,
 } from "./Header.styled";
 import { LanguageSelector } from "./LanguageSelector";
 import { UserMenu } from "./UserMenu";
-import { ImageWithRedirect } from "../ImageWithRedirect";
 
 export const Header = () => {
   return (
@@ -19,14 +19,14 @@ export const Header = () => {
         <Container
           maxWidth="lg"
           sx={{
-            display: "flex",
-            justifyContent: "space-between",
             alignItems: "stretch",
+            display: "flex",
             height: "100%",
+            justifyContent: "space-between",
           }}
         >
           <LogoContainer>
-            <Box sx={{ display: "flex", alignItems: "center" }}>
+            <Box sx={{ alignItems: "center", display: "flex" }}>
               <LogoImage>
                 <ImageWithRedirect />
               </LogoImage>

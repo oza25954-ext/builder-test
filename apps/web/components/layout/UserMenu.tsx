@@ -1,49 +1,51 @@
 "use client";
 
-import React, { useState } from "react";
-import Image from "next/image";
-import { useTranslations } from "next-intl";
-import { usePathname, useRouter } from "@/i18n/routing";
 import {
+  alpha,
   Box,
   ListItemIcon,
   ListItemText,
-  useTheme,
   Skeleton,
-  alpha,
+  useTheme,
 } from "@pegasus/design-system";
 import { useGetProfileOverallQuery } from "@pegasus/domain-profile";
+import { useTranslations } from "next-intl";
+import Image from "next/image";
+import React, { useState } from "react";
+
+import { usePathname, useRouter } from "@/i18n/routing";
+
+import { PROFILE_PATHS } from "../../constants/paths";
 import {
-  UserMenuContainer,
-  UserData,
-  UserName,
-  UserPoints,
-  StyledAvatar,
-  StyledMenu,
+  LogoutButton,
+  LogoutButtonContainer,
   MenuHeader,
   MenuHeaderData,
   MenuHeaderName,
   MenuHeaderPoints,
+  StyledAvatar,
+  StyledMenu,
   StyledMenuItem,
-  LogoutButtonContainer,
-  LogoutButton,
+  UserData,
+  UserMenuContainer,
+  UserName,
+  UserPoints,
 } from "./UserMenu.styled";
-import { PROFILE_PATHS } from "../../constants/paths";
 
 const ArrowDownIcon = () => (
   <svg
-    width="11"
+    fill="none"
     height="7"
     viewBox="0 0 11 7"
-    fill="none"
+    width="11"
     xmlns="http://www.w3.org/2000/svg"
   >
     <path
       d="M1 1L5.5 5.5L10 1"
       stroke="white"
-      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
+      strokeWidth="2"
     />
   </svg>
 );
@@ -53,18 +55,18 @@ const PersonIcon = ({ color }: { color?: string }) => {
   const iconColor = color || theme.palette.primary.main;
   return (
     <svg
-      width="24"
+      fill="none"
       height="24"
       viewBox="0 0 32 32"
-      fill="none"
+      width="24"
       xmlns="http://www.w3.org/2000/svg"
     >
       <circle cx="16" cy="11" r="5" stroke={iconColor} strokeWidth="2" />
       <path
         d="M7 27C7 22.0294 11.0294 18 16 18C20.9706 18 25 22.0294 25 27"
         stroke={iconColor}
-        strokeWidth="2"
         strokeLinecap="round"
+        strokeWidth="2"
       />
     </svg>
   );
@@ -72,18 +74,18 @@ const PersonIcon = ({ color }: { color?: string }) => {
 
 const ArrowUpIcon = ({ color }: { color?: string }) => (
   <svg
-    width="11"
+    fill="none"
     height="7"
     viewBox="0 0 11 7"
-    fill="none"
+    width="11"
     xmlns="http://www.w3.org/2000/svg"
   >
     <path
       d="M10 6L5.5 1.5L1 6"
       stroke={color || "white"}
-      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
+      strokeWidth="2"
     />
   </svg>
 );
@@ -94,7 +96,7 @@ export const UserMenu = () => {
   const theme = useTheme();
   const pathname = usePathname();
   const router = useRouter();
-  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const open = Boolean(anchorEl);
 
   const { data: profile, isLoading } = useGetProfileOverallQuery();
@@ -114,47 +116,47 @@ export const UserMenu = () => {
 
   const menuItems = [
     {
-      label: t("points.status.title"),
       icon: "/icons/sidebar-points.svg",
+      label: t("points.status.title"),
       link: PROFILE_PATHS.POINTS,
     },
     {
-      label: t("layout.menu.travel"),
       icon: "/icons/sidebar-travel.svg",
+      label: t("layout.menu.travel"),
       link: PROFILE_PATHS.TRAVEL,
     },
     {
-      label: t("layout.menu.campaigns"),
       icon: "/icons/sidebar-campaigns.svg",
+      label: t("layout.menu.campaigns"),
       link: PROFILE_PATHS.CAMPAIGNS,
     },
     {
-      label: t("layout.menu.settings"),
       icon: "/icons/sidebar-settings.svg",
+      label: t("layout.menu.settings"),
       link: PROFILE_PATHS.MEMBERSHIP,
     },
   ];
 
   if (isLoading) {
     return (
-      <UserMenuContainer variant="contained" disableElevation disabled>
+      <UserMenuContainer disabled disableElevation variant="contained">
         <UserData>
           <Skeleton
-            width={80}
             height={16}
             sx={{ bgcolor: alpha(theme.palette.common.white, 0.3) }}
+            width={80}
           />
           <Skeleton
-            width={100}
             height={20}
             sx={{ bgcolor: alpha(theme.palette.common.white, 0.3) }}
+            width={100}
           />
         </UserData>
         <Skeleton
+          height={40}
+          sx={{ bgcolor: alpha(theme.palette.common.white, 0.3), ml: 1 }}
           variant="circular"
           width={40}
-          height={40}
-          sx={{ ml: 1, bgcolor: alpha(theme.palette.common.white, 0.3) }}
         />
       </UserMenuContainer>
     );
@@ -163,9 +165,9 @@ export const UserMenu = () => {
   return (
     <Box>
       <UserMenuContainer
+        disableElevation
         onClick={handleClick}
         variant="contained"
-        disableElevation
       >
         <UserData>
           <UserName variant="body2">
@@ -183,15 +185,15 @@ export const UserMenu = () => {
 
       <StyledMenu
         anchorEl={anchorEl}
-        open={open}
-        onClose={handleClose}
         anchorOrigin={{
+          horizontal: "right",
           vertical: "bottom",
-          horizontal: "right",
         }}
+        onClose={handleClose}
+        open={open}
         transformOrigin={{
-          vertical: "top",
           horizontal: "right",
+          vertical: "top",
         }}
       >
         <MenuHeader>
@@ -207,8 +209,8 @@ export const UserMenu = () => {
             <MenuHeaderPoints>{`${profile?.memberCardDetailResponse.totalPoints ?? 0} BolPoints`}</MenuHeaderPoints>
           </MenuHeaderData>
           <Box
-            sx={{ position: "absolute", right: 16, top: 20, cursor: "pointer" }}
             onClick={handleClose}
+            sx={{ cursor: "pointer", position: "absolute", right: 16, top: 20 }}
           >
             <ArrowUpIcon color={theme.palette.primary.main} />
           </Box>
@@ -216,12 +218,12 @@ export const UserMenu = () => {
 
         {menuItems.map((item) => (
           <StyledMenuItem
+            active={pathname === item.link}
             key={item.label}
             onClick={() => handleItemClick(item.link)}
-            active={pathname === item.link}
           >
             <ListItemIcon>
-              <Image src={item.icon} alt={item.label} width={24} height={24} />
+              <Image alt={item.label} height={24} src={item.icon} width={24} />
             </ListItemIcon>
             <ListItemText primary={item.label} />
           </StyledMenuItem>

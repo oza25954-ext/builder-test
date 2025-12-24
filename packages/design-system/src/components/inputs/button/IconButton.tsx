@@ -2,7 +2,7 @@
 
 import {
   IconButton as MUIIconButton,
-  IconButtonProps as MUIIconButtonProps,
+  type IconButtonProps as MUIIconButtonProps,
 } from "@mui/material";
 
 export type IconButtonProps = MUIIconButtonProps;

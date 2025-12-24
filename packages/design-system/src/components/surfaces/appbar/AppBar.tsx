@@ -1,6 +1,6 @@
 import {
   AppBar as MUIAppBar,
-  AppBarProps as MUIAppBarProps,
+  type AppBarProps as MUIAppBarProps,
 } from "@mui/material";
 
 export type AppBarProps = MUIAppBarProps;

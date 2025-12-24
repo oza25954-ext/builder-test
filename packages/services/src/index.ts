@@ -7,4 +7,4 @@
 
 // API
 export { baseApi } from "./api/baseApi";
-export { CACHE_TAGS, CACHE_TAG_TYPES, type CacheTag } from "./api/tags";
+export { CACHE_TAG_TYPES, CACHE_TAGS, type CacheTag } from "./api/tags";

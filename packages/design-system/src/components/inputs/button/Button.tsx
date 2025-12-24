@@ -2,7 +2,7 @@
 
 import {
   Button as MUIButton,
-  ButtonProps as MUIButtonProps,
+  type ButtonProps as MUIButtonProps,
 } from "@mui/material";
 import { styled } from "@mui/material/styles";
 
@@ -11,7 +11,7 @@ export type PegasusButtonProps = MUIButtonProps;
 const StyledButton = styled(MUIButton)(() => ({}));
 
 export const Button = (props: PegasusButtonProps) => {
-  const { variant = "contained", size = "medium", ...rest } = props;
+  const { size = "medium", variant = "contained", ...rest } = props;
 
-  return <StyledButton variant={variant} size={size} {...rest} />;
+  return <StyledButton size={size} variant={variant} {...rest} />;
 };

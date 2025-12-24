@@ -4,7 +4,7 @@ const GlobalError = ({
   error,
   reset,
 }: {
-  error: Error & { digest?: string };
+  error: { digest?: string } & Error;
   reset: () => void;
 }) => {
   // global-error must include html and body tags
@@ -14,9 +14,9 @@ const GlobalError = ({
       <body>
         <div
           style={{
+            alignItems: "center",
             display: "flex",
             flexDirection: "column",
-            alignItems: "center",
             justifyContent: "center",
             minHeight: "100vh",
             padding: "24px",

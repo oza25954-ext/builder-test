@@ -5,13 +5,13 @@ import { useGetBookingByIdQuery } from "../../api/bookingApi";
  */
 
 export const useBookingDetail = (id: string) => {
-  const { data, isLoading, error } = useGetBookingByIdQuery(id, {
+  const { data, error, isLoading } = useGetBookingByIdQuery(id, {
     skip: !id, // Skip if no ID provided
   });
 
   return {
     booking: data ?? null,
-    loading: isLoading,
     error: error ? "Rezervasyon detayı yüklenirken hata oluştu" : null,
+    loading: isLoading,
   };
 };

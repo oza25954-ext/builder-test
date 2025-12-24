@@ -1,22 +1,22 @@
-import { CircularProgress, Box } from "@mui/material";
+import { Box, CircularProgress } from "@mui/material";
 
 interface LoadingSpinnerProps {
+  color?: "error" | "info" | "primary" | "secondary" | "success" | "warning";
   size?: number;
-  color?: "primary" | "secondary" | "error" | "info" | "success" | "warning";
 }
 
 export const LoadingSpinner = ({
-  size = 40,
   color = "primary",
+  size = 40,
 }: LoadingSpinnerProps) => {
   return (
     <Box
+      alignItems="center"
       display="flex"
       justifyContent="center"
-      alignItems="center"
       minHeight="100px"
     >
-      <CircularProgress size={size} color={color} />
+      <CircularProgress color={color} size={size} />
     </Box>
   );
 };

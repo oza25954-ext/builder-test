@@ -8,8 +8,8 @@ import type { Metadata } from "next";
 
 export const profileMetadata = {
   main: {
-    title: "Profilim - Pegasus Airlines",
     description: "Profil bilgilerinizi görüntüleyin ve düzenleyin",
+    title: "Profilim - Pegasus Airlines",
   },
 } as const;
 
@@ -18,7 +18,7 @@ export const profileMetadata = {
  */
 export const getProfileMetadata = (): Metadata => {
   return {
-    title: profileMetadata.main.title,
     description: profileMetadata.main.description,
+    title: profileMetadata.main.title,
   };
 };

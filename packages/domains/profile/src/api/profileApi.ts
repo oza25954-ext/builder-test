@@ -15,9 +15,9 @@ export const profileApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     // GET /api/profile/overall
     getProfileOverall: builder.query<ProfileOverall, void>({
-      query: () => "/profile/overall",
+      providesTags: [{ id: "OVERALL", type: CACHE_TAGS.PROFILE }],
 
-      providesTags: [{ type: CACHE_TAGS.PROFILE, id: "OVERALL" }],
+      query: () => "/profile/overall",
     }),
   }),
 });

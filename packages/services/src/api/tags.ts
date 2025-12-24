@@ -8,23 +8,23 @@
 export const CACHE_TAGS = {
   // Booking Domain
   BOOKING: "Booking",
-  BOOKING_LIST: "BookingList",
   BOOKING_DETAIL: "BookingDetail",
+  BOOKING_LIST: "BookingList",
 
+  // Flight Domain (future)
+  FLIGHT: "Flight",
+
+  FLIGHT_SEARCH: "FlightSearch",
+  FREQUENT_FLYER: "FrequentFlyer",
+
+  // Passenger Domain (future)
+  PASSENGER: "Passenger",
   // Profile Domain
   PROFILE: "Profile",
 
   // User Domain (future)
   USER: "User",
   USER_PREFERENCES: "UserPreferences",
-
-  // Flight Domain (future)
-  FLIGHT: "Flight",
-  FLIGHT_SEARCH: "FlightSearch",
-
-  // Passenger Domain (future)
-  PASSENGER: "Passenger",
-  FREQUENT_FLYER: "FrequentFlyer",
 } as const;
 
 export type CacheTag = (typeof CACHE_TAGS)[keyof typeof CACHE_TAGS];

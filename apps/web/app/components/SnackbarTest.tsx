@@ -1,6 +1,6 @@
 "use client";
 
-import { useSnackbar, Button } from "@pegasus/design-system";
+import { Button, useSnackbar } from "@pegasus/design-system";
 
 export const SnackbarTest = () => {
   const { enqueueSnackbar } = useSnackbar();
@@ -10,7 +10,7 @@ export const SnackbarTest = () => {
   };
 
   return (
-    <Button variant="contained" color="secondary" onClick={handleClick}>
+    <Button color="secondary" onClick={handleClick} variant="contained">
       Test Snackbar
     </Button>
   );

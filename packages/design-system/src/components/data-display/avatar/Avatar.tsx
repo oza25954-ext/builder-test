@@ -1,6 +1,6 @@
 import {
   Avatar as MUIAvatar,
-  AvatarProps as MUIAvatarProps,
+  type AvatarProps as MUIAvatarProps,
 } from "@mui/material";
 
 export type AvatarProps = MUIAvatarProps;

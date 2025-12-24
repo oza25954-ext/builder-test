@@ -7,7 +7,7 @@
  * @returns Formatted date string
  */
 export const formatDate = (
-  dateString: string | Date,
+  dateString: Date | string,
   locale: string = "tr-TR",
 ): string => {
   if (!dateString) return "";

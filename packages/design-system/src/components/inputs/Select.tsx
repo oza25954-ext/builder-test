@@ -1,11 +1,11 @@
 import {
   Select as MUISelect,
-  SelectProps as MUISelectProps,
-  SelectChangeEvent as MUISelectChangeEvent,
+  type SelectChangeEvent as MUISelectChangeEvent,
+  type SelectProps as MUISelectProps,
 } from "@mui/material";
 
-export type SelectProps<T = unknown> = MUISelectProps<T>;
 export type SelectChangeEvent<T = unknown> = MUISelectChangeEvent<T>;
+export type SelectProps<T = unknown> = MUISelectProps<T>;
 
 export const Select = <T = unknown,>(props: SelectProps<T>) => {
   return <MUISelect {...props} />;

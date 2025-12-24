@@ -1,10 +1,10 @@
 export type UserProfile = {
-  id: string;
-  firstName: string;
-  lastName: string;
-  email: string;
-  phone?: string;
-  dateOfBirth?: string;
-  nationality?: string;
   avatar?: string;
+  dateOfBirth?: string;
+  email: string;
+  firstName: string;
+  id: string;
+  lastName: string;
+  nationality?: string;
+  phone?: string;
 };

@@ -1,12 +1,13 @@
 "use client";
 
-export { useSnackbar, enqueueSnackbar, closeSnackbar } from "notistack";
+export { closeSnackbar, enqueueSnackbar, useSnackbar } from "notistack";
 
-import { ReactNode } from "react";
 import {
   SnackbarProvider as NotistackProvider,
-  SnackbarProviderProps,
+  type SnackbarProviderProps,
 } from "notistack";
+import { type ReactNode } from "react";
+
 import CustomSnackbar from "../components/feedback/snackbar/CustomSnackbar";
 
 export interface ProviderProps extends Omit<SnackbarProviderProps, "children"> {
@@ -16,14 +17,14 @@ export interface ProviderProps extends Omit<SnackbarProviderProps, "children"> {
 export const SnackbarProvider = ({ children, ...props }: ProviderProps) => {
   return (
     <NotistackProvider
-      maxSnack={3}
       anchorOrigin={{
-        vertical: "top",
         horizontal: "right",
+        vertical: "top",
       }}
       Components={{
         default: CustomSnackbar,
       }}
+      maxSnack={3}
       {...props}
     >
       {children}

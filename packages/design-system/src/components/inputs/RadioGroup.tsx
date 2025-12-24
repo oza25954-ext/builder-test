@@ -1,6 +1,6 @@
 import {
   RadioGroup as MUIRadioGroup,
-  RadioGroupProps as MUIRadioGroupProps,
+  type RadioGroupProps as MUIRadioGroupProps,
 } from "@mui/material";
 
 export type RadioGroupProps = MUIRadioGroupProps;

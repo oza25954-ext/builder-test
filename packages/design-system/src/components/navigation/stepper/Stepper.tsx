@@ -1,6 +1,6 @@
 import {
   Stepper as MUIStepper,
-  StepperProps as MUIStepperProps,
+  type StepperProps as MUIStepperProps,
 } from "@mui/material";
 
 export type StepperProps = MUIStepperProps;

@@ -1,4 +1,4 @@
-import { Tabs as MUITabs, TabsProps as MUITabsProps } from "@mui/material";
+import { Tabs as MUITabs, type TabsProps as MUITabsProps } from "@mui/material";
 
 export type TabsProps = MUITabsProps;
 

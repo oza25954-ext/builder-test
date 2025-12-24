@@ -1,4 +1,4 @@
-import { Card as MUICard, CardProps as MUICardProps } from "@mui/material";
+import { Card as MUICard, type CardProps as MUICardProps } from "@mui/material";
 
 export type CardProps = MUICardProps;
 

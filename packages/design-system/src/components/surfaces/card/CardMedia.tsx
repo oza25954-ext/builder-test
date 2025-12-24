@@ -1,8 +1,8 @@
-import { ElementType } from "react";
 import {
   CardMedia as MUICardMedia,
-  CardMediaProps as MUICardMediaProps,
+  type CardMediaProps as MUICardMediaProps,
 } from "@mui/material";
+import { type ElementType } from "react";
 
 export type CardMediaProps<
   C extends ElementType = "div",

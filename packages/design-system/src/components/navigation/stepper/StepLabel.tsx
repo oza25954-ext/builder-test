@@ -1,6 +1,6 @@
 import {
   StepLabel as MUIStepLabel,
-  StepLabelProps as MUIStepLabelProps,
+  type StepLabelProps as MUIStepLabelProps,
 } from "@mui/material";
 
 export type StepLabelProps = MUIStepLabelProps;

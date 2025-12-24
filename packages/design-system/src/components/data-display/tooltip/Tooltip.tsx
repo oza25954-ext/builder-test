@@ -1,6 +1,6 @@
 import {
   Tooltip as MUITooltip,
-  TooltipProps as MUITooltipProps,
+  type TooltipProps as MUITooltipProps,
 } from "@mui/material";
 
 export type TooltipProps = MUITooltipProps;

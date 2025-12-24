@@ -1,13 +1,13 @@
-// Models
-export type { UserProfile } from "./models/UserProfile";
-export type { ProfileOverall } from "./models/ProfileOverall";
-
 // RTK Query API
 export { profileApi, useGetProfileOverallQuery } from "./api/profileApi";
+export type { ProfileOverall } from "./models/ProfileOverall";
 
+// Models
+export type { UserProfile } from "./models/UserProfile";
+
+export { PointStatus } from "./ui/components/PointStatus";
 // UI Components
 export { ProfileCard } from "./ui/components/ProfileCard";
-export { PointStatus } from "./ui/components/PointStatus";
 
 // UI Hooks
 export { useProfile } from "./ui/hooks/useProfile";

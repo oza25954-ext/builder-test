@@ -9,7 +9,7 @@ export const LayoutContainer = styled(Box)({
 });
 
 export const MainContent = styled(Box)({
-  flex: 1,
   display: "flex",
+  flex: 1,
   flexDirection: "column",
 });

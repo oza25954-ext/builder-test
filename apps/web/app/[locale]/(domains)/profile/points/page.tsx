@@ -1,18 +1,18 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { Box, Typography, Card, styled } from "@pegasus/design-system";
+import { Box, Card, styled, Typography } from "@pegasus/design-system";
 import { PointStatus } from "@pegasus/domain-profile";
+import { useTranslations } from "next-intl";
 
 const TransactionItem = styled(Box)(({ theme }) => ({
-  display: "flex",
-  justifyContent: "space-between",
-  alignItems: "center",
-  padding: theme.spacing(2, 0),
-  borderBottom: `1px solid ${theme.palette.divider}`,
   "&:last-child": {
     borderBottom: "none",
   },
+  alignItems: "center",
+  borderBottom: `1px solid ${theme.palette.divider}`,
+  display: "flex",
+  justifyContent: "space-between",
+  padding: theme.spacing(2, 0),
 }));
 
 const PointsPage = () => {
@@ -22,85 +22,85 @@ const PointsPage = () => {
   // Mock data for demonstration
   const transactions = [
     {
-      id: 1,
+      amount: "+850",
       date: "15.12.2023",
       description: "Flight: SAW - ADB",
-      amount: "+850",
+      id: 1,
     },
     {
-      id: 2,
+      amount: "-1200",
       date: "10.12.2023",
       description: "Marketplace Purchase",
-      amount: "-1200",
+      id: 2,
     },
     {
-      id: 3,
+      amount: "+2500",
       date: "01.12.2023",
       description: "Early Booking Bonus",
-      amount: "+2500",
+      id: 3,
     },
   ];
 
   const benefits = [
     {
+      icon: "/icons/benefit-winter.svg",
       id: 1,
       label: ts("benefits.winter"),
       points: ts("pointsPerItem", { points: "2000" }),
-      icon: "/icons/benefit-winter.svg",
     },
     {
+      icon: "/icons/benefit-summer.svg",
       id: 2,
       label: ts("benefits.summer"),
       points: ts("pointsPerItem", { points: "2000" }),
-      icon: "/icons/benefit-summer.svg",
     },
     {
+      icon: "/icons/benefit-flex.svg",
       id: 3,
       label: ts("benefits.flex"),
       points: ts("pointsPerItem", { points: "2925" }),
-      icon: "/icons/benefit-flex.svg",
     },
     {
+      icon: "/icons/benefit-sandwich.svg",
       id: 4,
       label: ts("benefits.sandwich"),
       points: ts("pointsPerItem", { points: "3520" }),
-      icon: "/icons/benefit-sandwich.svg",
     },
     {
+      icon: "/icons/benefit-seat.svg",
       id: 5,
       label: ts("benefits.seat"),
       points: ts("pointsPerItem", { points: "6400" }),
-      icon: "/icons/benefit-seat.svg",
     },
     {
+      icon: "/icons/benefit-baggage.svg",
       id: 6,
       label: ts("benefits.baggage"),
       points: ts("pointsPerItem", { points: "9900" }),
-      icon: "/icons/benefit-baggage.svg",
     },
   ];
 
   return (
     <Box sx={{ py: 2 }}>
       <PointStatus
-        title={ts("title")}
-        noPointsText={ts("noPoints")}
+        benefitMessage={ts("benefitMessage")}
+        benefits={benefits}
+        disclaimer={ts("disclaimer")}
         domesticLabel={ts("domestic")}
         internationalLabel={ts("international")}
-        benefitMessage={ts("benefitMessage")}
-        disclaimer={ts("disclaimer")}
-        benefits={benefits}
+        noPointsText={ts("noPoints")}
+        title={ts("title")}
       />
 
       <Box sx={{ mt: 4 }}>
         <Card
           sx={{
-            p: 4,
             borderRadius: "4px",
             boxShadow: "0 2px 10px rgba(0,0,0,0.05)",
+            p: 4,
           }}
         >
-          <Typography variant="h6" fontWeight={700} sx={{ mb: 3 }}>
+          <Typography fontWeight={700} sx={{ mb: 3 }} variant="h6">
             {t("recentTransactions")}
           </Typography>
 
@@ -109,24 +109,24 @@ const PointsPage = () => {
               {transactions.map((tx) => (
                 <TransactionItem key={tx.id}>
                   <Box>
-                    <Typography variant="subtitle2" fontWeight={700}>
+                    <Typography fontWeight={700} variant="subtitle2">
                       {tx.description}
                     </Typography>
                     <Typography
-                      variant="caption"
                       sx={{ color: "text.secondary" }}
+                      variant="caption"
                     >
                       {tx.date}
                     </Typography>
                   </Box>
                   <Typography
-                    variant="subtitle1"
                     fontWeight={900}
                     sx={{
                       color: tx.amount.startsWith("+")
                         ? "success.main"
                         : "error.main",
                     }}
+                    variant="subtitle1"
                   >
                     {tx.amount}
                   </Typography>
@@ -135,8 +135,8 @@ const PointsPage = () => {
             </Box>
           ) : (
             <Typography
+              sx={{ color: "text.secondary", py: 4, textAlign: "center" }}
               variant="body2"
-              sx={{ textAlign: "center", py: 4, color: "text.secondary" }}
             >
               {t("noTransactions")}
             </Typography>

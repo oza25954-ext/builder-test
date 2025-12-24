@@ -1,46 +1,46 @@
 import "@testing-library/jest-dom/vitest";
-import { vi } from "vitest";
 import React from "react";
+import { vi } from "vitest";
 
 // Note: cleanup is performed automatically by Vitest, no manual cleanup needed
 
 // Mock Next.js router
 vi.mock("next/router", () => ({
   useRouter: () => ({
-    route: "/",
-    pathname: "/",
-    query: {},
     asPath: "/",
-    push: vi.fn(),
-    replace: vi.fn(),
-    reload: vi.fn(),
     back: vi.fn(),
-    prefetch: vi.fn(),
     beforePopState: vi.fn(),
     events: {
-      on: vi.fn(),
-      off: vi.fn(),
       emit: vi.fn(),
+      off: vi.fn(),
+      on: vi.fn(),
     },
-    isReady: true,
     isLocaleDomain: false,
     isPreview: false,
+    isReady: true,
+    pathname: "/",
+    prefetch: vi.fn(),
+    push: vi.fn(),
+    query: {},
+    reload: vi.fn(),
+    replace: vi.fn(),
+    route: "/",
   }),
 }));
 
 // Mock Next.js navigation (App Router)
 vi.mock("next/navigation", () => ({
+  useParams: () => ({}),
+  usePathname: () => "/",
   useRouter: () => ({
-    push: vi.fn(),
-    replace: vi.fn(),
-    refresh: vi.fn(),
     back: vi.fn(),
     forward: vi.fn(),
     prefetch: vi.fn(),
+    push: vi.fn(),
+    refresh: vi.fn(),
+    replace: vi.fn(),
   }),
   useSearchParams: () => new URLSearchParams(),
-  usePathname: () => "/",
-  useParams: () => ({}),
 }));
 
 // Mock Next.js Image component
@@ -52,16 +52,16 @@ vi.mock("next/image", () => ({
 }));
 
 // Mock window.matchMedia
-Object.defineProperty(window, "matchMedia", {
-  writable: true,
+Object.defineProperty(globalThis, "matchMedia", {
   value: vi.fn().mockImplementation((query) => ({
+    addEventListener: vi.fn(),
+    addListener: vi.fn(),
+    dispatchEvent: vi.fn(),
     matches: false,
     media: query,
     onchange: null,
-    addListener: vi.fn(),
-    removeListener: vi.fn(),
-    addEventListener: vi.fn(),
     removeEventListener: vi.fn(),
-    dispatchEvent: vi.fn(),
+    removeListener: vi.fn(),
   })),
+  writable: true,
 });

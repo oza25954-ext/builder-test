@@ -1,4 +1,7 @@
-import { Badge as MUIBadge, BadgeProps as MUIBadgeProps } from "@mui/material";
+import {
+  Badge as MUIBadge,
+  type BadgeProps as MUIBadgeProps,
+} from "@mui/material";
 
 export type BadgeProps = MUIBadgeProps;
 

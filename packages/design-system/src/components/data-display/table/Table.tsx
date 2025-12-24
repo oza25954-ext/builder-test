@@ -1,4 +1,7 @@
-import { Table as MUITable, TableProps as MUITableProps } from "@mui/material";
+import {
+  Table as MUITable,
+  type TableProps as MUITableProps,
+} from "@mui/material";
 
 export type TableProps = MUITableProps;
 

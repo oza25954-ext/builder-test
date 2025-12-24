@@ -1,7 +1,8 @@
+import { type Locale } from "@pegasus/i18n";
 import { useLocale } from "next-intl";
-import { useRouter } from "../i18n/routing";
-import { Locale } from "@pegasus/i18n";
 import { useCallback } from "react";
+
+import { useRouter } from "../i18n/routing";
 
 /**
  * Custom hook to manage locale synchronization across Next.js and legacy apps.
@@ -12,7 +13,7 @@ export const useLocaleSync = () => {
   const router = useRouter();
 
   const updateSyncState = useCallback((newLocale: Locale) => {
-    if (typeof window === "undefined") return;
+    if (globalThis.window === undefined) return;
 
     // Sync with LOCALIZATION object used by legacy app
     try {
@@ -25,8 +26,8 @@ export const useLocaleSync = () => {
       localization.value.Language = newLocale;
 
       localStorage.setItem("LOCALIZATION", JSON.stringify(localization));
-    } catch (e) {
-      console.error("Failed to update LOCALIZATION in localStorage", e);
+    } catch (error) {
+      console.error("Failed to update LOCALIZATION in localStorage", error);
       localStorage.setItem(
         "LOCALIZATION",
         JSON.stringify({ value: { Language: newLocale } }),

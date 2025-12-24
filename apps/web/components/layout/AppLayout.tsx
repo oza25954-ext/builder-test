@@ -1,6 +1,6 @@
+import { LayoutContainer, MainContent } from "./AppLayout.styled";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
-import { LayoutContainer, MainContent } from "./AppLayout.styled";
 
 export type AppLayoutProps = {
   children: React.ReactNode;

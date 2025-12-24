@@ -1,35 +1,36 @@
 "use client";
 
-import { Box, Typography, Button } from "@pegasus/design-system";
+import { Box, Button, Typography } from "@pegasus/design-system";
+
 import { Link } from "../../i18n/routing";
 
 const NotFound = () => {
   return (
     <Box
       sx={{
+        alignItems: "center",
         display: "flex",
         flexDirection: "column",
-        alignItems: "center",
         justifyContent: "center",
         minHeight: "400px",
-        textAlign: "center",
         padding: 4,
+        textAlign: "center",
       }}
     >
       <Typography
+        sx={{ color: "primary.main", fontSize: "6rem", fontWeight: 900, mb: 2 }}
         variant="h1"
-        sx={{ fontSize: "6rem", fontWeight: 900, mb: 2, color: "primary.main" }}
       >
         404
       </Typography>
-      <Typography variant="h4" sx={{ mb: 4 }}>
+      <Typography sx={{ mb: 4 }} variant="h4">
         Aradığınız sayfa bulunamadı.
       </Typography>
-      <Typography variant="body1" sx={{ mb: 6, color: "text.secondary" }}>
+      <Typography sx={{ color: "text.secondary", mb: 6 }} variant="body1">
         Görünüşe göre uçuş rotanızda bir hata oluştu. Ana sayfaya dönerek yeni
         bir uçuş aramaya ne dersiniz?
       </Typography>
-      <Button variant="contained" component={Link} href="/">
+      <Button component={Link} href="/" variant="contained">
         Ana Sayfaya Dön
       </Button>
     </Box>

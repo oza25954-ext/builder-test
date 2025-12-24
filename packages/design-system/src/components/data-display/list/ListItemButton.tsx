@@ -1,6 +1,6 @@
 import {
   ListItemButton as MUIListItemButton,
-  ListItemButtonProps as MUIListItemButtonProps,
+  type ListItemButtonProps as MUIListItemButtonProps,
 } from "@mui/material";
 
 export type ListItemButtonProps = MUIListItemButtonProps;

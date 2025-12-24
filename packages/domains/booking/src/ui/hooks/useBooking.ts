@@ -5,12 +5,12 @@
 import { useGetBookingsQuery } from "../../api/bookingApi";
 
 export const useBooking = () => {
-  const { data, isLoading, error, refetch } = useGetBookingsQuery(undefined);
+  const { data, error, isLoading, refetch } = useGetBookingsQuery();
 
   return {
     bookings: data ?? [],
-    loading: isLoading,
     error: error ? "Rezervasyonlar yüklenirken hata oluştu" : null,
+    loading: isLoading,
     refetch,
   };
 };

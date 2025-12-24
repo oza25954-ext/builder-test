@@ -1,21 +1,22 @@
-import React, { ReactNode, ImgHTMLAttributes } from "react";
-import { describe, it, expect, vi } from "vitest";
-import "@testing-library/jest-dom/vitest";
 import { render, screen } from "@testing-library/react";
+import React, { type ImgHTMLAttributes, type ReactNode } from "react";
+import "@testing-library/jest-dom/vitest";
+import { describe, expect, it, vi } from "vitest";
+
 import { Header } from "./Header";
 
 // Mock useRouter
 vi.mock("next/navigation", () => ({
-  useRouter: () => ({
-    push: vi.fn(),
-    replace: vi.fn(),
-    prefetch: vi.fn(),
-    refresh: vi.fn(),
-  }),
-  usePathname: () => "/",
-  useSearchParams: () => new URLSearchParams(),
-  redirect: vi.fn(),
   permanentRedirect: vi.fn(),
+  redirect: vi.fn(),
+  usePathname: () => "/",
+  useRouter: () => ({
+    prefetch: vi.fn(),
+    push: vi.fn(),
+    refresh: vi.fn(),
+    replace: vi.fn(),
+  }),
+  useSearchParams: () => new URLSearchParams(),
 }));
 
 vi.mock("next/image", () => ({
@@ -24,44 +25,44 @@ vi.mock("next/image", () => ({
 }));
 
 vi.mock("next-intl", () => ({
-  useTranslations: () => (key: string) => key,
-  useLocale: () => "en",
   NextIntlClientProvider: ({ children }: { children: ReactNode }) => children,
+  useLocale: () => "en",
+  useTranslations: () => (key: string) => key,
 }));
 
 vi.mock("next-intl/navigation", () => ({
-  useRouter: () => ({
-    push: vi.fn(),
-    replace: vi.fn(),
-    prefetch: vi.fn(),
-    refresh: vi.fn(),
-  }),
-  usePathname: () => "/",
   createNavigation: () => ({
-    useRouter: () => ({
-      push: vi.fn(),
-      replace: vi.fn(),
-      prefetch: vi.fn(),
-      refresh: vi.fn(),
-    }),
-    usePathname: () => "/",
+    getPathname: () => "/",
     Link: ({ children }: { children: ReactNode }) => children,
     redirect: vi.fn(),
-    getPathname: () => "/",
+    usePathname: () => "/",
+    useRouter: () => ({
+      prefetch: vi.fn(),
+      push: vi.fn(),
+      refresh: vi.fn(),
+      replace: vi.fn(),
+    }),
+  }),
+  usePathname: () => "/",
+  useRouter: () => ({
+    prefetch: vi.fn(),
+    push: vi.fn(),
+    refresh: vi.fn(),
+    replace: vi.fn(),
   }),
 }));
 
 vi.mock("@pegasus/domain-profile", () => ({
   useGetProfileOverallQuery: () => ({
     data: {
+      memberCardDetailResponse: {
+        totalPoints: 1000,
+      },
       memberProfileResponse: {
         member: {
           name: "Test",
           surname: "User",
         },
-      },
-      memberCardDetailResponse: {
-        totalPoints: 1000,
       },
     },
     isLoading: false,

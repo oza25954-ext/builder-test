@@ -1,6 +1,6 @@
 import {
   ListItemIcon as MUIListItemIcon,
-  ListItemIconProps as MUIListItemIconProps,
+  type ListItemIconProps as MUIListItemIconProps,
 } from "@mui/material";
 
 export type ListItemIconProps = MUIListItemIconProps;

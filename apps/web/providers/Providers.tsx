@@ -2,7 +2,8 @@
 
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import { PegasusThemeProvider, SnackbarProvider } from "@pegasus/design-system";
-import { ReactNode } from "react";
+import { type ReactNode } from "react";
+
 import { LanguageSync } from "../components/LanguageSync";
 import { StoreProvider } from "./StoreProvider";
 

@@ -1,4 +1,5 @@
 import { createSelector } from "@reduxjs/toolkit";
+
 import { bookingsSelectors, type BookingState } from "./bookingSlice";
 
 // Root state type is unknown in domain; keep selectors functional with any RootState

@@ -1,15 +1,17 @@
-import { describe, it, expect } from "vitest";
-import { screen } from "@testing-library/react";
-import { ProfileCard } from "./ProfileCard";
 import { render as renderWithTheme } from "@pegasus/design-system/src/test-utils";
+import { screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+
 import type { UserProfile } from "../../models/UserProfile";
+
+import { ProfileCard } from "./ProfileCard";
 
 describe("ProfileCard", () => {
   const mockProfile: UserProfile = {
-    id: "1",
-    firstName: "John",
-    lastName: "Doe",
     email: "john.doe@example.com",
+    firstName: "John",
+    id: "1",
+    lastName: "Doe",
     phone: "+90 555 123 4567",
   };
 

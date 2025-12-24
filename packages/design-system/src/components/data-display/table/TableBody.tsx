@@ -1,6 +1,6 @@
 import {
   TableBody as MUITableBody,
-  TableBodyProps as MUITableBodyProps,
+  type TableBodyProps as MUITableBodyProps,
 } from "@mui/material";
 
 export type TableBodyProps = MUITableBodyProps;

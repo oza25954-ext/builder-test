@@ -1,24 +1,25 @@
 import {
+  Box,
   Button,
   Card,
   CardContent,
-  Typography,
   Chip,
-  Box,
+  Typography,
 } from "@pegasus/design-system";
+import { useAppDispatch } from "@pegasus/store";
 
 import type { Booking } from "../../models/Booking";
-import { useAppDispatch } from "@pegasus/store";
+
 import { bookingSlice } from "../../state";
 
 type BookingCardProps = Booking;
 
 export const BookingCard = ({
-  id,
-  flightNumber,
-  origin,
-  destination,
   date,
+  destination,
+  flightNumber,
+  id,
+  origin,
   status,
 }: BookingCardProps) => {
   const appDispatch = useAppDispatch();
@@ -27,39 +28,39 @@ export const BookingCard = ({
     <Card>
       <CardContent>
         <Box
+          alignItems="flex-start"
           display="flex"
           justifyContent="space-between"
-          alignItems="flex-start"
           mb={2}
         >
           <Box>
-            <Typography variant="h6" component="h3">
+            <Typography component="h3" variant="h6">
               {flightNumber}
             </Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography color="text.secondary" variant="body2">
               {origin} → {destination}
             </Typography>
           </Box>
           <Chip
-            label={getStatusLabel(status)}
             color={getStatusColor(status)}
+            label={getStatusLabel(status)}
             size="small"
           />
         </Box>
-        <Typography variant="body2" color="text.secondary" mb={2}>
+        <Typography color="text.secondary" mb={2} variant="body2">
           Tarih: {date}
         </Typography>
 
         <Button
-          variant="outlined"
-          size="small"
           onClick={() => {
             appDispatch(bookingSlice.actions.setSelectedBookingId(id));
 
-            if (typeof window !== "undefined") {
-              window.location.href = `/booking/${id}`;
+            if (globalThis.window !== undefined) {
+              globalThis.location.href = `/booking/${id}`;
             }
           }}
+          size="small"
+          variant="outlined"
         >
           Detayları Gör
         </Button>
@@ -70,28 +71,36 @@ export const BookingCard = ({
 
 const getStatusColor = (
   status: string,
-): "success" | "warning" | "error" | "default" => {
+): "default" | "error" | "success" | "warning" => {
   switch (status) {
-    case "confirmed":
-      return "success";
-    case "pending":
-      return "warning";
-    case "cancelled":
+    case "cancelled": {
       return "error";
-    default:
+    }
+    case "confirmed": {
+      return "success";
+    }
+    case "pending": {
+      return "warning";
+    }
+    default: {
       return "default";
+    }
   }
 };
 
 const getStatusLabel = (status: string): string => {
   switch (status) {
-    case "confirmed":
-      return "Onaylandı";
-    case "pending":
-      return "Beklemede";
-    case "cancelled":
+    case "cancelled": {
       return "İptal Edildi";
-    default:
+    }
+    case "confirmed": {
+      return "Onaylandı";
+    }
+    case "pending": {
+      return "Beklemede";
+    }
+    default: {
       return status;
+    }
   }
 };

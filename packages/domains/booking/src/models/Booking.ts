@@ -1,20 +1,20 @@
-export type BookingStatus = "confirmed" | "pending" | "cancelled";
-
 export type Booking = {
-  id: string;
-  flightNumber: string;
-  origin: string;
-  destination: string;
   date: string;
-  status: BookingStatus;
+  destination: string;
+  flightNumber: string;
+  id: string;
+  origin: string;
   passengerName?: string;
   seatNumber?: string;
+  status: BookingStatus;
 };
 
-export type BookingDetail = Booking & {
-  departureTime: string;
+export type BookingDetail = {
   arrivalTime: string;
+  currency: string;
+  departureTime: string;
   duration: string;
   price: number;
-  currency: string;
-};
+} & Booking;
+
+export type BookingStatus = "cancelled" | "confirmed" | "pending";

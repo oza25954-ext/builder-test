@@ -1,6 +1,6 @@
 import {
   ListItemText as MUIListItemText,
-  ListItemTextProps as MUIListItemTextProps,
+  type ListItemTextProps as MUIListItemTextProps,
 } from "@mui/material";
 
 export type ListItemTextProps = MUIListItemTextProps;

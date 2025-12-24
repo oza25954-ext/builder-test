@@ -1,6 +1,6 @@
 import {
   AccordionActions as MUIAccordionActions,
-  AccordionActionsProps as MUIAccordionActionsProps,
+  type AccordionActionsProps as MUIAccordionActionsProps,
 } from "@mui/material";
 
 export type AccordionActionsProps = MUIAccordionActionsProps;

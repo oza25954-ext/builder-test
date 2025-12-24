@@ -1,6 +1,6 @@
 import {
   TableContainer as MUITableContainer,
-  TableContainerProps as MUITableContainerProps,
+  type TableContainerProps as MUITableContainerProps,
 } from "@mui/material";
 
 export type TableContainerProps = MUITableContainerProps;

@@ -1,6 +1,6 @@
 import {
   ImageListItem as MUIImageListItem,
-  ImageListItemProps as MUIImageListItemProps,
+  type ImageListItemProps as MUIImageListItemProps,
 } from "@mui/material";
 
 export type ImageListItemProps = MUIImageListItemProps;

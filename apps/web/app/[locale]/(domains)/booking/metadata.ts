@@ -7,13 +7,13 @@ import type { Metadata } from "next";
  */
 
 export const bookingMetadata = {
-  list: {
-    title: "Rezervasyonlarım - Pegasus Airlines",
-    description: "Rezervasyonlarınızı görüntüleyin ve yönetin",
-  },
   detail: {
-    title: "Rezervasyon Detayı - Pegasus Airlines",
     description: "Rezervasyon detaylarını görüntüleyin",
+    title: "Rezervasyon Detayı - Pegasus Airlines",
+  },
+  list: {
+    description: "Rezervasyonlarınızı görüntüleyin ve yönetin",
+    title: "Rezervasyonlarım - Pegasus Airlines",
   },
 } as const;
 
@@ -22,8 +22,8 @@ export const bookingMetadata = {
  */
 export const getBookingListMetadata = (): Metadata => {
   return {
-    title: bookingMetadata.list.title,
     description: bookingMetadata.list.description,
+    title: bookingMetadata.list.title,
   };
 };
 
@@ -32,7 +32,7 @@ export const getBookingListMetadata = (): Metadata => {
  */
 export const getBookingDetailMetadata = (): Metadata => {
   return {
-    title: bookingMetadata.detail.title,
     description: bookingMetadata.detail.description,
+    title: bookingMetadata.detail.title,
   };
 };

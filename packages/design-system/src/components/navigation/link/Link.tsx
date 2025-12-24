@@ -1,4 +1,4 @@
-import { Link as MUILink, LinkProps as MUILinkProps } from "@mui/material";
+import { Link as MUILink, type LinkProps as MUILinkProps } from "@mui/material";
 
 export type LinkProps = MUILinkProps;
 

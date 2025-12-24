@@ -1,30 +1,32 @@
 "use client";
 
-import Image from "next/image";
 import {
   Avatar,
   Box,
-  Typography,
   Skeleton,
+  Typography,
   useTheme,
 } from "@pegasus/design-system";
-import { useTranslations, useLocale } from "next-intl";
-import { Link, usePathname } from "@/i18n/routing";
-import { PROFILE_PATHS } from "@/constants/paths";
-import { formatDate } from "@pegasus/utils";
 import { useGetProfileOverallQuery } from "@pegasus/domain-profile";
+import { formatDate } from "@pegasus/utils";
+import { useLocale, useTranslations } from "next-intl";
+import Image from "next/image";
+
+import { PROFILE_PATHS } from "@/constants/paths";
+import { Link, usePathname } from "@/i18n/routing";
+
 import {
-  ProfileLayoutContainer,
-  ImageHeaderContainer,
-  ContentWrapper,
   ContentContainer,
-  Sidebar,
+  ContentWrapper,
+  ImageHeaderContainer,
   MainContent,
-  SidebarUserSection,
+  ProfileLayoutContainer,
+  Sidebar,
   SidebarAvatarContainer,
   SidebarMenu,
   SidebarMenuItem,
   SidebarSupport,
+  SidebarUserSection,
 } from "./ProfileLayout.styled";
 
 const PersonIcon = ({ color }: { color?: string }) => {
@@ -32,18 +34,18 @@ const PersonIcon = ({ color }: { color?: string }) => {
   const iconColor = color || theme.palette.primary.main;
   return (
     <svg
-      width="32"
+      fill="none"
       height="32"
       viewBox="0 0 32 32"
-      fill="none"
+      width="32"
       xmlns="http://www.w3.org/2000/svg"
     >
       <circle cx="16" cy="11" r="5" stroke={iconColor} strokeWidth="1.5" />
       <path
         d="M7 27C7 22.0294 11.0294 18 16 18C20.9706 18 25 22.0294 25 27"
         stroke={iconColor}
-        strokeWidth="1.5"
         strokeLinecap="round"
+        strokeWidth="1.5"
       />
     </svg>
   );
@@ -62,31 +64,31 @@ const ProfileLayout = ({
 
   const menuItems = [
     {
-      id: "points",
-      label: t("menu.points"),
       href: PROFILE_PATHS.POINTS,
       icon: "/icons/sidebar-points.svg",
+      id: "points",
+      label: t("menu.points"),
       migrated: true,
     },
     {
-      id: "travel",
-      label: t("menu.travel"),
       href: PROFILE_PATHS.TRAVEL,
       icon: "/icons/sidebar-travel.svg",
+      id: "travel",
+      label: t("menu.travel"),
       migrated: false,
     },
     {
-      id: "campaigns",
-      label: t("menu.campaigns"),
       href: PROFILE_PATHS.CAMPAIGNS,
       icon: "/icons/sidebar-campaigns.svg",
+      id: "campaigns",
+      label: t("menu.campaigns"),
       migrated: false,
     },
     {
-      id: "membership",
-      label: t("menu.settings"),
       href: PROFILE_PATHS.MEMBERSHIP,
       icon: "/icons/sidebar-settings.svg",
+      id: "membership",
+      label: t("menu.settings"),
       migrated: false,
     },
   ];
@@ -98,17 +100,17 @@ const ProfileLayout = ({
         <ContentContainer>
           <Sidebar>
             <SidebarUserSection>
-              <Box display="flex" alignItems="center" gap={2}>
+              <Box alignItems="center" display="flex" gap={2}>
                 <SidebarAvatarContainer>
                   {isLoading ? (
-                    <Skeleton variant="circular" width="100%" height="100%" />
+                    <Skeleton height="100%" variant="circular" width="100%" />
                   ) : (
                     <Avatar
                       src={undefined}
                       sx={{
-                        width: "100%",
-                        height: "100%",
                         bgcolor: "transparent",
+                        height: "100%",
+                        width: "100%",
                       }}
                     >
                       <PersonIcon />
@@ -116,17 +118,17 @@ const ProfileLayout = ({
                   )}
                 </SidebarAvatarContainer>
                 {isLoading ? (
-                  <Skeleton width={120} height={24} />
+                  <Skeleton height={24} width={120} />
                 ) : (
                   <Typography
-                    variant="h6"
                     sx={{
+                      color: theme.palette.text.primary,
                       fontSize: "24px",
                       fontWeight: 700,
-                      color: theme.palette.text.primary,
                       letterSpacing: "0.2px",
                       lineHeight: 1.2,
                     }}
+                    variant="h6"
                   >
                     {profile
                       ? `${profile.memberProfileResponse.member.name} ${profile.memberProfileResponse.member.surname}`
@@ -135,19 +137,19 @@ const ProfileLayout = ({
                 )}
               </Box>
               {isLoading ? (
-                <Skeleton width="100%" height={20} sx={{ mt: 1 }} />
+                <Skeleton height={20} sx={{ mt: 1 }} width="100%" />
               ) : (
-                <Box sx={{ width: "100%", mt: 1 }}>
+                <Box sx={{ mt: 1, width: "100%" }}>
                   <Typography
-                    variant="caption"
                     sx={{
+                      borderBottom: `1px solid ${theme.palette.divider}`,
                       color: theme.palette.text.secondary,
+                      display: "block",
                       fontSize: "16px",
                       lineHeight: 1.5,
-                      display: "block",
-                      borderBottom: `1px solid ${theme.palette.divider}`,
                       pb: 2,
                     }}
+                    variant="caption"
                   >
                     {profile?.memberProfileResponse.member.startDate
                       ? t("memberSince", {
@@ -169,21 +171,21 @@ const ProfileLayout = ({
                 if (item.migrated) {
                   return (
                     <Link
-                      key={item.id}
                       href={item.href}
+                      key={item.id}
                       style={{ textDecoration: "none" }}
                     >
                       <SidebarMenuItem active={isActive}>
                         <Image
-                          src={item.icon}
                           alt=""
-                          width={24}
                           height={24}
+                          src={item.icon}
                           style={{ filter: isActive ? "none" : undefined }}
+                          width={24}
                         />
                         <Typography
-                          variant="body2"
                           sx={{ fontSize: "14px", fontWeight: "inherit" }}
+                          variant="body2"
                         >
                           {item.label}
                         </Typography>
@@ -194,21 +196,21 @@ const ProfileLayout = ({
 
                 return (
                   <a
-                    key={item.id}
                     href={item.href}
+                    key={item.id}
                     style={{ textDecoration: "none" }}
                   >
                     <SidebarMenuItem active={isActive}>
                       <Image
-                        src={item.icon}
                         alt=""
-                        width={24}
                         height={24}
+                        src={item.icon}
                         style={{ filter: isActive ? "none" : undefined }}
+                        width={24}
                       />
                       <Typography
-                        variant="body2"
                         sx={{ fontSize: "14px", fontWeight: "inherit" }}
+                        variant="body2"
                       >
                         {item.label}
                       </Typography>

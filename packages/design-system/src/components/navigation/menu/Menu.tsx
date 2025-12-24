@@ -1,4 +1,4 @@
-import { Menu as MUIMenu, MenuProps as MUIMenuProps } from "@mui/material";
+import { Menu as MUIMenu, type MenuProps as MUIMenuProps } from "@mui/material";
 
 export type MenuProps = MUIMenuProps;
 

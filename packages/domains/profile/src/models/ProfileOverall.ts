@@ -1,88 +1,88 @@
-export interface Member {
-  memberId: string;
-  name: string;
-  surname: string;
-  startDate: string;
-  memberType: string;
-  communicationLanguage: string;
-  sourceCode: string;
-  gameOpen: boolean;
-  mernisClub: boolean;
-  transferOpen: boolean;
+export interface ContactNumber {
+  fullPhoneNumber: string;
+  id: number;
+  phone: {
+    areaCode: string;
+    countryCode: string;
+    number: string;
+  };
+  preferred: boolean;
+  status: boolean;
+  type: string;
 }
 
 export interface Email {
-  id: number;
   email: string;
+  id: number;
   preferred: boolean;
   status: boolean;
   type: string;
 }
 
-export interface ContactNumber {
-  id: number;
-  phone: {
-    countryCode: string;
-    areaCode: string;
-    number: string;
-  };
-  fullPhoneNumber: string;
-  preferred: boolean;
-  status: boolean;
-  type: string;
-}
-
-export interface MemberConsent {
-  termsAndConditions: boolean;
-  loyaltyCampaignsEmail: boolean;
-  loyaltyCampaignsSms: boolean;
-}
-
-export interface MemberContact {
-  seqId: number;
-  name: string;
-  surname: string;
-  sex: string;
-  birthDate: string;
-  ssn: string;
-  phone: {
-    countryCode: string;
-    areaCode: string;
-    number: string;
-  };
-  email: string;
-}
-
-export interface MemberContactRelationship {
-  memberId: string;
-  name: string;
-  surname: string;
-  startDate: string;
-  birthDate: string;
-  memberType: string;
+export interface Member {
   communicationLanguage: string;
-  sourceCode: string;
   gameOpen: boolean;
+  memberId: string;
+  memberType: string;
   mernisClub: boolean;
-}
-
-export interface MemberProfileResponse {
-  member: Member;
-  email: Email;
-  contactNumber: ContactNumber;
-  memberConsent: MemberConsent;
-  memberContactList: MemberContact[];
-  memberContactRelationshipList: MemberContactRelationship[];
-  lastLoginFromDevice: boolean;
+  name: string;
+  sourceCode: string;
+  startDate: string;
+  surname: string;
+  transferOpen: boolean;
 }
 
 export interface MemberCardDetailResponse {
+  redeemedMiles: number;
   totalPoints: number;
   totalPointsSinceEnrolment: number;
-  redeemedMiles: number;
+}
+
+export interface MemberConsent {
+  loyaltyCampaignsEmail: boolean;
+  loyaltyCampaignsSms: boolean;
+  termsAndConditions: boolean;
+}
+
+export interface MemberContact {
+  birthDate: string;
+  email: string;
+  name: string;
+  phone: {
+    areaCode: string;
+    countryCode: string;
+    number: string;
+  };
+  seqId: number;
+  sex: string;
+  ssn: string;
+  surname: string;
+}
+
+export interface MemberContactRelationship {
+  birthDate: string;
+  communicationLanguage: string;
+  gameOpen: boolean;
+  memberId: string;
+  memberType: string;
+  mernisClub: boolean;
+  name: string;
+  sourceCode: string;
+  startDate: string;
+  surname: string;
+}
+
+export interface MemberProfileResponse {
+  contactNumber: ContactNumber;
+  email: Email;
+  lastLoginFromDevice: boolean;
+  member: Member;
+  memberConsent: MemberConsent;
+  memberContactList: MemberContact[];
+  memberContactRelationshipList: MemberContactRelationship[];
 }
 
 export interface ProfileOverall {
-  memberProfileResponse: MemberProfileResponse;
   memberCardDetailResponse: MemberCardDetailResponse;
+  memberProfileResponse: MemberProfileResponse;
 }

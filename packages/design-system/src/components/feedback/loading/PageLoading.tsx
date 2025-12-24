@@ -3,27 +3,27 @@ import { Box, Typography } from "@mui/material";
 import { LoadingSpinner } from "./LoadingSpinner";
 
 interface PageLoadingProps {
-  message?: string;
   fullScreen?: boolean;
+  message?: string;
 }
 
 export const PageLoading = ({
-  message = "Yükleniyor...",
   fullScreen = false,
+  message = "Yükleniyor...",
 }: PageLoadingProps) => {
   return (
     <Box
+      alignItems="center"
       display="flex"
       flexDirection="column"
-      justifyContent="center"
-      alignItems="center"
       gap={2}
+      justifyContent="center"
       minHeight={fullScreen ? "100vh" : "400px"}
       padding={4}
     >
       <LoadingSpinner />
       {message && (
-        <Typography variant="body1" color="textSecondary">
+        <Typography color="textSecondary" variant="body1">
           {message}
         </Typography>
       )}

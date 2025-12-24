@@ -1,6 +1,6 @@
 import {
   Checkbox as MUICheckbox,
-  CheckboxProps as MUICheckboxProps,
+  type CheckboxProps as MUICheckboxProps,
 } from "@mui/material";
 
 export type CheckboxProps = MUICheckboxProps;

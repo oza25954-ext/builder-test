@@ -1,6 +1,6 @@
-import { ReactNode } from "react";
-import { StoreProvider as ReduxStoreProvider } from "@pegasus/store";
 import { bookingSlice } from "@pegasus/domain-booking";
+import { ReduxStoreProvider } from "@pegasus/store";
+import { type ReactNode } from "react";
 
 export const StoreProvider = ({ children }: { children: ReactNode }) => {
   return (

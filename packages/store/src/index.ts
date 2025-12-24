@@ -1,13 +1,13 @@
-// Store factory and types
-export {
-  createAppStore,
-  type AppStore,
-  type RootState,
-  type AppDispatch,
-} from "./store";
-
 // Hooks
-export { useAppDispatch, useAppSelector, setupStoreListeners } from "./hooks";
+export { setupStoreListeners, useAppDispatch, useAppSelector } from "./hooks";
 
 // Store Provider
-export { StoreProvider } from "./provider";
+export { ReduxStoreProvider } from "./provider";
+
+// Store factory and types
+export {
+  type AppDispatch,
+  type AppStore,
+  createAppStore,
+  type RootState,
+} from "./store";

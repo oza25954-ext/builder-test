@@ -1,6 +1,6 @@
 import {
   TableHead as MUITableHead,
-  TableHeadProps as MUITableHeadProps,
+  type TableHeadProps as MUITableHeadProps,
 } from "@mui/material";
 
 export type TableHeadProps = MUITableHeadProps;

@@ -1,17 +1,17 @@
 "use client";
 
 import {
-  PageContainer,
-  Typography,
-  PageLoading,
   ErrorDisplay,
+  PageContainer,
+  PageLoading,
+  Typography,
 } from "@pegasus/design-system";
 
 import { ProfileCard } from "../components/ProfileCard";
 import { useProfile } from "../hooks/useProfile";
 
 export const ProfileScreen = () => {
-  const { profile, loading, error, refetch } = useProfile();
+  const { error, loading, profile, refetch } = useProfile();
 
   if (loading) {
     return <PageLoading message="Profil yükleniyor..." />;
@@ -32,10 +32,10 @@ export const ProfileScreen = () => {
   return (
     <PageContainer>
       <Typography
-        variant="h4"
         component="h1"
         gutterBottom
-        sx={{ mt: 4, mb: 4 }}
+        sx={{ mb: 4, mt: 4 }}
+        variant="h4"
       >
         Profilim
       </Typography>

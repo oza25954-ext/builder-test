@@ -1,21 +1,21 @@
 import {
   Dialog as MUIDialog,
-  DialogProps as MUIDialogProps,
-  DialogTitle as MUIDialogTitle,
-  DialogTitleProps as MUIDialogTitleProps,
-  DialogContent as MUIDialogContent,
-  DialogContentProps as MUIDialogContentProps,
-  DialogContentText as MUIDialogContentText,
-  DialogContentTextProps as MUIDialogContentTextProps,
   DialogActions as MUIDialogActions,
-  DialogActionsProps as MUIDialogActionsProps,
+  type DialogActionsProps as MUIDialogActionsProps,
+  DialogContent as MUIDialogContent,
+  type DialogContentProps as MUIDialogContentProps,
+  DialogContentText as MUIDialogContentText,
+  type DialogContentTextProps as MUIDialogContentTextProps,
+  type DialogProps as MUIDialogProps,
+  DialogTitle as MUIDialogTitle,
+  type DialogTitleProps as MUIDialogTitleProps,
 } from "@mui/material";
 
-export type DialogProps = MUIDialogProps;
-export type DialogTitleProps = MUIDialogTitleProps;
+export type DialogActionsProps = MUIDialogActionsProps;
 export type DialogContentProps = MUIDialogContentProps;
 export type DialogContentTextProps = MUIDialogContentTextProps;
-export type DialogActionsProps = MUIDialogActionsProps;
+export type DialogProps = MUIDialogProps;
+export type DialogTitleProps = MUIDialogTitleProps;
 
 export const Dialog = (props: DialogProps) => {
   return <MUIDialog {...props} />;

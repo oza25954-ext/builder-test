@@ -6,14 +6,14 @@ import { BookingCard } from "../components/BookingCard";
 import { useBooking } from "../hooks/useBooking";
 
 export const BookingScreen = () => {
-  const { bookings, loading, error } = useBooking();
+  const { bookings, error, loading } = useBooking();
 
   if (loading) {
     return <p style={{ marginTop: "24px" }}>Yükleniyor...</p>;
   }
 
   if (error) {
-    return <p style={{ marginTop: "24px", color: "error" }}>Hata: {error}</p>;
+    return <p style={{ color: "error", marginTop: "24px" }}>Hata: {error}</p>;
   }
 
   return (

@@ -1,19 +1,19 @@
 import { Alert, AlertTitle, Box, Button } from "@mui/material";
 
 interface ErrorDisplayProps {
-  error: string | Error | null;
-  title?: string;
+  error: Error | null | string;
   onRetry?: () => void;
   retryLabel?: string;
-  severity?: "error" | "warning" | "info";
+  severity?: "error" | "info" | "warning";
+  title?: string;
 }
 
 export const ErrorDisplay = ({
   error,
-  title = "Bir hata oluştu",
   onRetry,
   retryLabel = "Tekrar Dene",
   severity = "error",
+  title = "Bir hata oluştu",
 }: ErrorDisplayProps) => {
   if (!error) {
     return null;
@@ -29,7 +29,7 @@ export const ErrorDisplay = ({
         {errorMessage}
         {onRetry && (
           <Box marginTop={2}>
-            <Button variant="outlined" size="small" onClick={onRetry}>
+            <Button onClick={onRetry} size="small" variant="outlined">
               {retryLabel}
             </Button>
           </Box>

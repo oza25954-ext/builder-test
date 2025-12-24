@@ -1,7 +1,6 @@
 import {
   Autocomplete as MUIAutocomplete,
-  AutocompleteProps as MUIAutocompleteProps,
-  AutocompleteRenderInputParams,
+  type AutocompleteProps as MUIAutocompleteProps,
 } from "@mui/material";
 
 export type AutocompleteProps<
@@ -10,8 +9,6 @@ export type AutocompleteProps<
   DisableClearable extends boolean | undefined = undefined,
   FreeSolo extends boolean | undefined = undefined,
 > = MUIAutocompleteProps<T, Multiple, DisableClearable, FreeSolo>;
-
-export type { AutocompleteRenderInputParams };
 
 export const Autocomplete = <
   T,
@@ -23,3 +20,5 @@ export const Autocomplete = <
 ) => {
   return <MUIAutocomplete {...props} />;
 };
+
+export { type AutocompleteRenderInputParams } from "@mui/material";

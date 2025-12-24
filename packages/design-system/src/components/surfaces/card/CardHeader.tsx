@@ -1,6 +1,6 @@
 import {
   CardHeader as MUICardHeader,
-  CardHeaderProps as MUICardHeaderProps,
+  type CardHeaderProps as MUICardHeaderProps,
 } from "@mui/material";
 
 export type CardHeaderProps = MUICardHeaderProps;

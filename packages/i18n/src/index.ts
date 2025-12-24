@@ -1,4 +1,4 @@
-export type Locale = "tr" | "en" | "fr" | "de" | "it" | "es" | "ru" | "ar";
+export type Locale = "ar" | "de" | "en" | "es" | "fr" | "it" | "ru" | "tr";
 export const locales: Locale[] = [
   "tr",
   "en",

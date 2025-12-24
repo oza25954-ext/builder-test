@@ -1,6 +1,6 @@
 import {
   CardActions as MUICardActions,
-  CardActionsProps as MUICardActionsProps,
+  type CardActionsProps as MUICardActionsProps,
 } from "@mui/material";
 
 export type CardActionsProps = MUICardActionsProps;

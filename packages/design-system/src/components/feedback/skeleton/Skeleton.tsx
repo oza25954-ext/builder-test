@@ -1,6 +1,6 @@
 import {
   Skeleton as MUISkeleton,
-  SkeletonProps as MUISkeletonProps,
+  type SkeletonProps as MUISkeletonProps,
 } from "@mui/material";
 
 export type SkeletonProps = MUISkeletonProps;

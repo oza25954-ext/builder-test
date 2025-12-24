@@ -1,17 +1,17 @@
-import { configureStore, Reducer } from "@reduxjs/toolkit";
 import { baseApi } from "@pegasus/services";
+import { configureStore, type Reducer } from "@reduxjs/toolkit";
 
 // We allow injecting domain reducers to avoid circular dependencies
 // where 'store' depends on 'domain' and 'domain' depends on 'store'.
 export const createAppStore = (domainReducers: Record<string, Reducer> = {}) =>
   configureStore({
+    middleware: (getDefault) => getDefault().concat(baseApi.middleware),
     reducer: {
       ...domainReducers,
       [baseApi.reducerPath]: baseApi.reducer,
     },
-    middleware: (getDefault) => getDefault().concat(baseApi.middleware),
   });
 
+export type AppDispatch = AppStore["dispatch"];
 export type AppStore = ReturnType<typeof createAppStore>;
 export type RootState = ReturnType<AppStore["getState"]>;
-export type AppDispatch = AppStore["dispatch"];

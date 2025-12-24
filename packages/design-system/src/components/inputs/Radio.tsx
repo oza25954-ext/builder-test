@@ -1,4 +1,7 @@
-import { Radio as MUIRadio, RadioProps as MUIRadioProps } from "@mui/material";
+import {
+  Radio as MUIRadio,
+  type RadioProps as MUIRadioProps,
+} from "@mui/material";
 
 export type RadioProps = MUIRadioProps;
 

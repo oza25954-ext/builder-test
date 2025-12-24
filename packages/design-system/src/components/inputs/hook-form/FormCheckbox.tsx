@@ -1,30 +1,31 @@
 "use client";
 
-import { Controller, useFormContext } from "react-hook-form";
-import { Checkbox, CheckboxProps } from "../Checkbox";
-import { FormControlLabel } from "../FormControlLabel";
 import { FormControl, FormHelperText } from "@mui/material";
+import { Controller, useFormContext } from "react-hook-form";
 
-export type FormCheckboxProps = CheckboxProps & {
-  name: string;
-  label: string;
+import { Checkbox, type CheckboxProps } from "../Checkbox";
+import { FormControlLabel } from "../FormControlLabel";
+
+export type FormCheckboxProps = {
   helperText?: string;
-};
+  label: string;
+  name: string;
+} & CheckboxProps;
 
 export const FormCheckbox = ({
-  name,
-  label,
   helperText,
+  label,
+  name,
   ...other
 }: FormCheckboxProps) => {
   const { control } = useFormContext();
 
   return (
     <Controller
-      name={name}
       control={control}
+      name={name}
       render={({ field, fieldState: { error } }) => (
-        <FormControl error={!!error} component="fieldset" variant="standard">
+        <FormControl component="fieldset" error={!!error} variant="standard">
           <FormControlLabel
             control={<Checkbox {...field} checked={field.value} {...other} />}
             label={label}

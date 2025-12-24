@@ -1,17 +1,17 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 
 import {
-  StyledFooter,
-  FooterContainer,
-  LogoContainer,
-  LinksContainer,
-  FooterLink,
   BottomSection,
-  Separator,
-  IataContainer,
   CopyrightItem,
+  FooterContainer,
+  FooterLink,
+  IataContainer,
   IataText,
+  LinksContainer,
+  LogoContainer,
+  Separator,
+  StyledFooter,
 } from "./Footer.styled";
 
 export const Footer = () => {
@@ -22,11 +22,11 @@ export const Footer = () => {
       <FooterContainer maxWidth="lg">
         <LogoContainer>
           <Image
-            src="/logo-pegasus.svg"
             alt="logo-pegasus"
-            width={130}
-            height={23}
             className="pegasus-logo"
+            height={23}
+            src="/logo-pegasus.svg"
+            width={130}
           />
         </LogoContainer>
 
@@ -45,7 +45,7 @@ export const Footer = () => {
           <Separator>|</Separator>
 
           <IataContainer>
-            <Image src="/iata-logo.png" alt="IATA" width={50} height={32} />
+            <Image alt="IATA" height={32} src="/iata-logo.png" width={50} />
             <IataText variant="body2">{t("iataMember")}</IataText>
           </IataContainer>
         </BottomSection>

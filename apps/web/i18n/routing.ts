@@ -1,12 +1,12 @@
-import { defineRouting } from "next-intl/routing";
+import { defaultLocale, locales } from "@pegasus/i18n";
 import { createNavigation } from "next-intl/navigation";
-import { locales, defaultLocale } from "@pegasus/i18n";
+import { defineRouting } from "next-intl/routing";
 
 export const routing = defineRouting({
-  locales,
   defaultLocale,
   localePrefix: "never",
+  locales,
 });
 
-export const { Link, redirect, usePathname, useRouter, getPathname } =
+export const { getPathname, Link, redirect, usePathname, useRouter } =
   createNavigation(routing);

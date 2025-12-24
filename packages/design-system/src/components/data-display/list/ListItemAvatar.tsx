@@ -1,6 +1,6 @@
 import {
   ListItemAvatar as MUIListItemAvatar,
-  ListItemAvatarProps as MUIListItemAvatarProps,
+  type ListItemAvatarProps as MUIListItemAvatarProps,
 } from "@mui/material";
 
 export type ListItemAvatarProps = MUIListItemAvatarProps;

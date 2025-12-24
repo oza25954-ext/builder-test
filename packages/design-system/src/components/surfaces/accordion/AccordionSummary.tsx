@@ -1,6 +1,6 @@
 import {
   AccordionSummary as MUIAccordionSummary,
-  AccordionSummaryProps as MUIAccordionSummaryProps,
+  type AccordionSummaryProps as MUIAccordionSummaryProps,
 } from "@mui/material";
 
 export type AccordionSummaryProps = MUIAccordionSummaryProps;

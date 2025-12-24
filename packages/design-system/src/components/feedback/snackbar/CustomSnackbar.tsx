@@ -1,24 +1,28 @@
 "use client";
 
-import { forwardRef } from "react";
-import { SnackbarContent, CustomContentProps, useSnackbar } from "notistack";
 import { Alert } from "@mui/material";
+import {
+  type CustomContentProps,
+  SnackbarContent,
+  useSnackbar,
+} from "notistack";
+import { forwardRef } from "react";
 
 const CustomSnackbar = forwardRef<HTMLDivElement, CustomContentProps>(
   (props, ref) => {
     const {
-      id,
-      message,
-      variant,
       action,
-      style,
-      className,
-      // Filter out notistack internal props to prevent DOM warnings
-      persist: _persist,
-      hideIconVariant: _hideIconVariant,
-      iconVariant: _iconVariant,
       anchorOrigin: _anchorOrigin,
       autoHideDuration: _autoHideDuration,
+      className,
+      hideIconVariant: _hideIconVariant,
+      iconVariant: _iconVariant,
+      id,
+      message,
+      // Filter out notistack internal props to prevent DOM warnings
+      persist: _persist,
+      style,
+      variant,
       ...other
     } = props;
 
@@ -26,23 +30,23 @@ const CustomSnackbar = forwardRef<HTMLDivElement, CustomContentProps>(
 
     return (
       <SnackbarContent
+        className={className}
         ref={ref}
         role="alert"
         style={style}
-        className={className}
         {...other}
       >
         <Alert
+          action={typeof action === "function" ? action(id) : action}
+          elevation={6}
+          onClose={() => closeSnackbar(id)}
           severity={
             variant === "default"
               ? "info"
-              : (variant as "success" | "info" | "warning" | "error")
+              : (variant as "error" | "info" | "success" | "warning")
           }
-          elevation={6}
-          variant="filled"
           sx={{ width: "100%" }}
-          action={typeof action === "function" ? action(id) : action}
-          onClose={() => closeSnackbar(id)}
+          variant="filled"
         >
           {message}
         </Alert>

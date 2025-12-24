@@ -1,7 +1,7 @@
-import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
-import path from "path";
-import { fileURLToPath } from "url";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { defineConfig } from "vitest/config";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -12,22 +12,14 @@ const __dirname = path.dirname(__filename);
  */
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    alias: {
+      "@": path.resolve(process.cwd(), "./"),
+    },
+    extensions: [".ts", ".tsx", ".js", ".jsx", ".json"],
+  },
   test: {
-    globals: true,
-    environment: "happy-dom",
-    setupFiles: [path.join(__dirname, "setup.tsx")],
-    include: ["**/*.{test,spec}.{js,ts,jsx,tsx}"],
-    exclude: [
-      "**/node_modules/**",
-      "**/dist/**",
-      "**/.next/**",
-      "**/.turbo/**",
-      "**/coverage/**",
-    ],
     coverage: {
-      provider: "v8",
-      reporter: ["text", "json", "html", "lcov"],
-      reportsDirectory: "./coverage",
       exclude: [
         "**/*.test.{ts,tsx}",
         "**/*.spec.{ts,tsx}",
@@ -39,17 +31,25 @@ export default defineConfig({
         "**/*.config.{ts,js}",
         "**/types/**",
       ],
+      provider: "v8",
+      reporter: ["text", "json", "html", "lcov"],
+      reportsDirectory: "./coverage",
     },
+    environment: "happy-dom",
+    exclude: [
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/.next/**",
+      "**/.turbo/**",
+      "**/coverage/**",
+    ],
+    globals: true,
+    include: ["**/*.{test,spec}.{js,ts,jsx,tsx}"],
     server: {
       deps: {
         inline: ["next", "next-intl"],
       },
     },
-  },
-  resolve: {
-    extensions: [".ts", ".tsx", ".js", ".jsx", ".json"],
-    alias: {
-      "@": path.resolve(process.cwd(), "./"),
-    },
+    setupFiles: [path.join(__dirname, "setup.tsx")],
   },
 });

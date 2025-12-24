@@ -1,6 +1,6 @@
 import {
   Typography as MUITypography,
-  TypographyProps as MUITypographyProps,
+  type TypographyProps as MUITypographyProps,
 } from "@mui/material";
 
 export type TypographyProps = MUITypographyProps;

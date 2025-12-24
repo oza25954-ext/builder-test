@@ -1,5 +1,6 @@
+import { type Locale, locales } from "@pegasus/i18n";
 import { useEffect } from "react";
-import { Locale, locales } from "@pegasus/i18n";
+
 import { useLocaleSync } from "../hooks/useLocaleSync";
 
 /**
@@ -7,11 +8,11 @@ import { useLocaleSync } from "../hooks/useLocaleSync";
  * or when changes occur in localStorage from legacy parts of the app.
  */
 export const LanguageSync = () => {
-  const { currentLocale, updateSyncState, setLocale } = useLocaleSync();
+  const { currentLocale, setLocale, updateSyncState } = useLocaleSync();
 
   useEffect(() => {
     const syncLanguage = () => {
-      if (typeof window === "undefined") return;
+      if (globalThis.window === undefined) return;
 
       const localizationStr = localStorage.getItem("LOCALIZATION");
       let legacyLang = null;
@@ -21,8 +22,8 @@ export const LanguageSync = () => {
           const localization = JSON.parse(localizationStr);
           legacyLang = localization?.value?.Language;
         }
-      } catch (e) {
-        console.error("Failed to parse LOCALIZATION from localStorage", e);
+      } catch (error) {
+        console.error("Failed to parse LOCALIZATION from localStorage", error);
       }
 
       // If the legacy language is valid and different, sync back to Next.js
@@ -40,8 +41,8 @@ export const LanguageSync = () => {
 
     syncLanguage();
 
-    window.addEventListener("storage", syncLanguage);
-    return () => window.removeEventListener("storage", syncLanguage);
+    globalThis.addEventListener("storage", syncLanguage);
+    return () => globalThis.removeEventListener("storage", syncLanguage);
   }, [currentLocale, setLocale, updateSyncState]);
 
   return null;

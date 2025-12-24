@@ -1,14 +1,16 @@
 import {
-  createSlice,
   createEntityAdapter,
+  createSlice,
   type PayloadAction,
 } from "@reduxjs/toolkit";
+
 import type { Booking, BookingStatus } from "../models/Booking";
+
 import { bookingApi } from "../api/bookingApi";
 
 export interface BookingUIState {
-  selectedBookingId: string | null;
-  statusFilter: BookingStatus | "all";
+  selectedBookingId: null | string;
+  statusFilter: "all" | BookingStatus;
 }
 
 // Entity adapter for normalized booking collection
@@ -22,24 +24,11 @@ const initialUIState: BookingUIState = {
 };
 
 const initialState = {
-  ui: initialUIState,
   entities: bookingsAdapter.getInitialState(),
+  ui: initialUIState,
 };
 
 export const bookingSlice = createSlice({
-  name: "booking",
-  initialState,
-  reducers: {
-    setSelectedBookingId: (state, action: PayloadAction<string | null>) => {
-      state.ui.selectedBookingId = action.payload;
-    },
-    clearSelection: (state) => {
-      state.ui.selectedBookingId = null;
-    },
-    setStatusFilter: (state, action: PayloadAction<BookingStatus | "all">) => {
-      state.ui.statusFilter = action.payload;
-    },
-  },
   extraReducers: (builder) => {
     // Sync entity state with RTK Query cache updates
     builder.addMatcher(
@@ -69,16 +58,29 @@ export const bookingSlice = createSlice({
         const id = action.meta?.arg?.originalArgs;
         if (id) {
           bookingsAdapter.updateOne(state.entities, {
-            id,
             changes: { status: "cancelled" },
+            id,
           });
         }
       },
     );
   },
+  initialState,
+  name: "booking",
+  reducers: {
+    clearSelection: (state) => {
+      state.ui.selectedBookingId = null;
+    },
+    setSelectedBookingId: (state, action: PayloadAction<null | string>) => {
+      state.ui.selectedBookingId = action.payload;
+    },
+    setStatusFilter: (state, action: PayloadAction<"all" | BookingStatus>) => {
+      state.ui.statusFilter = action.payload;
+    },
+  },
 });
 
-export const { setSelectedBookingId, clearSelection, setStatusFilter } =
+export const { clearSelection, setSelectedBookingId, setStatusFilter } =
   bookingSlice.actions;
 
 export const bookingReducer = bookingSlice.reducer;

@@ -5,21 +5,21 @@
  * Contains business logic separated from Next.js route handlers.
  */
 
-import { UserProfile } from "@pegasus/domain-profile";
+import { type UserProfile } from "@pegasus/domain-profile";
 
 /**
  * Mock profile data
  * TODO: Replace with real database/API calls
  */
 const mockProfile: UserProfile = {
-  id: "1",
-  firstName: "Ahmet",
-  lastName: "Yılmaz",
-  email: "ahmet.yilmaz@example.com",
-  phone: "+90 555 123 4567",
-  dateOfBirth: "1990-01-15",
-  nationality: "TR",
   avatar: "https://i.pravatar.cc/150?img=12",
+  dateOfBirth: "1990-01-15",
+  email: "ahmet.yilmaz@example.com",
+  firstName: "Ahmet",
+  id: "1",
+  lastName: "Yılmaz",
+  nationality: "TR",
+  phone: "+90 555 123 4567",
 };
 
 /**

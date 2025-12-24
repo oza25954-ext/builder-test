@@ -1,4 +1,4 @@
 export * from "./Accordion";
-export * from "./AccordionSummary";
-export * from "./AccordionDetails";
 export * from "./AccordionActions";
+export * from "./AccordionDetails";
+export * from "./AccordionSummary";

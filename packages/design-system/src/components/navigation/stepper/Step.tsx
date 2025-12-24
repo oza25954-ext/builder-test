@@ -1,4 +1,4 @@
-import { Step as MUIStep, StepProps as MUIStepProps } from "@mui/material";
+import { Step as MUIStep, type StepProps as MUIStepProps } from "@mui/material";
 
 export type StepProps = MUIStepProps;
 

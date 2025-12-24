@@ -1,9 +1,9 @@
 import {
   Avatar,
   Box,
-  Typography,
   Card,
   CardContent,
+  Typography,
 } from "@pegasus/design-system";
 
 import type { UserProfile } from "../../models/UserProfile";
@@ -19,22 +19,22 @@ export const ProfileCard = ({ profile }: ProfileCardProps) => {
   return (
     <Card>
       <CardContent>
-        <Box display="flex" alignItems="center" gap={2}>
+        <Box alignItems="center" display="flex" gap={2}>
           <Avatar
             src={profile.avatar}
-            sx={{ width: 64, height: 64, bgcolor: "primary.main" }}
+            sx={{ bgcolor: "primary.main", height: 64, width: 64 }}
           >
             {!profile.avatar && initials}
           </Avatar>
           <Box>
-            <Typography variant="h6" component="h3">
+            <Typography component="h3" variant="h6">
               {profile.firstName} {profile.lastName}
             </Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography color="text.secondary" variant="body2">
               {profile.email}
             </Typography>
             {profile.phone && (
-              <Typography variant="body2" color="text.secondary">
+              <Typography color="text.secondary" variant="body2">
                 {profile.phone}
               </Typography>
             )}

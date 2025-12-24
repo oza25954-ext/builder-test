@@ -1,4 +1,4 @@
-import { Chip as MUIChip, ChipProps as MUIChipProps } from "@mui/material";
+import { Chip as MUIChip, type ChipProps as MUIChipProps } from "@mui/material";
 
 export type ChipProps = MUIChipProps;
 

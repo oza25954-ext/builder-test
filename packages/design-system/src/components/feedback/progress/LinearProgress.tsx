@@ -1,6 +1,6 @@
 import {
   LinearProgress as MUILinearProgress,
-  LinearProgressProps as MUILinearProgressProps,
+  type LinearProgressProps as MUILinearProgressProps,
 } from "@mui/material";
 
 export type LinearProgressProps = MUILinearProgressProps;

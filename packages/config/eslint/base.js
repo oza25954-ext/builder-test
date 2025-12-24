@@ -24,6 +24,9 @@ export const config = [
     },
     rules: {
       "turbo/no-undeclared-env-vars": "warn",
+      // Circular dependency detection
+      "import/no-cycle": ["error", { maxDepth: Infinity }],
+      "import/no-self-import": "error",
       // Allow unused variables that start with underscore
       "@typescript-eslint/no-unused-vars": [
         "error",
@@ -94,6 +97,29 @@ export const config = [
       "pnpm-lock.yaml",
       "pnpm-workspace.yaml",
     ],
+  },
+  {
+    // Prevent circular dependencies and enforce domain boundaries
+    files: ["packages/domains/*/src/**/*"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["../../../*", "../../../../*", "../../../../../*"],
+              message:
+                "Relative imports with 3+ levels are not allowed. Use absolute imports (e.g., @pegasus/domain-booking) for cross-package imports.",
+            },
+            {
+              group: ["@pegasus/domain-*"],
+              message:
+                "Cross-domain imports are not allowed to prevent circular dependencies and maintain modularity. Domains should be independent.",
+            },
+          ],
+        },
+      ],
+    },
   },
   {
     files: ["**/palette.ts"],

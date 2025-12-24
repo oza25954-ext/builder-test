@@ -14,47 +14,15 @@ import type { Booking, BookingDetail } from "../models/Booking";
 
 export const bookingApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    // GET /api/bookings
-    getBookings: builder.query<Booking[], void>({
-      query: () => "/bookings",
-
-      // Cache tagging for invalidation
-      providesTags: (result) =>
-        result
-          ? [
-              ...result.map(({ id }) => ({
-                type: CACHE_TAGS.BOOKING,
-                id,
-              })),
-              { type: CACHE_TAGS.BOOKING_LIST, id: "LIST" },
-            ]
-          : [{ type: CACHE_TAGS.BOOKING_LIST, id: "LIST" }],
-    }),
-
-    // GET /api/bookings/:id
-    getBookingById: builder.query<BookingDetail, string>({
-      query: (id) => `/bookings/${id}`,
-
-      providesTags: (result, error, id) => [
-        { type: CACHE_TAGS.BOOKING_DETAIL, id },
-        { type: CACHE_TAGS.BOOKING, id },
-      ],
-    }),
-
     // POST /api/bookings/:id/cancel
     cancelBooking: builder.mutation<void, string>({
-      query: (id) => ({
-        url: `/bookings/${id}/cancel`,
-        method: "POST",
-      }),
-
       // Invalidate affected caches
       invalidatesTags: (result, error, id) => [
-        { type: CACHE_TAGS.BOOKING, id },
-        { type: CACHE_TAGS.BOOKING_DETAIL, id },
-        { type: CACHE_TAGS.BOOKING_LIST, id: "LIST" },
+        { id, type: CACHE_TAGS.BOOKING },
+        { id, type: CACHE_TAGS.BOOKING_DETAIL },
+        { id: "LIST", type: CACHE_TAGS.BOOKING_LIST },
         // Cross-domain: invalidate profile (loyalty points may change)
-        { type: CACHE_TAGS.PROFILE, id: "CURRENT" },
+        { id: "CURRENT", type: CACHE_TAGS.PROFILE },
       ],
 
       // Optimistic update
@@ -74,50 +42,82 @@ export const bookingApi = baseApi.injectEndpoints({
           patchResult.undo();
         }
       },
+
+      query: (id) => ({
+        method: "POST",
+        url: `/bookings/${id}/cancel`,
+      }),
     }),
 
     // POST /api/bookings
     createBooking: builder.mutation<Booking, Partial<Booking>>({
-      query: (booking) => ({
-        url: "/bookings",
-        method: "POST",
-        body: booking,
-      }),
-
       invalidatesTags: [
-        { type: CACHE_TAGS.BOOKING_LIST, id: "LIST" },
+        { id: "LIST", type: CACHE_TAGS.BOOKING_LIST },
         // Cross-domain: profile may update
-        { type: CACHE_TAGS.PROFILE, id: "CURRENT" },
+        { id: "CURRENT", type: CACHE_TAGS.PROFILE },
       ],
+
+      query: (booking) => ({
+        body: booking,
+        method: "POST",
+        url: "/bookings",
+      }),
+    }),
+
+    // GET /api/bookings/:id
+    getBookingById: builder.query<BookingDetail, string>({
+      providesTags: (result, error, id) => [
+        { id, type: CACHE_TAGS.BOOKING_DETAIL },
+        { id, type: CACHE_TAGS.BOOKING },
+      ],
+
+      query: (id) => `/bookings/${id}`,
+    }),
+
+    // GET /api/bookings
+    getBookings: builder.query<Booking[], void>({
+      // Cache tagging for invalidation
+      providesTags: (result) =>
+        result
+          ? [
+              ...result.map(({ id }) => ({
+                id,
+                type: CACHE_TAGS.BOOKING,
+              })),
+              { id: "LIST", type: CACHE_TAGS.BOOKING_LIST },
+            ]
+          : [{ id: "LIST", type: CACHE_TAGS.BOOKING_LIST }],
+
+      query: () => "/bookings",
     }),
 
     // PUT /api/bookings/:id
     updateBooking: builder.mutation<
       Booking,
-      { id: string; data: Partial<Booking> }
+      { data: Partial<Booking>; id: string }
     >({
-      query: ({ id, data }) => ({
-        url: `/bookings/${id}`,
-        method: "PUT",
-        body: data,
-      }),
-
       invalidatesTags: (result, error, { id }) => [
-        { type: CACHE_TAGS.BOOKING, id },
-        { type: CACHE_TAGS.BOOKING_DETAIL, id },
-        { type: CACHE_TAGS.BOOKING_LIST, id: "LIST" },
+        { id, type: CACHE_TAGS.BOOKING },
+        { id, type: CACHE_TAGS.BOOKING_DETAIL },
+        { id: "LIST", type: CACHE_TAGS.BOOKING_LIST },
       ],
+
+      query: ({ data, id }) => ({
+        body: data,
+        method: "PUT",
+        url: `/bookings/${id}`,
+      }),
     }),
   }),
 });
 
 // Auto-generated hooks
 export const {
-  useGetBookingsQuery,
-  useGetBookingByIdQuery,
   useCancelBookingMutation,
   useCreateBookingMutation,
-  useUpdateBookingMutation,
-  useLazyGetBookingsQuery,
+  useGetBookingByIdQuery,
+  useGetBookingsQuery,
   useLazyGetBookingByIdQuery,
+  useLazyGetBookingsQuery,
+  useUpdateBookingMutation,
 } = bookingApi;

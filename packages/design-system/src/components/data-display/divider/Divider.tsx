@@ -1,6 +1,6 @@
 import {
   Divider as MUIDivider,
-  DividerProps as MUIDividerProps,
+  type DividerProps as MUIDividerProps,
 } from "@mui/material";
 
 export type DividerProps = MUIDividerProps;

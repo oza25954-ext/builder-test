@@ -1,6 +1,6 @@
 import {
   Toolbar as MUIToolbar,
-  ToolbarProps as MUIToolbarProps,
+  type ToolbarProps as MUIToolbarProps,
 } from "@mui/material";
 
 export type ToolbarProps = MUIToolbarProps;

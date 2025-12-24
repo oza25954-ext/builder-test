@@ -1,6 +1,6 @@
 import {
   AccordionDetails as MUIAccordionDetails,
-  AccordionDetailsProps as MUIAccordionDetailsProps,
+  type AccordionDetailsProps as MUIAccordionDetailsProps,
 } from "@mui/material";
 
 export type AccordionDetailsProps = MUIAccordionDetailsProps;

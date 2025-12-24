@@ -1,79 +1,79 @@
 "use client";
 
-import React, { useState } from "react";
-import Image from "next/image";
-import { useTranslations } from "next-intl";
 import {
+  alpha,
   Box,
-  Typography,
   Menu,
   MenuItem,
   styled,
-  alpha,
+  Typography,
 } from "@pegasus/design-system";
-import { Locale, locales } from "@pegasus/i18n";
+import { type Locale, locales } from "@pegasus/i18n";
+import { useTranslations } from "next-intl";
+import Image from "next/image";
+import React, { useState } from "react";
 
 const LanguageButton = styled(Box)(({ theme }) => ({
-  display: "flex",
-  alignItems: "center",
-  gap: theme.spacing(1),
-  cursor: "pointer",
-  padding: theme.spacing(0, 3),
-  height: "100%",
-  borderRadius: 0,
-  transition: theme.transitions.create("background-color"),
   "&:hover": {
     backgroundColor: alpha(theme.palette.common.white, 0.1),
   },
+  alignItems: "center",
+  borderRadius: 0,
+  cursor: "pointer",
+  display: "flex",
+  gap: theme.spacing(1),
+  height: "100%",
+  padding: theme.spacing(0, 3),
+  transition: theme.transitions.create("background-color"),
 }));
 
 const ChevronIcon = styled("span")(({ theme }) => ({
-  width: 0,
-  height: 0,
   borderLeft: "5px solid transparent",
   borderRight: "5px solid transparent",
   borderTop: `5px solid ${theme.palette.common.white}`,
+  height: 0,
   transition: theme.transitions.create("transform"),
+  width: 0,
 }));
 
 const StyledMenu = styled(Menu)(({ theme }) => ({
   "& .MuiPaper-root": {
     borderRadius: 8,
+    boxShadow: "0px 5px 15px rgba(0,0,0,0.1), 0px 10px 30px rgba(0,0,0,0.05)",
     marginTop: theme.spacing(1),
     minWidth: 180,
-    boxShadow: "0px 5px 15px rgba(0,0,0,0.1), 0px 10px 30px rgba(0,0,0,0.05)",
   },
 }));
 
 const MenuTitle = styled(Typography)(({ theme }) => ({
-  padding: theme.spacing(1.5, 2),
-  fontWeight: 700,
-  fontSize: "0.9rem",
-  color: theme.palette.text.primary,
   borderBottom: `1px solid ${theme.palette.divider}`,
+  color: theme.palette.text.primary,
+  fontSize: "0.9rem",
+  fontWeight: 700,
+  padding: theme.spacing(1.5, 2),
 }));
 
 const StyledMenuItem = styled(MenuItem)(({ theme }) => ({
-  display: "flex",
-  justifyContent: "space-between",
-  alignItems: "center",
-  padding: theme.spacing(1.5, 2),
   "&:hover": {
     backgroundColor: alpha(theme.palette.primary.main, 0.04),
   },
+  alignItems: "center",
+  display: "flex",
+  justifyContent: "space-between",
+  padding: theme.spacing(1.5, 2),
 }));
 
 const FlagContainer = styled(Box)({
-  display: "flex",
-  alignItems: "center",
-  width: 24,
-  height: 18,
-  position: "relative",
-  overflow: "hidden",
-  borderRadius: 2,
   "& img": {
     objectFit: "cover",
   },
+  alignItems: "center",
+  borderRadius: 2,
+  display: "flex",
+  height: 18,
+  overflow: "hidden",
+  position: "relative",
+  width: 24,
 });
 
 import { useLocaleSync } from "../../hooks/useLocaleSync";
@@ -81,7 +81,7 @@ import { useLocaleSync } from "../../hooks/useLocaleSync";
 export const LanguageSelector = () => {
   const { currentLocale: locale, setLocale } = useLocaleSync();
   const t = useTranslations("common.header");
-  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const open = Boolean(anchorEl);
 
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
@@ -103,12 +103,12 @@ export const LanguageSelector = () => {
     <Box sx={{ height: "100%" }}>
       <LanguageButton onClick={handleClick}>
         <Typography
-          variant="body2"
           sx={{
-            fontWeight: 700,
             color: "common.white",
+            fontWeight: 700,
             textTransform: "uppercase",
           }}
+          variant="body2"
         >
           {locale}
         </Typography>
@@ -121,10 +121,10 @@ export const LanguageSelector = () => {
 
       <StyledMenu
         anchorEl={anchorEl}
-        open={open}
-        onClose={handleClose}
-        transformOrigin={{ horizontal: "right", vertical: "top" }}
         anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
+        onClose={handleClose}
+        open={open}
+        transformOrigin={{ horizontal: "right", vertical: "top" }}
       >
         <MenuTitle>{t("languageSelection")}</MenuTitle>
         {locales.map((loc) => (
@@ -134,17 +134,17 @@ export const LanguageSelector = () => {
             selected={loc === locale}
           >
             <Typography
-              variant="body2"
               sx={{
                 fontWeight: loc === locale ? 700 : 500,
                 textTransform: "uppercase",
               }}
+              variant="body2"
             >
               {loc}
             </Typography>
             {loc !== "ar" && (
               <FlagContainer>
-                <Image src={getFlagPath(loc)} alt={loc} fill sizes="24px" />
+                <Image alt={loc} fill sizes="24px" src={getFlagPath(loc)} />
               </FlagContainer>
             )}
           </StyledMenuItem>

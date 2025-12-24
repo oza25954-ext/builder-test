@@ -1,6 +1,6 @@
-import { Metadata } from "next";
+import { type Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Puanlarım | Pegasus BolBol",
   description: "BolBol puanlarınızı görüntüleyin ve yönetin.",
+  title: "Puanlarım | Pegasus BolBol",
 };

@@ -1,6 +1,6 @@
 import {
   MenuItem as MUIMenuItem,
-  MenuItemProps as MUIMenuItemProps,
+  type MenuItemProps as MUIMenuItemProps,
 } from "@mui/material";
 
 export type MenuItemProps = MUIMenuItemProps;

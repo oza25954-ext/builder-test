@@ -1,6 +1,6 @@
 import {
   FormLabel as MUIFormLabel,
-  FormLabelProps as MUIFormLabelProps,
+  type FormLabelProps as MUIFormLabelProps,
 } from "@mui/material";
 
 export type FormLabelProps = MUIFormLabelProps;

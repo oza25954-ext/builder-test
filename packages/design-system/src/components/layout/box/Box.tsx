@@ -1,4 +1,4 @@
-import { Box as MUIBox, BoxProps as MUIBoxProps } from "@mui/material";
+import { Box as MUIBox, type BoxProps as MUIBoxProps } from "@mui/material";
 
 export type BoxProps = MUIBoxProps;
 

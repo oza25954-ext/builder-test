@@ -1,31 +1,32 @@
 "use client";
 
-import { Controller, useFormContext } from "react-hook-form";
-import { RadioGroup, RadioGroupProps } from "../RadioGroup";
-import { FormLabel } from "../FormLabel";
 import { FormControl, FormHelperText } from "@mui/material";
+import { Controller, useFormContext } from "react-hook-form";
 
-export type FormRadioGroupProps = RadioGroupProps & {
-  name: string;
-  label?: string;
+import { FormLabel } from "../FormLabel";
+import { RadioGroup, type RadioGroupProps } from "../RadioGroup";
+
+export type FormRadioGroupProps = {
   helperText?: string;
-};
+  label?: string;
+  name: string;
+} & RadioGroupProps;
 
 export const FormRadioGroup = ({
-  name,
-  label,
-  helperText,
   children,
+  helperText,
+  label,
+  name,
   ...other
 }: FormRadioGroupProps) => {
   const { control } = useFormContext();
 
   return (
     <Controller
-      name={name}
       control={control}
+      name={name}
       render={({ field, fieldState: { error } }) => (
-        <FormControl error={!!error} component="fieldset" variant="standard">
+        <FormControl component="fieldset" error={!!error} variant="standard">
           {label && <FormLabel component="legend">{label}</FormLabel>}
           <RadioGroup {...field} {...other}>
             {children}
