@@ -47,7 +47,7 @@ Bu proje, tüm AI kodlama araçlarıyla çalışmak için optimize edilmiştir. 
 - **Material-UI v7**
 - **TypeScript**
 - **Turborepo** (Monorepo)
-- **pnpm 10.26.1**
+- **pnpm 10.26.2**
 
 ## 📂 Proje Yapısı
 

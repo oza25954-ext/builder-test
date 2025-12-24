@@ -15,7 +15,7 @@ Next.js 16 ve Turborepo ile geliştirilmiş modern Pegasus Airlines web uygulama
 - **Material-UI v7**
 - **TypeScript**
 - **Turborepo** (Monorepo)
-- **pnpm 10.26.1**
+- **pnpm 10.26.2**
 
 ## 📂 Proje Yapısı
 
