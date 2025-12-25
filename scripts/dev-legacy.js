@@ -22,9 +22,9 @@ if (isWindows) {
     "⚠️  Ensure you are using Node 12 for the legacy app if required.",
   );
 
-  // On Windows, simply run yarn dev
-  command = "yarn";
-  args = ["dev"];
+  // On Windows, use npm instead of yarn
+  command = "npm";
+  args = ["run", "dev"];
   useShell = true;
 } else {
   // macOS/Linux: Attempt to use nvm to run with Node 12
@@ -33,7 +33,7 @@ if (isWindows) {
   command = "/bin/bash";
   args = [
     "-c",
-    'export NVM_DIR="$HOME/.nvm" && [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" && nvm exec 12 yarn dev',
+    'export NVM_DIR="$HOME/.nvm" && [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" && nvm exec 12 npm run dev',
   ];
   useShell = false;
 }
