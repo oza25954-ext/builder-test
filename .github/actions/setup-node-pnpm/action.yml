@@ -20,39 +20,17 @@ runs:
         version: ${{ inputs.pnpm-version }}
 
     - name: Setup Node.js
+      id: setup-node
       uses: actions/setup-node@v4
       with:
         node-version: ${{ inputs.node-version }}
-        cache: pnpm
+        cache: "pnpm"
 
-    - name: Determine pnpm store path
-      id: pnpm-store
+    - name: Check Cache Status
       shell: bash
-      run: echo "PNPM_STORE_PATH=$(pnpm store path --silent)" >> "$GITHUB_ENV"
-
-    - name: Restore pnpm cache
-      id: pnpm-cache
-      uses: actions/cache@v4
-      with:
-        path: |
-          ${{ env.PNPM_STORE_PATH }}
-          node_modules
-          apps/*/node_modules
-          packages/*/node_modules
-        key: pnpm-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
-        restore-keys: pnpm-${{ runner.os }}-
+      if: steps.setup-node.outputs.cache-hit == 'true'
+      run: echo "✅ pnpm cache restored successfully!"
 
     - name: Install dependencies
       shell: bash
       run: pnpm install --frozen-lockfile --prefer-offline
-
-    - name: Save pnpm cache
-      if: steps.pnpm-cache.outputs.cache-hit != 'true'
-      uses: actions/cache@v4
-      with:
-        path: |
-          ${{ env.PNPM_STORE_PATH }}
-          node_modules
-          apps/*/node_modules
-          packages/*/node_modules
-        key: pnpm-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
