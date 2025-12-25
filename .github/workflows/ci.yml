@@ -14,7 +14,7 @@ env:
 jobs:
   ci:
     name: CI Pipeline
-    runs-on: [ubuntu-latest]
+    runs-on: [self-hosted, github-prod-02]
     steps:
       - name: Cleanup workspace (prevent permission issues)
         run: |
