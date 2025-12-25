@@ -16,9 +16,11 @@ jobs:
     name: CI Pipeline
     runs-on: [self-hosted, Linux, X64]
     steps:
-      - name: 🗑️ Cleanup Workspace
+      - name: 🗑️ Cleanup workspace (prevent permission issues)
         run: |
-          rm -rf ${{ github.workspace }}/* ${{ github.workspace }}/.* 2>/dev/null || true
+          echo "Cleaning workspace directory"
+          rm -rf ${{ github.workspace }}/* || true
+          rm -rf ${{ github.workspace }}/.* 2>/dev/null || true
           echo "Workspace cleaned"
 
       - name: 📥 Checkout Repository
