@@ -194,6 +194,7 @@ export const config = [
       "package-lock.json",
       "pnpm-lock.yaml",
       "pnpm-workspace.yaml",
+      "scripts/install-caddy.js",
     ],
   },
   {

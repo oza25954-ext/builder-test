@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* eslint-disable no-console */
 
 import { execSync } from "child_process";
 import os from "os";
@@ -8,6 +9,12 @@ const platform = os.platform();
 const run = (cmd) => {
   execSync(cmd, { stdio: "inherit" });
 };
+
+// Skip in CI environment (GitHub Actions, etc.)
+if (process.env.CI) {
+  console.log("⏭️  Skipping Caddy installation in CI environment");
+  process.exit(0);
+}
 
 try {
   // Check if caddy already exists

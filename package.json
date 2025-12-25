@@ -63,6 +63,7 @@
     "ncu:check": "ncu --workspaces --root",
     "ncu:interactive": "ncu --workspaces --root --interactive",
     "ncu:update": "ncu --workspaces --root --upgrade",
+    "postinstall": "pnpm caddy:install",
     "prepare": "husky",
     "storybook": "turbo run storybook",
     "test": "turbo run test -- --passWithNoTests",
