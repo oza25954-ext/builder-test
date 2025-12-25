@@ -14,12 +14,11 @@ env:
 jobs:
   ci:
     name: CI Pipeline
-    runs-on: [self-hosted, Linux, X64]
+    runs-on: [ubuntu-latest]
     steps:
-      - name: 🗑️ Cleanup workspace (prevent permission issues)
+      - name: Cleanup workspace (prevent permission issues)
         run: |
-          echo "Reclaiming ownership and cleaning workspace"
-          sudo chown -R $USER:$USER ${{ github.workspace }} || true
+          echo "Cleaning workspace directory"
           rm -rf ${{ github.workspace }}/* || true
           rm -rf ${{ github.workspace }}/.* 2>/dev/null || true
           echo "Workspace cleaned"
