@@ -1,5 +1,5 @@
 /* eslint-disable no-console */
-import { spawn } from "child_process";
+import { execSync, spawn } from "child_process";
 import os from "os";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -17,6 +17,32 @@ let args;
 let useShell;
 
 if (isWindows) {
+  // Check for nvm-windows
+  try {
+    execSync("nvm version", { stdio: "ignore" });
+  } catch {
+    console.log(
+      "⚠️ nvm-windows not found. Attempting to install via Winget...",
+    );
+    try {
+      execSync(
+        "winget install CoreyButler.NVMforWindows --accept-source-agreements --accept-package-agreements",
+        {
+          stdio: "inherit",
+        },
+      );
+      console.log(
+        "✅ nvm-windows installed successfully.\n⚠️ Please RESTART your terminal/IDE to update your PATH, then run this command again.",
+      );
+      process.exit(0);
+    } catch {
+      console.error(
+        "❌ Failed to install nvm-windows automatically. Please install it manually: https://github.com/coreybutler/nvm-windows/releases",
+      );
+      process.exit(1);
+    }
+  }
+
   console.log("ℹ️  Running on Windows. Using current active Node.js version.");
   console.log(
     "⚠️  Ensure you are using Node 12 for the legacy app if required.",
@@ -33,7 +59,7 @@ if (isWindows) {
   command = "/bin/bash";
   args = [
     "-c",
-    'export NVM_DIR="$HOME/.nvm" && [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" && nvm exec 12 npm run dev',
+    `export NVM_DIR="$HOME/.nvm" && [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" && cd "${legacyDir}" && nvm exec 12 npm run dev`,
   ];
   useShell = false;
 }
