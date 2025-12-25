@@ -48,9 +48,11 @@ if (isWindows) {
     "⚠️  Ensure you are using Node 12 for the legacy app if required.",
   );
 
-  // On Windows, use npm instead of yarn
-  command = "npm";
-  args = ["run", "dev"];
+  // On Windows, use npm instead of yarn.
+  // We explicitly change directory to ensure we are in the correct folder,
+  // preventing accidental execution of the root 'dev' script (turbo).
+  command = "cmd";
+  args = ["/c", `cd /d "${legacyDir}" && npm run dev`];
   useShell = true;
 } else {
   // macOS/Linux: Attempt to use nvm to run with Node 12
