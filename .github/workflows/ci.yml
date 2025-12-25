@@ -1,62 +1,64 @@
 name: CI
+
 on:
-workflow_dispatch:
+  workflow_dispatch:
+
 concurrency:
-group: ${{ github.workflow }}-${{ github.ref }}
-cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
-PNPM_VERSION: 10.26.2
-NODE_VERSION: 22
+  PNPM_VERSION: 10.26.2
+  NODE_VERSION: 22
+
 jobs:
-ci:
-  name: CI Pipeline
-  runs-on: [self-hosted, Linux, X64]
-  steps:
-    - name: Cleanup workspace (prevent permission issues)
-      run: |
-        echo "Cleaning workspace directory"
-        rm -rf ${{ github.workspace }}/* || true
-        rm -rf ${{ github.workspace }}/.* 2>/dev/null || true
-        echo "Workspace cleaned"
-    - name: Checkout repository
-      uses: actions/checkout@v4
-      with:
-        clean: true
-        fetch-depth: 0
-    - name: Setup Node.js and pnpm
-      uses: ./.github/actions/setup-node-pnpm
-      with:
-        pnpm-version: ${{ env.PNPM_VERSION }}
-        node-version: ${{ env.NODE_VERSION }}
-    - name: Cache pnpm store
-      id: cache-pnpm
-      uses: actions/cache@v3
-      with:
-        path: ~/.local/share/pnpm/store
-        key: ${{ runner.os }}-pnpm-${{ env.PNPM_VERSION }}-${{ hashFiles('**/pnpm-lock.yaml') }}
-        restore-keys: |
-          ${{ runner.os }}-pnpm-${{ env.PNPM_VERSION }}-
-    - name: Cache Status
-      run: |
-        if [[ "${{ steps.cache-pnpm.outputs.cache-hit }}" == "true" ]]; then
-          echo "Cache HIT - pnpm store restored from cache"
-        else
-          echo "Cache MISS - pnpm will download packages"
-          echo "Next build will be cached and faster"
-        fi
-    - name: Run security audit
-      run: pnpm audit
-    - name: Run lint
-      run: pnpm lint
-    - name: Run type check
-      run: pnpm check-types
-    - name: Run tests
-      run: pnpm test
-    - name: Build project
-      run: pnpm build
-    - name: Upload build artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: web-build
-        path: apps/web/.next
-        retention-days: 1
+  ci:
+    name: CI Pipeline
+    runs-on: [self-hosted, Linux, X64]
+    steps:
+      - name: Cleanup workspace (prevent permission issues)
+        run: |
+          echo "Cleaning workspace directory"
+          rm -rf ${{ github.workspace }}/* || true
+          rm -rf ${{ github.workspace }}/.* 2>/dev/null || true
+          echo "Workspace cleaned"
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js and pnpm
+        uses: ./.github/actions/setup-node-pnpm
+        with:
+          pnpm-version: ${{ env.PNPM_VERSION }}
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Run security audit
+        run: pnpm audit
+
+      - name: Run dependency lint
+        run: pnpm lint:deps
+
+      - name: Run lint
+        run: pnpm lint
+
+      - name: Run type check
+        run: pnpm check-types
+
+      - name: Run tests
+        run: pnpm test
+
+      - name: Run format check
+        run: pnpm format:check
+
+      - name: Build project (Web)
+        run: pnpm build
+
+      - name: Build project (Storybook)
+        run: pnpm build:storybook
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-build
+          path: apps/web/.next
+          retention-days: 1
