@@ -25,14 +25,14 @@
   "files": [
     "*.js"
   ],
-  "scripts": {
-    "clean": "rm -rf .turbo node_modules",
-    "lint": "eslint . --max-warnings 0"
-  },
   "peerDependencies": {
     "eslint": "^9.39.2",
     "typescript": "^5.9.3"
   },
   "private": true,
+  "scripts": {
+    "clean": "rm -rf .turbo node_modules",
+    "lint": "eslint . --max-warnings 0"
+  },
   "type": "module"
 }

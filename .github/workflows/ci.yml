@@ -28,6 +28,9 @@ jobs:
       - name: Run security audit
         run: pnpm audit
 
+      - name: Run dependency lint
+        run: pnpm lint:deps
+
       - name: Run lint
         run: pnpm lint
 
@@ -37,8 +40,14 @@ jobs:
       - name: Run tests
         run: pnpm test
 
-      - name: Build project
+      - name: Run format check
+        run: pnpm format:check
+
+      - name: Build project (Web)
         run: pnpm build
+
+      - name: Build project (Storybook)
+        run: pnpm build:storybook
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4

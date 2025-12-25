@@ -39,6 +39,10 @@
     ],
     "*.{json,md}": [
       "prettier --write"
+    ],
+    "package.json": [
+      "bash -c 'pnpm syncpack format'",
+      "bash -c 'pnpm syncpack lint'"
     ]
   },
   "packageManager": "pnpm@10.26.2",
@@ -57,12 +61,15 @@
     "docker": "docker-compose -f docker/next/docker-compose.yml up --build",
     "docker:hybrid": "docker-compose -f docker/hybrid/docker-compose.yml up --build",
     "docker:legacy": "docker-compose -f docker/legacy/docker-compose.yml up --build",
+    "fix:deps": "syncpack format && syncpack fix-mismatches",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "init:legacy": "node ./scripts/init-legacy.js",
     "install:caddy": "node ./scripts/install-caddy.js",
     "install:gateway": "pnpm install:caddy && pnpm init:legacy && pnpm install:legacy",
     "install:legacy": "node ./scripts/install-legacy.js",
-    "init:legacy": "node ./scripts/init-legacy.js",
     "lint": "turbo run lint",
+    "lint:deps": "syncpack lint",
     "ncu:check": "ncu --workspaces --root",
     "ncu:interactive": "ncu --workspaces --root --interactive",
     "ncu:update": "ncu --workspaces --root --upgrade",

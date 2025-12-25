@@ -5,9 +5,9 @@
   "files": [
     "*.json"
   ],
+  "private": true,
   "scripts": {
     "clean": "rm -rf .turbo node_modules",
     "lint": "echo 'No linting needed for typescript-config'"
-  },
-  "private": true
+  }
 }
