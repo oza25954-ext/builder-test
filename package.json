@@ -35,7 +35,9 @@
   "lint-staged": {
     "*.{js,ts,jsx,tsx}": [
       "eslint --fix --max-warnings=0 --no-ignore",
-      "prettier --write"
+      "prettier --write",
+      "vitest related --run",
+      "bash -c 'pnpm check-types'"
     ],
     "*.{json,md}": [
       "prettier --write"
@@ -75,8 +77,8 @@
     "ncu:update": "ncu --workspaces --root --upgrade",
     "prepare": "husky",
     "test": "turbo run test -- --passWithNoTests",
-    "test:coverage": "turbo run test -- --coverage",
-    "test:ui": "turbo run test -- --ui",
-    "test:watch": "turbo run test -- --watch"
+    "test:coverage": "turbo run test -- --coverage --passWithNoTests",
+    "test:ui": "turbo run test:ui -- --passWithNoTests",
+    "test:watch": "turbo run test:watch -- --passWithNoTests"
   }
 }
