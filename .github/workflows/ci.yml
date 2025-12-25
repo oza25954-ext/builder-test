@@ -18,7 +18,8 @@ jobs:
     steps:
       - name: 🗑️ Cleanup workspace (prevent permission issues)
         run: |
-          echo "Cleaning workspace directory"
+          echo "Reclaiming ownership and cleaning workspace"
+          sudo chown -R $USER:$USER ${{ github.workspace }} || true
           rm -rf ${{ github.workspace }}/* || true
           rm -rf ${{ github.workspace }}/.* 2>/dev/null || true
           echo "Workspace cleaned"
