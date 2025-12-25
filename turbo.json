@@ -22,7 +22,7 @@
       "inputs": [
         "$TURBO_DEFAULT$",
         ".storybook/**",
-        "src/**/*.stories.@(js|jsx|mjs|ts|tsx)"
+        "src/**/*.stories.{js,jsx,mjs,ts,tsx}"
       ],
       "outputs": ["storybook-static/**"]
     },
