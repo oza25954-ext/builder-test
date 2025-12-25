@@ -52,7 +52,7 @@
     "clean": "turbo run clean && rm -rf node_modules .turbo",
     "dev": "turbo run dev",
     "dev:gateway": "concurrently -k -n LEGACY,NEXT,CADDY -c blue,green,magenta \"pnpm dev:legacy\" \"pnpm dev:next\" \"pnpm caddy:run\"",
-    "dev:legacy": "export NVM_DIR=\"$HOME/.nvm\" && [ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && cd ./legacy-web && nvm exec 12 yarn dev",
+    "dev:legacy": "node ./scripts/dev-legacy.js",
     "dev:next": "turbo run dev --filter=@pegasus/web",
     "dev:storybook": "turbo run dev --filter=@pegasus/storybook",
     "docker": "docker-compose -f docker/next/docker-compose.yml up --build",
