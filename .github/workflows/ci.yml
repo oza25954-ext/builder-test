@@ -16,7 +16,6 @@ jobs:
     name: CI Pipeline
     runs-on: [self-hosted, Linux, X64]
     steps:
-    steps:
       - name: 🗑️ Cleanup Workspace
         run: |
           rm -rf ${{ github.workspace }}/* ${{ github.workspace }}/.* 2>/dev/null || true
