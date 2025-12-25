@@ -1,25 +1,25 @@
 {
-    "common": {
-        "footer": {
-            "cookies": "Cookie Preferences",
-            "generalRules": "General Rules",
-            "privacy": "Privacy",
-            "compatibility": "Compliance",
-            "contactUs": "Contact Us",
-            "copyright": "Pegasus Airlines. All Rights Reserved © 2005 - 2023",
-            "iataMember": "Pegasus is a member of IATA."
-        },
-        "header": {
-            "languageSelection": "Language Selection"
-        }
+  "common": {
+    "footer": {
+      "cookies": "Cookie Preferences",
+      "generalRules": "General Rules",
+      "privacy": "Privacy",
+      "compatibility": "Compliance",
+      "contactUs": "Contact Us",
+      "copyright": "Pegasus Airlines. All Rights Reserved © 2005 - 2023",
+      "iataMember": "Pegasus is a member of IATA."
     },
-    "profile": {
-        "points": {
-            "title": "My BolBol Points",
-            "description": "Manage your points and earn new rewards.",
-            "totalPoints": "Total Points",
-            "recentTransactions": "Recent Transactions",
-            "noTransactions": "No transactions found yet."
-        }
+    "header": {
+      "languageSelection": "Language Selection"
     }
+  },
+  "profile": {
+    "points": {
+      "title": "My BolBol Points",
+      "description": "Manage your points and earn new rewards.",
+      "totalPoints": "Total Points",
+      "recentTransactions": "Recent Transactions",
+      "noTransactions": "No transactions found yet."
+    }
+  }
 }

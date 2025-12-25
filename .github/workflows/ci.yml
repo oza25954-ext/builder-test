@@ -35,6 +35,24 @@ jobs:
           pnpm-version: ${{ env.PNPM_VERSION }}
           node-version: ${{ env.NODE_VERSION }}
 
+      - name: Cache pnpm store
+        id: cache-pnpm
+        uses: actions/cache@v3
+        with:
+          path: ~/.local/share/pnpm/store
+          key: ${{ runner.os }}-pnpm-${{ env.PNPM_VERSION }}-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-${{ env.PNPM_VERSION }}-
+
+      - name: Cache Status
+        run: |
+          if [[ "${{ steps.cache-pnpm.outputs.cache-hit }}" == "true" ]]; then
+            echo "Cache HIT - pnpm store restored from cache"
+          else
+            echo "Cache MISS - pnpm will download packages"
+            echo "Next build will be cached and faster"
+          fi
+
       - name: Run security audit
         run: pnpm audit
 

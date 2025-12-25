@@ -230,7 +230,7 @@ const AUTH_CONFIG = {
 // Legacy React auth setup
 const setAuthCookie = (token: string) => {
   document.cookie = `${AUTH_CONFIG.cookieName}=${token}; ${Object.entries(
-    AUTH_CONFIG.cookieOptions
+    AUTH_CONFIG.cookieOptions,
   )
     .map(([key, value]) => `${key}=${value}`)
     .join("; ")}`;
@@ -272,7 +272,7 @@ class SessionManager {
     window.dispatchEvent(
       new CustomEvent("sessionSync", {
         detail: userData,
-      })
+      }),
     );
 
     // Update server-side session if needed
@@ -373,7 +373,7 @@ class BookingContextManager {
     new CrossAppDataStore().setData(
       BookingContextManager.CONTEXT_KEY,
       updated,
-      1800000 // 30 minutes
+      1800000, // 30 minutes
     );
   }
 
@@ -500,7 +500,7 @@ class QueryParameterManager {
   // Preserve parameters across app navigation
   preserveParameters(
     url: string,
-    additionalParams?: Record<string, string>
+    additionalParams?: Record<string, string>,
   ): string {
     const currentUrl = new URL(window.location.href);
     const targetUrl = new URL(url, window.location.origin);
@@ -1126,7 +1126,7 @@ class NavigationPerformanceMonitor {
   private static monitorPageLoad() {
     window.addEventListener("load", () => {
       const navigation = performance.getEntriesByType(
-        "navigation"
+        "navigation",
       )[0] as PerformanceNavigationTiming;
 
       const metrics = {
@@ -1142,7 +1142,7 @@ class NavigationPerformanceMonitor {
 
       NavigationAnalytics.trackNavigationPerformance(
         window.location.href,
-        metrics.loadComplete
+        metrics.loadComplete,
       );
     });
   }
@@ -1167,7 +1167,7 @@ class NavigationPerformanceMonitor {
       const navigationTime = performance.now() - navigationStart;
       NavigationAnalytics.trackNavigationPerformance(
         window.location.href,
-        navigationTime
+        navigationTime,
       );
     });
   }

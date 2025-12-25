@@ -66,7 +66,7 @@ describe("Button", () => {
   it("renders button with text", () => {
     render(<Button>Click me</Button>);
     expect(
-      screen.getByRole("button", { name: /click me/i })
+      screen.getByRole("button", { name: /click me/i }),
     ).toBeInTheDocument();
   });
 

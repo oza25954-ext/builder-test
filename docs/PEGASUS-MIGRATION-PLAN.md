@@ -226,7 +226,7 @@ axios.interceptors.response.use(
       return axios.request(error.config);
     }
     return Promise.reject(error);
-  }
+  },
 );
 ```
 

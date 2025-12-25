@@ -173,7 +173,7 @@ const ProfileScreen = dynamic(
     import("@pegasus/domain-profile").then((mod) => ({
       default: mod.ProfileScreen,
     })),
-  { ssr: false }
+  { ssr: false },
 );
 ```
 

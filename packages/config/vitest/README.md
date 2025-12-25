@@ -18,7 +18,7 @@ export default mergeConfig(
   baseConfig,
   defineConfig({
     // Your custom config
-  })
+  }),
 );
 ```
 
@@ -36,7 +36,7 @@ export default mergeConfig(
   reactConfig,
   defineConfig({
     // Your custom config
-  })
+  }),
 );
 ```
 
@@ -54,7 +54,7 @@ export default mergeConfig(
   nextjsConfig,
   defineConfig({
     // Your custom config
-  })
+  }),
 );
 ```
 

@@ -561,7 +561,7 @@ export default function ProfilePage() {
 
 ---
 
-*Note: This is a condensed version. For complete implementation details including Payment Domain, Search Domain, Code Migration Strategies, Testing Strategy, Rollback Plans, and Resource Allocation, please refer to the full document.*
+_Note: This is a condensed version. For complete implementation details including Payment Domain, Search Domain, Code Migration Strategies, Testing Strategy, Rollback Plans, and Resource Allocation, please refer to the full document._
 
 ---
 

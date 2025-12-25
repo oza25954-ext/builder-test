@@ -65,7 +65,7 @@ docker-compose up -d
 ## Health Checks
 
 Tüm servisler health check ile izlenir:
+
 - Legacy: `http://localhost:3000`
 - Next: `http://localhost:4000`
 - Nginx: `http://localhost/health`
-
