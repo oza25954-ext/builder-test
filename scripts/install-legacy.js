@@ -58,9 +58,12 @@ try {
   let installCommand;
 
   if (isWindows) {
-    // Best effort for Windows: try to switch use nvm use.
-    // Note: nvm-windows usually requires admin and changes global state.
-    installCommand = "nvm use 12 && npm install";
+    // Best effort for Windows:
+    // 1. Try to switch to Node 12.
+    // 2. If missing, install Node 12 then switch.
+    // 3. Finally run npm install.
+    installCommand =
+      "(nvm use 12 || (nvm install 12 && nvm use 12)) && npm install";
   } else {
     // macOS/Linux: use nvm exec to run in ephemeral environment
     // We explicitly cd into legacyDir inside the shell command to ensure correct context for nvm
