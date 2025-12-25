@@ -5,7 +5,6 @@ import { execSync } from "child_process";
 import os from "os";
 
 const platform = os.platform();
-const arch = os.arch();
 
 const run = (cmd) => {
   execSync(cmd, { stdio: "inherit" });
@@ -30,29 +29,27 @@ if (platform === "darwin") {
   console.log("🍎 Installing Caddy via Homebrew (macOS)");
   run("brew install caddy");
 } else if (platform === "win32") {
-  // Map Node.js arch to Caddy arch
-  let caddyArch = "amd64"; // Default to amd64 (x64)
-  if (arch === "arm64") {
-    caddyArch = "arm64";
-  } else if (arch === "arm") {
-    caddyArch = "arm";
-  }
-
-  console.log(
-    `🪟 Windows detected. Architecture: ${arch} (Caddy: ${caddyArch})`,
-  );
-  console.log(`⬇️ Downloading Caddy binary for Windows (${caddyArch})...`);
-
-  const downloadUrl = `https://caddyserver.com/api/download?os=windows&arch=${caddyArch}`;
-
+  console.log("🪟 Windows detected. Attempting to install Caddy via Winget...");
   try {
-    run(
-      `powershell -Command "Invoke-WebRequest -Uri '${downloadUrl}' -OutFile 'caddy.exe'"`,
+    // Check if caddy is already in path (extra check)
+    try {
+      execSync("caddy version", { stdio: "ignore" });
+      console.log("✅ Caddy is already installed and in PATH.");
+    } catch {
+      // Install via Winget
+      console.log("📦 Installing Caddy using Winget...");
+      run(
+        "winget install CaddyServer.Caddy --accept-source-agreements --accept-package-agreements",
+      );
+      console.log(
+        "✅ Caddy installed successfully via Winget.\n⚠️  You may need to RESTART your terminal for the 'caddy' command to be recognized.",
+      );
+    }
+  } catch (error) {
+    console.error(
+      "❌ Failed to install Caddy via Winget. Please install it manually: https://caddyserver.com/download",
     );
-    console.log("✅ Caddy downloaded successfully to 'caddy.exe'");
-    console.log("ℹ️  To use it, run it as .\\caddy.exe or add it to your PATH");
-  } catch {
-    console.error("❌ Failed to download Caddy manually.");
+    console.error("Error details:", error.message);
     process.exit(1);
   }
 } else {
