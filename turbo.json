@@ -30,13 +30,17 @@
       "env": ["NODE_ENV"],
       "outputs": ["coverage/**"]
     },
+    "test:coverage": {
+      "env": ["NODE_ENV"],
+      "outputs": ["coverage/**"]
+    },
     "test:watch": {
       "cache": false,
       "persistent": true
     },
-    "test:coverage": {
-      "env": ["NODE_ENV"],
-      "outputs": ["coverage/**"]
+    "test:ui": {
+      "cache": false,
+      "persistent": true
     }
   }
 }
