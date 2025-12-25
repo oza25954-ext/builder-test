@@ -58,7 +58,7 @@ pnpm dev:gateway
 Focus only on the Next.js application without the legacy overhead.
 
 ```bash
-pnpm dev:next
+pnpm dev:web
 ```
 
 - **Url**: http://localhost:3000
