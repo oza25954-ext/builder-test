@@ -66,6 +66,7 @@
     "postinstall": "pnpm caddy:install",
     "prepare": "husky",
     "storybook": "turbo run storybook",
+    "submodules:init": "git submodule update --init --recursive",
     "test": "turbo run test -- --passWithNoTests",
     "test:coverage": "turbo run test -- --coverage",
     "test:ui": "turbo run test -- --ui",
