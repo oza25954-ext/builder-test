@@ -24,12 +24,12 @@ runs:
       uses: actions/setup-node@v4
       with:
         node-version: ${{ inputs.node-version }}
-        cache: "pnpm"
+        # cache: 'pnpm' # Disable cache for self-hosted runners to use local store
 
-    - name: Check Cache Status
-      shell: bash
-      if: steps.setup-node.outputs.cache-hit == 'true'
-      run: echo "✅ pnpm cache restored successfully!"
+    # - name: Check Cache Status
+    #   shell: bash
+    #   if: steps.setup-node.outputs.cache-hit == 'true'
+    #   run: echo "✅ pnpm cache restored successfully!"
 
     - name: Install dependencies
       shell: bash

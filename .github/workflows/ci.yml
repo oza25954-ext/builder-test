@@ -35,21 +35,29 @@ jobs:
           pnpm-version: ${{ env.PNPM_VERSION }}
           node-version: ${{ env.NODE_VERSION }}
 
-      - name: 🔍 Static Analysis
-        run: |
-          pnpm audit
-          pnpm lint:deps
-          pnpm lint
-          pnpm check-types
-          pnpm format:check
+      - name: �️ Security Audit
+        run: pnpm audit
+
+      - name: 📦 Lint Dependencies
+        run: pnpm lint:deps
+
+      - name: 🎨 Lint Code
+        run: pnpm lint
+
+      - name: 📐 Type Check
+        run: pnpm check-types
+
+      - name: 📝 Format Check
+        run: pnpm format:check
 
       - name: 🧪 Run Tests
         run: pnpm test
 
-      - name: 🏗️ Build Projects
-        run: |
-          pnpm build
-          pnpm build:storybook
+      - name: 🏗️ Build Web App
+        run: pnpm build
+
+      - name: 📚 Build Storybook
+        run: pnpm build:storybook
 
       - name: 📤 Upload Build Artifact
         uses: actions/upload-artifact@v4
