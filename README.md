@@ -23,17 +23,32 @@ This repository hosts the modern frontend architecture designed to progressively
 ## 🛠️ Prerequisites
 
 - **Node.js**: v22.0.0 or higher
-- **pnpm**: v10.0.0 or higher
+- **Corepack**: Enabled for `pnpm` management
 - **Docker**: (Optional) For containerized development
 
 ---
 
 ## 🏁 Getting Started
 
-### 1. Installation
+### 1. Installation & Setup
+
+We use `pnpm` with **Corepack** for dependency management. Follow these steps to set up the project:
+
+> [!TIP]
+> **Why Corepack?**
+> Corepack ensures everyone on the team uses the exact same `pnpm` version specified in the `packageManager` field of `package.json`. It automatically manages the binary for you, eliminating "works on my machine" issues related to package manager versions.
 
 ```bash
-# Install dependencies using pnpm
+# 1. Use Node.js v22 or higher
+nvm use >22 version
+
+# 2. Enable Corepack
+corepack enable
+
+# 3. Prepare and activate pnpm
+corepack prepare pnpm@10.26.2 --activate
+
+# 4. Install dependencies
 pnpm install
 ```
 
@@ -68,7 +83,7 @@ pnpm dev:web
 Develop and showcase UI components in isolation.
 
 ```bash
-pnpm storybook
+pnpm dev:storybook
 ```
 
 - **Url**: http://localhost:6006
@@ -117,16 +132,70 @@ pegasus-web-next/
 
 ## 📜 Scripts
 
-| Command              | Description                                             |
-| :------------------- | :------------------------------------------------------ |
-| `pnpm dev:gateway`   | Start full hybrid environment (Gateway + Next + Legacy) |
-| `pnpm dev`           | Start all apps in parallel (via Turbo)                  |
-| `pnpm build`         | Build the application for production                    |
-| `pnpm test`          | Run unit and integration tests                          |
-| `pnpm lint`          | Run ESLint across all packages                          |
-| `pnpm check-types`   | Run TypeScript type checking                            |
-| `pnpm format`        | Format code with Prettier                               |
-| `pnpm docker:hybrid` | Run the hybrid environment in Docker containers         |
+### Development
+
+| Command              | Description                                            |
+| :------------------- | :----------------------------------------------------- |
+| `pnpm dev`           | Start all apps in parallel (via Turbo)                 |
+| `pnpm dev:web`       | Start Next.js web application                          |
+| `pnpm dev:gateway`   | Start full hybrid environment (Gateway + Web + Legacy) |
+| `pnpm dev:legacy`    | Start legacy application (node script)                 |
+| `pnpm dev:storybook` | Start Storybook development server                     |
+
+### Build & Production
+
+| Command                | Description                              |
+| :--------------------- | :--------------------------------------- |
+| `pnpm build`           | Build the web application for production |
+| `pnpm build:storybook` | Build Storybook for production           |
+| `pnpm clean`           | Wipe `node_modules` and build artifacts  |
+
+### Testing
+
+| Command              | Description                    |
+| :------------------- | :----------------------------- |
+| `pnpm test`          | Run unit and integration tests |
+| `pnpm test:watch`    | Run tests in watch mode        |
+| `pnpm test:ui`       | Run Vitest UI                  |
+| `pnpm test:coverage` | Generate test coverage reports |
+
+### Quality & Linting
+
+| Command             | Description                                |
+| :------------------ | :----------------------------------------- |
+| `pnpm lint`         | Run ESLint across all packages             |
+| `pnpm check-types`  | Run TypeScript type checking               |
+| `pnpm format`       | Format code with Prettier                  |
+| `pnpm format:check` | Check code formatting without writing      |
+| `pnpm lint:deps`    | Check for dependency mismatches (Syncpack) |
+| `pnpm fix:deps`     | Automatically fix dependency mismatches    |
+
+### Gateway & Legacy Setup
+
+| Command                | Description                                        |
+| :--------------------- | :------------------------------------------------- |
+| `pnpm install:gateway` | Full setup for hybrid development (Caddy + Legacy) |
+| `pnpm install:caddy`   | Install Caddy binary                               |
+| `pnpm init:legacy`     | Initialize legacy application setup                |
+| `pnpm install:legacy`  | Install legacy app dependencies                    |
+| `pnpm caddy:run`       | Start Caddy proxy server                           |
+
+### Docker
+
+| Command              | Description                           |
+| :------------------- | :------------------------------------ |
+| `pnpm docker`        | Run Next.js in Docker                 |
+| `pnpm docker:hybrid` | Run full hybrid environment in Docker |
+| `pnpm docker:legacy` | Run legacy application in Docker      |
+
+### Maintenance
+
+| Command                | Description                         |
+| :--------------------- | :---------------------------------- |
+| `pnpm ncu:check`       | Check for available package updates |
+| `pnpm ncu:interactive` | Interactively update packages       |
+| `pnpm ncu:update`      | Batch update all packages           |
+| `pnpm prepare`         | Setup Husky hooks                   |
 
 ---
 
