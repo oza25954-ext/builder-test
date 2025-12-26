@@ -185,6 +185,7 @@ export const config = [
       "storybook-static/**",
       "dist/**",
       "build/**",
+      "coverage/**",
       "*.config.js",
       "*.config.mjs",
       "eslint.config.mjs",

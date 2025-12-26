@@ -174,6 +174,7 @@ interface PointStatusProps {
   internationalLabel: string;
   noPointsText: string;
   title: string;
+  points?: number;
 }
 
 export const PointStatus = ({
@@ -184,6 +185,7 @@ export const PointStatus = ({
   internationalLabel,
   noPointsText,
   title,
+  points,
 }: PointStatusProps) => {
   const [activeTab, setActiveTab] = useState("domestic");
   const theme = useTheme();
@@ -208,7 +210,7 @@ export const PointStatus = ({
       <StatusRow>
         <PointsPill>
           <img alt="" height={56} src="/icons/coin-gold.svg" width={56} />
-          <PointsText>0.00</PointsText>
+          <PointsText>{points?.toLocaleString() ?? "0.00"}</PointsText>
         </PointsPill>
 
         <ToggleContainer>

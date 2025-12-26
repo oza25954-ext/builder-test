@@ -21,7 +21,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  description: "Cheap flight deals and booking",
+  description: "Pegasus Airlines Digital Transformation",
   title: "Pegasus Airlines (NEXT)",
 };
 

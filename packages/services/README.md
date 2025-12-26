@@ -17,22 +17,25 @@ Standalone RTK Query package providing:
 
 Inject endpoints into baseApi:
 
+````typescript
 ```typescript
-// packages/domains/booking/src/core/api/bookingApi.ts
+// packages/domains/profile/src/api/profileApi.ts
 import { baseApi, CACHE_TAGS } from "@pegasus/services";
-import type { Booking } from "../models/Booking";
+import type { ProfileOverall } from "../models/ProfileOverall";
 
-export const bookingApi = baseApi.injectEndpoints({
+export const profileApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    getBookings: builder.query<Booking[], void>({
-      query: () => "/bookings",
-      providesTags: [{ type: CACHE_TAGS.BOOKING_LIST, id: "LIST" }],
+    getProfileOverall: builder.query<ProfileOverall, void>({
+      query: () => "/profile/overall",
+      providesTags: [{ type: CACHE_TAGS.PROFILE, id: "OVERALL" }],
     }),
   }),
 });
 
-export const { useGetBookingsQuery } = bookingApi;
-```
+export const { useGetProfileOverallQuery } = profileApi;
+````
+
+````
 
 ### In App Layout
 
@@ -48,24 +51,22 @@ export default function RootLayout({ children }) {
     </StoreProvider>
   );
 }
-```
+````
 
 ### Using RTK Query Hooks
 
 ```typescript
-import { useGetBookingsQuery } from "@pegasus/domain-booking";
+import { useGetProfileOverallQuery } from "@pegasus/domain-profile";
 
 function MyComponent() {
-  const { data: bookings, isLoading, error } = useGetBookingsQuery();
+  const { data: profile, isLoading, error } = useGetProfileOverallQuery();
 
   if (isLoading) return <div>Loading...</div>;
   if (error) return <div>Error occurred</div>;
 
   return (
     <div>
-      {bookings?.map((booking) => (
-        <div key={booking.id}>{booking.id}</div>
-      ))}
+      {profile?.memberProfileResponse?.member?.name}
     </div>
   );
 }
@@ -78,15 +79,14 @@ function MyComponent() {
 Domains can use each other's queries:
 
 ```typescript
-// Booking domain using Profile data
-import { useGetProfileQuery } from "@pegasus/domain-profile";
-import { useGetBookingsQuery } from "../../core/api/bookingApi";
+// Feature domain using common User data
+import { useGetProfileOverallQuery } from "@pegasus/domain-profile";
+// import { useGetOtherQuery } from "../../core/api/otherApi";
 
-function BookingScreen() {
-  const { data: profile } = useGetProfileQuery();
-  const { data: bookings } = useGetBookingsQuery();
+function ProfileScreen() {
+  const { data: profile } = useGetProfileOverallQuery();
 
-  return <div>Hello {profile?.firstName}</div>;
+  return <div>Hello {profile?.memberProfileResponse?.member?.name}</div>;
 }
 ```
 
@@ -95,11 +95,10 @@ function BookingScreen() {
 Mutations can invalidate other domain caches:
 
 ```typescript
-createBooking: builder.mutation({
-  query: (booking) => ({ url: "/bookings", method: "POST", body: booking }),
+updateProfile: builder.mutation({
+  query: (profile) => ({ url: "/profile", method: "PUT", body: profile }),
   invalidatesTags: [
-    { type: CACHE_TAGS.BOOKING_LIST },
-    { type: CACHE_TAGS.PROFILE },  // Invalidate profile cache!
+    { type: CACHE_TAGS.PROFILE },
   ],
 }),
 ```
@@ -120,8 +119,7 @@ createBooking: builder.mutation({
 
 All available tags defined in `src/api/tags.ts`:
 
-- BOOKING, BOOKING_LIST, BOOKING_DETAIL
-- PROFILE, PROFILE_SETTINGS
+- PROFILE
 - USER, FLIGHT, PASSENGER (for future domains)
 
 ## Authentication
@@ -146,7 +144,7 @@ Language preference is read from localStorage:
 2. **Cache tags** - Use CACHE_TAGS constants, not hardcoded strings
 3. **Optimistic updates** - Use onQueryStarted for better UX
 4. **Cross-domain invalidation** - Invalidate related domain tags
-5. **Use RTK Query hooks** - Use hooks directly from domain packages (e.g., `useGetBookingsQuery`)
+5. **Use RTK Query hooks** - Use hooks directly from domain packages (e.g., `useGetProfileOverallQuery`)
 
 ## Redux DevTools
 

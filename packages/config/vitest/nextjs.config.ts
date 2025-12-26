@@ -14,9 +14,12 @@ const __dirname = path.dirname(__filename);
 export default defineConfig({
   plugins: [react()],
   resolve: {
-    alias: {
-      "@": path.resolve(process.cwd(), "./"),
-    },
+    alias: [
+      {
+        find: /^@\//,
+        replacement: `${path.resolve(process.cwd(), "./")}/`,
+      },
+    ],
     extensions: [".ts", ".tsx", ".js", ".jsx", ".json"],
   },
   test: {

@@ -1,6 +1,5 @@
 "use client";
 
-import { type Reducer } from "@reduxjs/toolkit";
 import { setupListeners } from "@reduxjs/toolkit/query";
 import React, { useEffect, useState } from "react";
 import { Provider } from "react-redux";
@@ -9,14 +8,10 @@ import { createAppStore } from "./store";
 
 interface ReduxStoreProviderProps {
   children: React.ReactNode;
-  domainReducers?: Record<string, Reducer>;
 }
 
-export const ReduxStoreProvider = ({
-  children,
-  domainReducers = {},
-}: ReduxStoreProviderProps) => {
-  const [store] = useState(() => createAppStore(domainReducers));
+export const ReduxStoreProvider = ({ children }: ReduxStoreProviderProps) => {
+  const [store] = useState(() => createAppStore());
 
   useEffect(() => {
     // RTK Query listeners

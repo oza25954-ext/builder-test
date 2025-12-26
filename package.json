@@ -36,7 +36,7 @@
     "*.{js,ts,jsx,tsx}": [
       "eslint --fix --max-warnings=0 --no-ignore",
       "prettier --write",
-      "vitest related --run",
+      "bash -c 'cd \"$(git rev-parse --show-toplevel)\" && pnpm exec vitest related --run'",
       "bash -c 'pnpm check-types'"
     ],
     "*.{json,md}": [

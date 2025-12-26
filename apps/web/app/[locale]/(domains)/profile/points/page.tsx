@@ -2,8 +2,19 @@
 
 import { useTranslations } from "next-intl";
 
-import { Box, Card, styled, Typography } from "@pegasus/design-system";
-import { PointStatus } from "@pegasus/domain-profile";
+import {
+  Box,
+  Card,
+  styled,
+  Typography,
+  useTheme,
+} from "@pegasus/design-system";
+import {
+  PointStatus,
+  selectCachedPoints,
+  useGetProfileOverallQuery,
+} from "@pegasus/domain-profile";
+import { useAppSelector } from "@pegasus/store";
 
 const TransactionItem = styled(Box)(({ theme }) => ({
   "&:last-child": {
@@ -19,6 +30,13 @@ const TransactionItem = styled(Box)(({ theme }) => ({
 const PointsPage = () => {
   const t = useTranslations("profile.points");
   const ts = useTranslations("profile.points.status");
+  const theme = useTheme();
+
+  // 1. Fetch data via RTK Query
+  const { data: overall } = useGetProfileOverallQuery();
+
+  // 2. Access the same data via a selector (synced through extraReducers in profileSlice)
+  const cachedPoints = useAppSelector(selectCachedPoints);
 
   // Mock data for demonstration
   const transactions = [
@@ -69,7 +87,7 @@ const PointsPage = () => {
     },
     {
       icon: "/icons/benefit-seat.svg",
-      id: 5,
+      id: 22,
       label: ts("benefits.seat"),
       points: ts("pointsPerItem", { points: "6400" }),
     },
@@ -90,8 +108,30 @@ const PointsPage = () => {
         domesticLabel={ts("domestic")}
         internationalLabel={ts("international")}
         noPointsText={ts("noPoints")}
+        points={overall?.memberCardDetailResponse?.totalPoints}
         title={ts("title")}
       />
+
+      {/* State Management Example Section */}
+      <Card
+        sx={{
+          backgroundColor: theme.palette.action.hover,
+          border: `1px dashed ${theme.palette.divider}`,
+          mt: 4,
+          p: 4,
+        }}
+      >
+        <Typography fontWeight={700} sx={{ mb: 2 }} variant="h6">
+          Geliştirici Örneği: Cross-State Synchronization
+        </Typography>
+        <Typography sx={{ mb: 2 }} variant="body2">
+          Bu değer <code>extraReducers</code> kullanılarak API yanıtından
+          otomatik olarak <code>profileSlice</code>&apos;a kopyalanmıştır.
+        </Typography>
+        <Typography color="primary" variant="h5">
+          Selector&apos;dan Gelen Puan: <strong>{cachedPoints}</strong>
+        </Typography>
+      </Card>
 
       <Box sx={{ mt: 4 }}>
         <Card

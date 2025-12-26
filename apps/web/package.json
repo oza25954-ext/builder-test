@@ -5,7 +5,6 @@
   "dependencies": {
     "@mui/material-nextjs": "7.3.6",
     "@pegasus/design-system": "workspace:*",
-    "@pegasus/domain-booking": "workspace:*",
     "@pegasus/domain-profile": "workspace:*",
     "@pegasus/i18n": "workspace:*",
     "@pegasus/store": "workspace:*",

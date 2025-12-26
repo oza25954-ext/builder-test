@@ -6,7 +6,7 @@
     "@hookform/resolvers": "5.2.2",
     "@pegasus/design-system": "workspace:*",
     "@pegasus/services": "workspace:*",
-    "@pegasus/store": "workspace:*",
+    "@reduxjs/toolkit": "2.11.2",
     "react-hook-form": "7.69.0",
     "zod": "4.2.1"
   },

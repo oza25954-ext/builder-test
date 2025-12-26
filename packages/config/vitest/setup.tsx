@@ -1,7 +1,8 @@
+import * as matchers from "@testing-library/jest-dom/matchers";
 import React from "react";
-import { vi } from "vitest";
+import { expect, vi } from "vitest";
 
-import "@testing-library/jest-dom/vitest";
+expect.extend(matchers);
 
 // Note: cleanup is performed automatically by Vitest, no manual cleanup needed
 

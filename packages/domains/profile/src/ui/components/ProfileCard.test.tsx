@@ -1,3 +1,5 @@
+/** @vitest-environment happy-dom */
+import * as matchers from "@testing-library/jest-dom/matchers";
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
@@ -6,6 +8,8 @@ import { render as renderWithTheme } from "@pegasus/design-system/src/test-utils
 import type { UserProfile } from "../../models/UserProfile";
 
 import { ProfileCard } from "./ProfileCard";
+
+expect.extend(matchers);
 
 describe("ProfileCard", () => {
   const mockProfile: UserProfile = {

@@ -4,7 +4,7 @@ Pegasus Airlines'ın ana web uygulaması. Next.js 16 App Router ve monorepo mima
 
 ## 🎯 Görev
 
-Bu uygulama, monorepo'daki domain paketlerini (`@pegasus/domain-booking`, `@pegasus/domain-profile`) ve design system'i (`@pegasus/design-system`) bir araya getirerek kullanıcıya sunan ana Next.js uygulamasıdır.
+Bu uygulama, monorepo'daki domain paketlerini (`@pegasus/domain-profile`) ve design system'i (`@pegasus/design-system`) bir araya getirerek kullanıcıya sunan ana Next.js uygulamasıdır.
 
 ## 🏗️ Mimari
 
@@ -13,7 +13,6 @@ Bu uygulama, monorepo'daki domain paketlerini (`@pegasus/domain-booking`, `@pega
 Uygulama, monorepo'daki paketleri kullanır:
 
 - **`@pegasus/design-system`** - UI bileşenleri ve tema
-- **`@pegasus/domain-booking`** - Rezervasyon domain'i (RTK Query endpoints, hooks, components)
 - **`@pegasus/domain-profile`** - Profil domain'i (RTK Query endpoints, hooks, components)
 
 ### Proje Yapısı
@@ -22,16 +21,11 @@ Uygulama, monorepo'daki paketleri kullanır:
 apps/web/
 ├── app/
 │   ├── (domains)/          # Domain-specific routes
-│   │   ├── booking/        # Rezervasyon sayfaları
-│   │   │   ├── page.tsx
-│   │   │   ├── [id]/
-│   │   │   └── layout.tsx
 │   │   └── profile/        # Profil sayfaları
 │   │       ├── page.tsx
 │   │       ├── settings/
 │   │       └── layout.tsx
 │   ├── api/                # Next.js API routes
-│   │   ├── bookings/       # Booking API endpoints
 │   │   └── profile/        # Profile API endpoints
 │   ├── layout.tsx          # Root layout (StoreProvider, ThemeProvider)
 │   └── page.tsx            # Ana sayfa
@@ -101,28 +95,10 @@ Uygulama, `@pegasus/design-system` paketinden gelen bileşenleri kullanır:
 
 Next.js API routes, domain paketlerindeki RTK Query endpoints'lerine proxy görevi görür:
 
-- `/api/bookings` - Rezervasyon işlemleri
-- `/api/bookings/[id]` - Tekil rezervasyon
 - `/api/profile` - Profil işlemleri
 - `/api/profile/settings` - Profil ayarları
 
 ## 📦 Domain Kullanımı
-
-### Booking Domain
-
-```tsx
-import {
-  useGetBookingsQuery,
-  useCancelBookingMutation,
-} from "@pegasus/domain-booking";
-
-function BookingList() {
-  const { data: bookings, isLoading } = useGetBookingsQuery();
-  const [cancelBooking] = useCancelBookingMutation();
-
-  // ...
-}
-```
 
 ### Profile Domain
 
@@ -148,7 +124,7 @@ Domain paketlerinden gelen RTK Query hooks'ları doğrudan kullanılabilir:
 
 ```tsx
 // Otomatik cache yönetimi
-const { data, isLoading, error, refetch } = useGetBookingsQuery();
+const { data, isLoading, error, refetch } = useGetProfileOverallQuery();
 ```
 
 ### Server State Management
@@ -157,9 +133,9 @@ RTK Query ile server state yönetimi:
 
 ```tsx
 // RTK Query hooks domain paketlerinden gelir
-import { useGetBookingsQuery } from "@pegasus/domain-booking";
+import { useGetProfileOverallQuery } from "@pegasus/domain-profile";
 
-const { data, isLoading, error } = useGetBookingsQuery();
+const { data, isLoading, error } = useGetProfileOverallQuery();
 ```
 
 ## 🛠️ Geliştirme

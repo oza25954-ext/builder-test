@@ -30,31 +30,25 @@ Migration süreci 5 ana fazda planlanmıştır:
 
 1. **Temel Altyapı**: Auth, Paylaşılan Layoutlar, CI/CD.
 2. **Profil ve Araçlar**: Kullanıcı profili, ayarlar, arama widgetları.
-3. **Yönetim ve Destek**: Rezervasyon yönetimi, yardım merkezi.
-4. **Check-in İşlemleri**: Uçuş check-in, biniş kartları.
-5. **Rezervasyon Akışı**: Uçuş arama, seçim, ödeme.
+3. **Üyelik ve Yönetim**: Üyelik işlemleri, yardım merkezi.
+4. **Hizmetler**: Kampanyalar, hediye kartları.
 
 ## 📍 Detaylı Path Migration Mapping (Tahmini)
 
 > [!NOTE]
 > Aşağıdaki tablo, legacy uygulamadan Next.js'e taşınması planlanan rotaların detaylı analizini içerir. Bu bilgiler **tahminidir** ve migration sürecinde güncellenecektir.
 
-| Modül / Özellik      | Legacy Path           | Migration Önceliği | Karmaşıklık | Bağımlılıklar   | Teknik Not                            |
-| :------------------- | :-------------------- | :----------------- | :---------- | :-------------- | :------------------------------------ |
-| **Auth - Login**     | `/login`              | P1 (Kritik)        | Orta        | Session Sync    | Cookie tabanlı auth geçişi.           |
-| **Auth - Register**  | `/register`           | P1 (Kritik)        | Orta        | Form Validation | Yeni tasarım sistemi ile yenilenecek. |
-| **Profil - Genel**   | `/profile/*`          | P1 (Kritik)        | Orta        | User API        | RTK Query ile veri çekme.             |
-| **BolBol Puan**      | `/profile/points`     | P1 (Kritik)        | Yüksek      | BolBol Service  | Karmaşık puan hesaplamaları.          |
-| **Hediye Kartı**     | `/gift-card`          | P2 (Yüksek)        | Düşük       | Static Pages    | Contentful veya CMS entegrasyonu.     |
-| **Uçuş Hizmetleri**  | `/services`           | P2 (Yüksek)        | Düşük       | CMS             | Tanıtım sayfaları.                    |
-| **Üyelik İşlemleri** | `/membership`         | P2 (Yüksek)        | Orta        | User API        | Profil alt sayfası.                   |
-| **Yardım Merkezi**   | `/help`               | P3 (Orta)          | Düşük       | FAQ Service     | -                                     |
-| **Kampanyalar**      | `/campaigns`          | P3 (Orta)          | Orta        | CMS             | Dinamik içerik yönetimi.              |
-| **Rezervasyonlarım** | `/booking-management` | P3 (Orta)          | Yüksek      | Booking API     | PNR sorgulama ve liste.               |
-| **Check-in**         | `/check-in/*`         | P4 (Düşük)         | Yüksek      | DCS / API       | Check-in akış yönetimi.               |
-| **Uçuş Arama**       | `/booking/flight`     | P5 (Kritik)        | Çok Yüksek  | Search API      | En karmaşık modül.                    |
-| **Yolcu Seçimi**     | `/booking/passengers` | P5 (Kritik)        | Çok Yüksek  | Booking Store   | State yönetimi ağırlıklı.             |
-| **Ödeme**            | `/booking/payment`    | P5 (Kritik)        | Çok Yüksek  | Payment GW      | En yüksek güvenlikli katman.          |
+| Modül / Özellik      | Legacy Path       | Migration Önceliği | Karmaşıklık | Bağımlılıklar   | Teknik Not                            |
+| :------------------- | :---------------- | :----------------- | :---------- | :-------------- | :------------------------------------ |
+| **Auth - Login**     | `/login`          | P1 (Kritik)        | Orta        | Session Sync    | Cookie tabanlı auth geçişi.           |
+| **Auth - Register**  | `/register`       | P1 (Kritik)        | Orta        | Form Validation | Yeni tasarım sistemi ile yenilenecek. |
+| **Profil - Genel**   | `/profile/*`      | P1 (Kritik)        | Orta        | User API        | RTK Query ile veri çekme.             |
+| **BolBol Puan**      | `/profile/points` | P1 (Kritik)        | Yüksek      | BolBol Service  | Karmaşık puan hesaplamaları.          |
+| **Hediye Kartı**     | `/gift-card`      | P2 (Yüksek)        | Düşük       | Static Pages    | Contentful veya CMS entegrasyonu.     |
+| **Uçuş Hizmetleri**  | `/services`       | P2 (Yüksek)        | Düşük       | CMS             | Tanıtım sayfaları.                    |
+| **Üyelik İşlemleri** | `/membership`     | P2 (Yüksek)        | Orta        | User API        | Profil alt sayfası.                   |
+| **Yardım Merkezi**   | `/help`           | P3 (Orta)          | Düşük       | FAQ Service     | -                                     |
+| **Kampanyalar**      | `/campaigns`      | P3 (Orta)          | Orta        | CMS             | Dinamik içerik yönetimi.              |
 
 ## 📊 Sayfa ve Endpoint Analizi (Tahmini)
 
@@ -73,7 +67,7 @@ Sayfaların migrate edilmesi için gereken temel API endpointleri ve kapsam anal
 Migration sürecinde her modül için dikkat edilmesi gereken teknik borçlar ve kritik noktalar:
 
 - **Common/Shared Layouts**: Header ve Footer'ın her iki uygulamada birebir aynı görünmesi için Pegasus Design System bileşenleri kullanılmalı, renk ve font tutarlılığı (`design tokens`) korunmalıdır.
-- **Form Yönetimi**: Legacy uygulamadaki karmaşık form mantıkları (örn: Rezervasyon akışı), Next.js tarafında `react-hook-form` ve `zod` şemaları ile sıfırdan, temiz bir şekilde kurgulanmalıdır.
+- **Form Yönetimi**: Legacy uygulamadaki karmaşık form mantıkları (örn: Profil düzenleme akışı), Next.js tarafında `react-hook-form` ve `zod` şemaları ile sıfırdan, temiz bir şekilde kurgulanmalıdır.
 - **API Katmanı**: Legacy API'ler genelde monolitik yapıdadır. Next.js tarafında bu veriler RTK Query ile normalize edilmeli ve "domain" bazlı parçalanmalıdır.
 - **Hata Yönetimi**: Uygulamalar arası geçişte hata sayfaları (404, 500) gateway seviyesinde ortaklaştırılmalı veya her iki uygulamada görsel olarak eşlenmelidir.
 

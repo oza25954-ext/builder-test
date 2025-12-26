@@ -12,7 +12,6 @@ const nextConfig = {
   // Monorepo packages
   transpilePackages: [
     "@pegasus/design-system",
-    "@pegasus/domain-booking",
     "@pegasus/domain-profile",
     "@pegasus/i18n",
     "@pegasus/utils",

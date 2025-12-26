@@ -3,6 +3,7 @@
   "description": "Redux store state management for Pegasus",
   "version": "0.1.0",
   "dependencies": {
+    "@pegasus/domain-profile": "workspace:*",
     "@pegasus/services": "workspace:*",
     "@reduxjs/toolkit": "2.11.2",
     "react-redux": "9.2.0"

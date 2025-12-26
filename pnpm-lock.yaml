@@ -133,9 +133,6 @@ importers:
       '@pegasus/design-system':
         specifier: workspace:*
         version: link:../../packages/design-system
-      '@pegasus/domain-booking':
-        specifier: workspace:*
-        version: link:../../packages/domains/booking
       '@pegasus/domain-profile':
         specifier: workspace:*
         version: link:../../packages/domains/profile
@@ -292,40 +289,6 @@ importers:
         specifier: workspace:*
         version: link:../config/vitest
 
-  packages/domains/booking:
-    dependencies:
-      '@pegasus/design-system':
-        specifier: workspace:*
-        version: link:../../design-system
-      '@pegasus/services':
-        specifier: workspace:*
-        version: link:../../services
-      '@pegasus/store':
-        specifier: workspace:*
-        version: link:../../store
-      '@reduxjs/toolkit':
-        specifier: 2.11.2
-        version: 2.11.2(react-redux@9.2.0(@types/react@19.2.7)(react@19.2.3)(redux@5.0.1))(react@19.2.3)
-      react:
-        specifier: ^19.2.3
-        version: 19.2.3
-      react-dom:
-        specifier: ^19.2.3
-        version: 19.2.3(react@19.2.3)
-      react-redux:
-        specifier: 9.2.0
-        version: 9.2.0(@types/react@19.2.7)(react@19.2.3)(redux@5.0.1)
-    devDependencies:
-      '@pegasus/eslint-config':
-        specifier: workspace:*
-        version: link:../../config/eslint
-      '@pegasus/typescript-config':
-        specifier: workspace:*
-        version: link:../../config/typescript
-      '@pegasus/vitest-config':
-        specifier: workspace:*
-        version: link:../../config/vitest
-
   packages/domains/profile:
     dependencies:
       '@hookform/resolvers':
@@ -337,9 +300,9 @@ importers:
       '@pegasus/services':
         specifier: workspace:*
         version: link:../../services
-      '@pegasus/store':
-        specifier: workspace:*
-        version: link:../../store
+      '@reduxjs/toolkit':
+        specifier: 2.11.2
+        version: 2.11.2(react-redux@9.2.0(@types/react@19.2.7)(react@19.2.3)(redux@5.0.1))(react@19.2.3)
       react:
         specifier: ^19.2.3
         version: 19.2.3
@@ -396,6 +359,9 @@ importers:
 
   packages/store:
     dependencies:
+      '@pegasus/domain-profile':
+        specifier: workspace:*
+        version: link:../domains/profile
       '@pegasus/services':
         specifier: workspace:*
         version: link:../services

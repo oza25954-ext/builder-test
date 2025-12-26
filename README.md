@@ -105,7 +105,6 @@ pegasus-web-next/
 ├── packages/
 │   ├── design-system/          # Core UI Library (MUI v7, Theme, Components)
 │   ├── domains/                # Feature Modules (Domain-Driven Design)
-│   │   ├── booking/            # Booking Domain Logic & UI
 │   │   └── profile/            # User Profile Domain Logic & UI
 │   ├── services/               # Shared API Services & Clients
 │   ├── store/                  # Root Redux Store & Slices
@@ -197,7 +196,7 @@ We use a centralized **ESLint Flat Config** to enforce code quality and consistn
 
 - **Base Rules**: Handle imports, sorting (`perfectionist`), and standard JS/TS practices.
 - **React/Next.js**: Specialized rules for performance and best practices.
-- **Boundaries**: Strictly enforces imports between domains (e.g., `booking` cannot import `profile` directly).
+- **Boundaries**: Strictly enforces imports between domains (e.g., the state layer is isolated).
 
 ### Testing Strategy
 

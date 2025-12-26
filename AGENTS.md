@@ -11,7 +11,7 @@ alwaysApply: true
 - `apps/web/` - Main Next.js app (App Router)
 - `packages/design-system/` - MUI v7 component library
 
-- `packages/domains/` - Feature modules (booking, profile)
+- `packages/domains/` - Feature modules (profile)
 
 ## Commands
 
@@ -159,24 +159,24 @@ const data: any = await response.json();
 
 ```typescript
 // ✅ Correct: RTK Query with proper typing
-export const bookingApi = createApi({
-  reducerPath: "bookingApi",
+export const profileApi = createApi({
+  reducerPath: "profileApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: "/api/bookings",
+    baseUrl: "/api/profile",
   }),
-  tagTypes: ["Booking", "User"],
+  tagTypes: ["Profile", "User"],
   endpoints: (builder) => ({
-    getBookings: builder.query<Booking[], void>({
+    getProfile: builder.query<Profile, void>({
       query: () => "",
-      providesTags: ["Booking"],
+      providesTags: ["Profile"],
     }),
-    createBooking: builder.mutation<Booking, Partial<Booking>>({
-      query: (booking) => ({
+    updateProfile: builder.mutation<Profile, Partial<Profile>>({
+      query: (profile) => ({
         url: "",
-        method: "POST",
-        body: booking,
+        method: "PUT",
+        body: profile,
       }),
-      invalidatesTags: ["Booking"],
+      invalidatesTags: ["Profile"],
     }),
   }),
 });
@@ -267,9 +267,9 @@ describe("Component", () => {
 
 ```tsx
 // Mock RTK Query hooks
-vi.mock("@pegasus/domain-booking", () => ({
-  useBooking: () => ({
-    data: mockBooking,
+vi.mock("@pegasus/domain-profile", () => ({
+  useProfile: () => ({
+    data: mockProfile,
     isLoading: false,
     error: null,
   }),
@@ -287,7 +287,7 @@ vi.mock("next/navigation", () => ({
 ## File Naming Conventions
 
 - **Components**: `PascalCase.tsx` (e.g., `Button.tsx`, `Header.tsx`)
-- **Hooks**: `camelCase` with `use` prefix (e.g., `useAuth.ts`, `useBooking.ts`)
+- **Hooks**: `camelCase` with `use` prefix (e.g., `useAuth.ts`, `useProfile.ts`)
 - **Types**: `ComponentName.types.ts` or collocated with component
 - **Utils**: `camelCase.ts` (e.g., `formatDate.ts`, `validators.ts`)
 - **Constants**: `UPPER_SNAKE_CASE` (e.g., `API_BASE_URL`)
@@ -316,7 +316,7 @@ Use strict, descriptive commit messages. While not enforced by linting, followin
 **Examples:**
 
 ```bash
-feat(booking): add cancellation functionality
+feat(profile): add points visualization
 fix(auth): resolve token refresh issue
 docs(readme): update installation instructions
 test(components): add unit tests for Button component

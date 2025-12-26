@@ -1,3 +1,5 @@
+/** @vitest-environment happy-dom */
+import * as matchers from "@testing-library/jest-dom/matchers";
 import { render, screen } from "@testing-library/react";
 import React, { type ImgHTMLAttributes, type ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -5,6 +7,19 @@ import { describe, expect, it, vi } from "vitest";
 import { Header } from "./Header";
 
 import "@testing-library/jest-dom/vitest";
+
+expect.extend(matchers);
+
+// Mock @/i18n/routing
+vi.mock("@/i18n/routing", () => ({
+  usePathname: () => "/",
+  useRouter: () => ({
+    prefetch: vi.fn(),
+    push: vi.fn(),
+    refresh: vi.fn(),
+    replace: vi.fn(),
+  }),
+}));
 
 // Mock useRouter
 vi.mock("next/navigation", () => ({
