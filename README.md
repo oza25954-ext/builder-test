@@ -99,7 +99,7 @@ graph LR
     User([User]) --> Gateway[Caddy Gateway<br/>:4000]
 
     subgraph "Routing Logic"
-        Gateway -->|"/profile/points"<br/>"/_next/*"| NextApp[Next.js 16 App<br/>:3001]
+        Gateway -->|"/profile/points"<br/>"| NextApp[Next.js 16 App<br/>:3001]
         Gateway -->|"All Other Routes"| LegacyApp[Legacy Web App<br/>:3000]
     end
 ```
