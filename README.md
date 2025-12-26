@@ -94,16 +94,6 @@ pnpm dev:storybook
 
 The application uses an **Incremental Migration** strategy. A **Caddy Gateway** sits in front of both the new Next.js app and the existing legacy app, routing traffic based on URL paths.
 
-```mermaid
-graph LR
-    User([User]) --> Gateway[Caddy Gateway<br/>:4000]
-
-    subgraph "Routing Logic"
-        Gateway -->|"/profile/points"<br/>"| NextApp[Next.js 16 App<br/>:3001]
-        Gateway -->|"All Other Routes"| LegacyApp[Legacy Web App<br/>:3000]
-    end
-```
-
 ### Workspace Structure
 
 ```bash
