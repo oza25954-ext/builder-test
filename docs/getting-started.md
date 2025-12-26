@@ -1,95 +1,73 @@
----
-layout: default
-title: Getting Started
----
-
 # Hızlı Başlangıç
 
-[← Ana Sayfa](./index.html)
+Pegasus Web Next projesine hoş geldiniz. Yerel geliştirme ortamınızı kurmak için aşağıdaki adımları izleyin.
 
-## Kurulum
+## 🛠️ Ortam Kurulumu
+
+Projemiz, ekip genelinde tutarlı paket yönetimi sağlamak için **Corepack** ile `pnpm` kullanır.
 
 ```bash
-# Bağımlılıkları yükle
+# 1. Node.js v22 veya üzerini kullanın
+nvm use >22 version
+
+# 2. Corepack'i aktifleştirin
+corepack enable
+
+# 3. pnpm sürümünü hazırlayın
+corepack prepare pnpm@10.26.2 --activate
+
+# 4. Bağımlılıkları yükleyin
 pnpm install
-
-# Geliştirme sunucusunu başlat
-pnpm dev
 ```
 
-Uygulama: [http://localhost:3000](http://localhost:3000)
+## 🚀 Uygulamayı Çalıştırma
 
-## 📝 Komutlar
+### Hibrit Mod (Önerilen)
 
-### Geliştirme
+Tüm ekosistemi (Legacy + Next.js + Gateway) üretim ortamına en yakın şekilde çalıştırır.
 
 ```bash
-pnpm dev              # Development server
-pnpm build            # Production build
-pnpm lint             # ESLint
-pnpm check-types      # TypeScript kontrolü
-pnpm format           # Prettier formatla
+pnpm dev:gateway
 ```
 
-### Test
+- **Gateway**: http://localhost:4000
+- **Next.js**: http://localhost:3001
+- **Legacy**: http://localhost:3000
+
+### İzole Mod
+
+Sadece Next.js uygulamasına odaklanmak için.
 
 ```bash
-pnpm test             # Tüm testleri çalıştır
-pnpm test:watch       # Testleri watch mode'da çalıştır
-pnpm test:ui          # Vitest UI'ı aç
-pnpm test:coverage    # Coverage raporu oluştur
+pnpm dev:web
 ```
+
+- **URL**: http://localhost:3000
 
 ### Storybook
 
-```bash
-pnpm storybook        # Storybook (http://localhost:6006)
-```
-
-### Belirli Paketlerde Çalıştırma
+UI bileşenlerini izole bir ortamda geliştirmek için.
 
 ```bash
-# Belirli bir pakette komut çalıştır
-cd packages/design-system
-pnpm test
-
-# Belirli bir test dosyası çalıştır
-pnpm test Button.test.tsx
+pnpm dev:storybook
 ```
 
-## Proje Yapısı
+- **URL**: http://localhost:6006
 
-```
-pegasus-web-next/
-├── apps/
-│   ├── web/                    # Ana uygulama (Next.js)
-│   └── storybook/              # UI Component showcase
-│
-└── packages/
-    ├── services/               # API & RTK Query clients (data access)
-    ├── store/                  # Redux Toolkit app state (client state)
-    ├── design-system/          # Design system (UI bileşenleri ve tema)
-    ├── domains/
-    │   ├── booking/            # Rezervasyon modülü (RTK Query endpoints)
-    │   └── profile/            # Profil modülü (RTK Query endpoints)
-    └── config/
-        ├── eslint/             # ESLint ayarları
-        └── typescript/         # TypeScript ayarları
-```
+## 📜 Temel Komutlar
 
-## İlk Adımlar
+| Kategori       | Komut                                          |
+| :------------- | :--------------------------------------------- |
+| **Geliştirme** | `pnpm dev`                                     |
+| **Test**       | `pnpm test`, `pnpm test:watch`, `pnpm test:ui` |
+| **Kalite**     | `pnpm lint`, `pnpm check-types`, `pnpm format` |
+| **Build**      | `pnpm build`                                   |
 
-1. **Bağımlılıkları yükleyin**: `pnpm install`
-2. **Geliştirme sunucusunu başlatın**: `pnpm dev`
-3. **Tarayıcıda açın**: http://localhost:3000
-4. **Storybook'u inceleyin**: `pnpm storybook` → http://localhost:6006
+## 📚 Sonraki Adımlar
 
-## Sonraki Adımlar
-
-- [Mimari Detayları](./architecture.html) - Proje mimarisini öğrenin
-- [Development Guide](./development.html) - Geliştirme rehberi
-- [Testing Guide](./testing.html) - Test yazma rehberi
-- [Dependency Management](./dependencies.html) - Dependency yönetimi
+- **[Mimari](./architecture.html)** - DDD ve Monorepo yapısı hakkında detaylar.
+- **[Migration Stratejisi](./migration-strategy.html)** - Legacy ve Next.js arasındaki köprü.
+- **[Geliştirme Rehberi](./development.html)** - Kod standartları ve Storybook rehberi.
 
 ---
 

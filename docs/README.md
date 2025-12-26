@@ -1,56 +1,27 @@
-# Documentation
+# Dahili Dokümantasyon (GitHub Pages)
 
-Bu klasör Jekyll ile GitHub Pages'de yayınlanan dokümantasyonu içerir.
+Bu klasör, GitHub Pages üzerinden yayınlanan proje dokümantasyonunu içerir.
 
-## Yerel Geliştirme
+## 📁 Dosya Yapısı
+
+- `index.md` - Ana Sayfa ve genel bakış.
+- `getting-started.md` - Kurulum ve yerel geliştirme adımları.
+- `architecture.md` - DDD prensipleri, Monorepo yapısı ve state yönetimi.
+- `migration-strategy.md` - **[Birleştirilmiş]** Legacy'den Next.js'e geçiş planı ve path eşleşmeleri.
+- `development.md` - Kod standartları ve Storybook rehberi.
+- `testing.md` - Test stratejisi ve en iyi pratikler.
+
+## 🛠️ Yerel Geliştirme
+
+Dokümantasyonu yerel olarak önizlemek için (Jekyll gereklidir):
 
 ```bash
-# Ruby ve Bundler yüklü olmalı
 cd docs
-
-# Bağımlılıkları yükle
 bundle install
-
-# Jekyll sunucusunu başlat
 bundle exec jekyll serve
-
-# Tarayıcıda aç: http://localhost:4000
+# http://localhost:4000 adresini açın
 ```
 
-## GitHub Pages'e Deploy
+## 🚀 Dağıtım (Deployment)
 
-GitHub Actions workflow'u ile manuel olarak deploy edilebilir:
-
-1. GitHub repository'de **Actions** sekmesine git
-2. **Deploy Documentation to GitHub Pages** workflow'unu seç
-3. **Run workflow** butonuna tıkla
-4. Branch seç (main veya develop)
-5. **Run workflow** butonuna tıkla
-
-Workflow otomatik olarak:
-
-- Jekyll site'ı build eder
-- GitHub Pages'e deploy eder
-
-## Dokümantasyon Yapısı
-
-- `index.md` - Ana sayfa
-- `getting-started.md` - Hızlı başlangıç
-- `development.md` - Geliştirme rehberi
-- `testing.md` - Test rehberi
-- `dependencies.md` - Dependency yönetimi
-- `architecture.md` - Mimari detayları
-- `migration-overview.md` - Migration dokümanlarına hızlı bakış
-- `migration-plan.md` - Path bazlı migration planı
-- `migration-documentation.md` - Migration dokümantasyonu
-- `implementation-plan.md` - Implementasyon planı
-- `incremental-migration-roadmap.md` - Sprint bazlı 24 haftalık yol haritası
-- `path-migration-mapping.md` - Eski → yeni tüm path eşleştirmeleri
-- `cross-app-navigation-strategies.md` - Uygulamalar arası yönlendirme stratejileri
-- `nginx-coexistence-architecture.md` - Hibrit deployment mimarisi
-- `risk-analysis-mitigation-plan.md` - Risk analizi ve mitigasyon planı
-- `_config.yml` - Jekyll konfigürasyonu
-
-## Jekyll Tema
-
-Proje `jekyll-theme-cayman` temasını kullanmaktadır.
+Dağıtım, her `main` branch push'unda GitHub Actions üzerinden otomatik olarak gerçekleşir.
