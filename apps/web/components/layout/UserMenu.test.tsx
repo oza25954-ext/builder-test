@@ -188,8 +188,9 @@ describe("UserMenu", () => {
     });
 
     // The Points menu item should be active (have active prop)
-    const pointsItem = screen.getByText("Points").closest("li");
-    expect(pointsItem).toBeInTheDocument();
+    // Verify active styling is applied (fontWeight: 700 for active items)
+    const pointsText = screen.getByText("Points");
+    expect(pointsText).toHaveStyle({ fontWeight: "700" });
   });
 
   it("closes menu when logout button is clicked", async () => {
