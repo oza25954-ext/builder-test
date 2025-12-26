@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: [self-hosted, Linux, X64]
+    runs-on: [ubuntu-latest]
     steps:
       - name: 🗑️ Cleanup workspace (prevent permission issues)
         run: |
