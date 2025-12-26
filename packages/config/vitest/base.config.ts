@@ -18,6 +18,28 @@ export default defineConfig({
     extensions: [".ts", ".tsx", ".js", ".jsx", ".json"],
   },
   test: {
+    coverage: {
+      exclude: [
+        "**/*.test.{ts,tsx}",
+        "**/*.spec.{ts,tsx}",
+        "**/node_modules/**",
+        "**/.next/**",
+        "**/.turbo/**",
+        "**/dist/**",
+        "**/coverage/**",
+        "**/*.config.{ts,js}",
+        "**/types/**",
+      ],
+      provider: "v8",
+      reporter: ["text", "json", "html", "lcov"],
+      reportsDirectory: "./coverage",
+      thresholds: {
+        lines: 90,
+        functions: 90,
+        branches: 90,
+        statements: 90,
+      },
+    },
     environment: "happy-dom",
     exclude: [
       "**/node_modules/**",

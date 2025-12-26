@@ -23,4 +23,10 @@ export default [
   },
   // Override for test files
   testConfig,
+  {
+    files: ["**/*.test.{js,ts,jsx,tsx}", "**/*.spec.{js,ts,jsx,tsx}"],
+    rules: {
+      "@next/next/no-img-element": "off",
+    },
+  },
 ];

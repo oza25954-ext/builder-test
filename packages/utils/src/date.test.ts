@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { formatDate } from "./date";
 
@@ -24,5 +24,29 @@ describe("formatDate", () => {
   it("returns empty string for invalid dates", () => {
     expect(formatDate("invalid-date")).toBe("");
     expect(formatDate("")).toBe("");
+  });
+
+  it("handles error cases gracefully", () => {
+    // Mock console.error to avoid noise in test output
+    const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    // Mock Intl.DateTimeFormat to throw an error to test catch block
+    const originalDateTimeFormat = Intl.DateTimeFormat;
+    global.Intl.DateTimeFormat = class MockDateTimeFormat {
+      constructor() {
+        throw new Error("Formatting error");
+      }
+    } as typeof Intl.DateTimeFormat;
+
+    const result = formatDate("2024-12-24T10:00:00Z");
+    expect(result).toBe("");
+    expect(consoleSpy).toHaveBeenCalledWith(
+      "Error formatting date:",
+      expect.any(Error),
+    );
+
+    // Restore
+    global.Intl.DateTimeFormat = originalDateTimeFormat;
+    consoleSpy.mockRestore();
   });
 });

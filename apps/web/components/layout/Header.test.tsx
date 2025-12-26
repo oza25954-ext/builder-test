@@ -1,14 +1,11 @@
 /** @vitest-environment happy-dom */
-import * as matchers from "@testing-library/jest-dom/matchers";
 import { render, screen } from "@testing-library/react";
-import React, { type ImgHTMLAttributes, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 
 import { Header } from "./Header";
 
 import "@testing-library/jest-dom/vitest";
-
-expect.extend(matchers);
 
 // Mock @/i18n/routing
 vi.mock("@/i18n/routing", () => ({
@@ -36,8 +33,10 @@ vi.mock("next/navigation", () => ({
 }));
 
 vi.mock("next/image", () => ({
-  default: (props: ImgHTMLAttributes<HTMLImageElement>) =>
-    React.createElement("img", props),
+  default: (props: React.ImgHTMLAttributes<HTMLImageElement>) => {
+    const { src, alt, ...rest } = props;
+    return <img alt={alt} data-testid="next-image" src={src} {...rest} />;
+  },
 }));
 
 vi.mock("next-intl", () => ({
