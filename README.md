@@ -215,7 +215,6 @@ pnpm test:coverage # Generate coverage report
 ### Dependency Management
 
 - **Syncpack**: Ensures consistent dependency versions across all packages.
-- **Renovate**: Automated dependency updates (configured).
 
 ---
 
