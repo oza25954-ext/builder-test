@@ -40,13 +40,13 @@ We use `pnpm` with **Corepack** for dependency management. Follow these steps to
 
 ```bash
 # 1. Use Node.js v22 or higher
-nvm use >22 version
+nvm use 22.21.1
 
 # 2. Enable Corepack
 corepack enable
 
 # 3. Prepare and activate pnpm
-corepack prepare pnpm@10.26.2 --activate
+corepack prepare pnpm@10.27.0 --activate
 
 # 4. Install dependencies
 pnpm install

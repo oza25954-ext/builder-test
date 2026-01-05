@@ -2,7 +2,7 @@
 FROM node:22-alpine AS base
 
 # Install pnpm
-RUN corepack enable && corepack prepare pnpm@10.26.2 --activate
+RUN corepack enable && corepack prepare pnpm@10.27.0 --activate
 
 # Dependencies stage
 FROM base AS deps

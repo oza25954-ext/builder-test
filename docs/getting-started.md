@@ -8,13 +8,13 @@ Projemiz, ekip genelinde tutarlı paket yönetimi sağlamak için **Corepack** i
 
 ```bash
 # 1. Node.js v22 veya üzerini kullanın
-nvm use >22 version
+nvm use 22.21.1
 
 # 2. Corepack'i aktifleştirin
 corepack enable
 
 # 3. pnpm sürümünü hazırlayın
-corepack prepare pnpm@10.26.2 --activate
+corepack prepare pnpm@10.27.0 --activate
 
 # 4. Bağımlılıkları yükleyin
 pnpm install
