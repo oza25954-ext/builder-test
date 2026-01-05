@@ -58,6 +58,11 @@ jobs:
         with:
           source: ./docs
 
+      - name: 🔧 Fix Permissions
+        run: |
+          sudo chown -R $USER _site
+          chmod -R +w _site
+
       - name: 📂 Merge Storybook into Site
         run: |
           mkdir -p _site/storybook
