@@ -1,0 +1,38 @@
+ 
+
+@import "{{ site.theme }}";
+
+/* Pegasus Branding Overrides */
+
+$pegasus-yellow: #ffd200;
+$pegasus-dark-blue: #1c2237;
+$pegasus-text-dark: #222;
+
+.page-header {
+  background-color: $pegasus-dark-blue;
+  background-image: linear-gradient(120deg, $pegasus-dark-blue, #2c3554);
+}
+
+.btn {
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: $pegasus-yellow;
+    color: $pegasus-dark-blue;
+    border-color: $pegasus-yellow;
+    text-decoration: none;
+    font-weight: bold;
+  }
+}
+
+.project-name {
+  color: $pegasus-yellow;
+}
+
+code {
+  color: #e83e8c; // Keep default or change? Let's keep distinct.
+  background-color: #f6f8fa;
+}
