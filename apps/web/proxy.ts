@@ -1,9 +1,8 @@
+import type { Locale } from "@pegasus/i18n";
 import type { NextRequest } from "next/server";
 
 import createMiddleware from "next-intl/middleware";
 import { NextResponse } from "next/server";
-
-import type { Locale } from "@pegasus/i18n";
 
 import { routing } from "./i18n/routing";
 

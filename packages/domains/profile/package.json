@@ -7,8 +7,8 @@
     "@pegasus/design-system": "workspace:*",
     "@pegasus/services": "workspace:*",
     "@reduxjs/toolkit": "2.11.2",
-    "react-hook-form": "7.69.0",
-    "zod": "4.2.1"
+    "react-hook-form": "7.70.0",
+    "zod": "4.3.5"
   },
   "devDependencies": {
     "@pegasus/eslint-config": "workspace:*",

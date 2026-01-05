@@ -1,5 +1,4 @@
 "use client";
-
 import { PROFILE_PATHS } from "@/constants/paths";
 import { Link, usePathname } from "@/i18n/routing";
 import { useLocale, useTranslations } from "next-intl";

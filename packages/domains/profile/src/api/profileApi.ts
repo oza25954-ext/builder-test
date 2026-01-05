@@ -1,6 +1,6 @@
-import { baseApi, CACHE_TAGS } from "@pegasus/services";
-
 import type { ProfileOverall } from "../models/ProfileOverall";
+
+import { baseApi, CACHE_TAGS } from "@pegasus/services";
 
 /**
  * Profile API - RTK Query Endpoints

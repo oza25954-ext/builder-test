@@ -109,27 +109,14 @@ export const config = [
             "type",
             "builtin",
             "external",
-            "internal-type",
             "internal",
-            "parent-type",
-            "sibling-type",
-            "index-type",
             "parent",
             "sibling",
             "index",
             "side-effect",
-            "object",
             "unknown",
           ],
-          customGroups: {
-            value: {
-              internal: "^@pegasus/.*",
-            },
-            type: {
-              "internal-type": "^@pegasus/.*",
-            },
-          },
-          newlinesBetween: "always",
+          internalPattern: ["^@pegasus/.*"],
         },
       ],
       "perfectionist/sort-named-imports": [

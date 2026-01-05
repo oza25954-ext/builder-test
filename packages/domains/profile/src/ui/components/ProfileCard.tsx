@@ -1,3 +1,5 @@
+import type { UserProfile } from "../../models/UserProfile";
+
 import {
   Avatar,
   Box,
@@ -5,8 +7,6 @@ import {
   CardContent,
   Typography,
 } from "@pegasus/design-system";
-
-import type { UserProfile } from "../../models/UserProfile";
 
 type ProfileCardProps = {
   profile: UserProfile;
