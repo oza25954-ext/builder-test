@@ -1,5 +1,6 @@
 "use client";
 
+import { PROFILE_PATHS } from "@/constants/paths";
 import { usePathname, useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
@@ -14,8 +15,6 @@ import {
   useTheme,
 } from "@pegasus/design-system";
 import { useGetProfileOverallQuery } from "@pegasus/domain-profile";
-
-import { PROFILE_PATHS } from "../../constants/paths";
 
 import {
   LogoutButton,

@@ -1,6 +1,9 @@
+import { ImageWithRedirect } from "@/components/ImageWithRedirect";
+
 import { Box, Container } from "@pegasus/design-system";
 
-import { ImageWithRedirect } from "../ImageWithRedirect";
+import { LanguageSelector } from "../LanguageSelector";
+import { UserMenu } from "../UserMenu";
 
 import {
   LogoContainer,
@@ -10,8 +13,6 @@ import {
   StyledAppBar,
   StyledToolbar,
 } from "./Header.styled";
-import { LanguageSelector } from "./LanguageSelector";
-import { UserMenu } from "./UserMenu";
 
 export const Header = () => {
   return (

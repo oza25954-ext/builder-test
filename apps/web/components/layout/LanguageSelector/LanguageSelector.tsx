@@ -77,7 +77,7 @@ const FlagContainer = styled(Box)({
   width: 24,
 });
 
-import { useLocaleSync } from "../../hooks/useLocaleSync";
+import { useLocaleSync } from "@/hooks/useLocaleSync";
 
 export const LanguageSelector = () => {
   const { currentLocale: locale, setLocale } = useLocaleSync();

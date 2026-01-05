@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 
+import { AppLayout } from "@/components/layout/AppLayout";
+import { routing } from "@/i18n/routing";
+import { Providers } from "@/providers/Providers";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 
 import { type Locale } from "@pegasus/i18n";
-
-import { AppLayout } from "../../components/layout/AppLayout";
-import { routing } from "../../i18n/routing";
-import { Providers } from "../../providers/Providers";
 
 const geistSans = localFont({
   src: "../fonts/GeistVF.woff",

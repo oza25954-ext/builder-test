@@ -1,4 +1,3 @@
-/** @vitest-environment happy-dom */
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -10,7 +9,7 @@ import "@testing-library/jest-dom/vitest";
 const mockSetLocale = vi.fn();
 const mockRefresh = vi.fn();
 
-vi.mock("../../hooks/useLocaleSync", () => ({
+vi.mock("@/hooks/useLocaleSync", () => ({
   useLocaleSync: () => ({
     currentLocale: "en",
     setLocale: mockSetLocale,
