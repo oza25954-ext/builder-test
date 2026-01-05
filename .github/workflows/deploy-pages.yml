@@ -1,4 +1,4 @@
-name: Deploy Storybook to GitHub Pages
+name: Deploy Site to GitHub Pages (Docs + Storybook)
 
 on:
   workflow_dispatch:
@@ -18,7 +18,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages-storybook"
+  group: "pages"
   cancel-in-progress: false
 
 env:
@@ -50,10 +50,23 @@ jobs:
       - name: 📚 Build Storybook
         run: pnpm build:storybook
 
+      - name: ⚙️ Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: 🏗️ Build Jekyll Site
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./docs
+
+      - name: 📂 Merge Storybook into Site
+        run: |
+          mkdir -p _site/storybook
+          cp -r apps/storybook/storybook-static/* _site/storybook/
+
       - name: 📤 Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: apps/storybook/storybook-static
+          path: _site
 
   deploy:
     runs-on: ubuntu-latest
