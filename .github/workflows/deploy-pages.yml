@@ -58,20 +58,25 @@ jobs:
         with:
           source: ./docs
 
-      - name: 🔧 Fix Permissions
+      - name: � Combine Sites (Docs + Storybook)
         run: |
-          sudo chown -R $USER _site
-          chmod -R +w _site
-
-      - name: 📂 Merge Storybook into Site
-        run: |
-          mkdir -p _site/storybook
-          cp -r apps/storybook/storybook-static/* _site/storybook/
+          # Create a clean distribution directory
+          mkdir -p dist
+          
+          # Copy Jekyll build output to dist
+          # Using sudo to bypass potential limits on the docker-created _site folder
+          sudo cp -r _site/* dist/
+          
+          # Create directory for Storybook
+          mkdir -p dist/storybook
+          
+          # Copy Storybook build output
+          cp -r apps/storybook/storybook-static/* dist/storybook/
 
       - name: 📤 Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dist
 
   deploy:
     runs-on: ubuntu-latest
