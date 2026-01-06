@@ -1,3 +1,5 @@
+"use client";
+
 import { createTheme, type ThemeOptions } from "@mui/material/styles";
 
 import { components } from "./components";

@@ -1,4 +1,4 @@
-import { ImageWithRedirect } from "@/components/ImageWithRedirect";
+import { ImageWithRedirect } from "@/components/layout/Header/ImageWithRedirect";
 
 import { Box, Container } from "@pegasus/design-system";
 

@@ -10,6 +10,7 @@ import {
   styled,
   Typography,
 } from "@pegasus/design-system";
+import { useTheme } from "@pegasus/design-system";
 
 export const UserMenuContainer = styled(Button)(({ theme }) => ({
   "&:hover": {
@@ -135,3 +136,61 @@ export const LogoutButton = styled(Button)(({ theme }) => ({
   fontWeight: 600,
   textDecoration: "underline",
 }));
+
+export const ArrowDownIcon = () => (
+  <svg
+    fill="none"
+    height="7"
+    viewBox="0 0 11 7"
+    width="11"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M1 1L5.5 5.5L10 1"
+      stroke="white"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+    />
+  </svg>
+);
+
+export const PersonIcon = ({ color }: { color?: string }) => {
+  const theme = useTheme();
+  const iconColor = color || theme.palette.primary.main;
+  return (
+    <svg
+      fill="none"
+      height="24"
+      viewBox="0 0 32 32"
+      width="24"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle cx="16" cy="11" r="5" stroke={iconColor} strokeWidth="2" />
+      <path
+        d="M7 27C7 22.0294 11.0294 18 16 18C20.9706 18 25 22.0294 25 27"
+        stroke={iconColor}
+        strokeLinecap="round"
+        strokeWidth="2"
+      />
+    </svg>
+  );
+};
+
+export const ArrowUpIcon = ({ color }: { color?: string }) => (
+  <svg
+    fill="none"
+    height="7"
+    viewBox="0 0 11 7"
+    width="11"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M10 6L5.5 1.5L1 6"
+      stroke={color || "white"}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+    />
+  </svg>
+);

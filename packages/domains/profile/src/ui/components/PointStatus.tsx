@@ -11,6 +11,8 @@ import {
   useTheme,
 } from "@pegasus/design-system";
 
+import { useGetProfileOverallQuery } from "../../api/profileApi";
+
 const Container = styled(Card)(({ theme }) => ({
   backgroundColor: theme.palette.background.paper,
   borderRadius: "4px",
@@ -185,9 +187,9 @@ export const PointStatus = ({
   internationalLabel,
   noPointsText,
   title,
-  points,
 }: PointStatusProps) => {
   const [activeTab, setActiveTab] = useState("domestic");
+  const { data: overall } = useGetProfileOverallQuery();
   const theme = useTheme();
 
   return (
@@ -210,7 +212,10 @@ export const PointStatus = ({
       <StatusRow>
         <PointsPill>
           <img alt="" height={56} src="/icons/coin-gold.svg" width={56} />
-          <PointsText>{points?.toLocaleString() ?? "0.00"}</PointsText>
+          <PointsText>
+            {overall?.memberCardDetailResponse?.totalPoints?.toLocaleString() ??
+              "0.00"}
+          </PointsText>
         </PointsPill>
 
         <ToggleContainer>

@@ -4,11 +4,8 @@ import { AppLayout } from "@/components/layout/AppLayout";
 import { routing } from "@/i18n/routing";
 import { Providers } from "@/providers/Providers";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages, setRequestLocale } from "next-intl/server";
+import { getMessages } from "next-intl/server";
 import localFont from "next/font/local";
-import { notFound } from "next/navigation";
-
-import { type Locale } from "@pegasus/i18n";
 
 const geistSans = localFont({
   src: "../fonts/GeistVF.woff",
@@ -36,14 +33,6 @@ const RootLayout = async ({
   params: Promise<{ locale: string }>;
 }) => {
   const { locale } = await params;
-
-  // Validate that the incoming `locale` is valid
-  if (!routing.locales.includes(locale as Locale)) {
-    notFound();
-  }
-
-  // Enable static rendering
-  setRequestLocale(locale);
 
   // Providing all messages to the client
   // side is the easiest way to get started
