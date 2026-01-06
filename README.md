@@ -40,7 +40,7 @@ We use `pnpm` with **Corepack** for dependency management. Follow these steps to
 
 ```bash
 # 1. Use Node.js v22 or higher
-nvm use 22.21.1
+nvm use 24
 
 # 2. Enable Corepack
 corepack enable

@@ -8,7 +8,7 @@ Projemiz, ekip genelinde tutarlı paket yönetimi sağlamak için **Corepack** i
 
 ```bash
 # 1. Node.js v22 veya üzerini kullanın
-nvm use 22.21.1
+nvm use 24
 
 # 2. Corepack'i aktifleştirin
 corepack enable

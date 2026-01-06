@@ -23,7 +23,7 @@ concurrency:
 
 env:
   PNPM_VERSION: 10.27.0
-  NODE_VERSION: 22.21.1
+  NODE_VERSION: 24
 
 jobs:
   build:
@@ -62,14 +62,14 @@ jobs:
         run: |
           # Create a clean distribution directory
           mkdir -p dist
-          
+
           # Copy Jekyll build output to dist
           # Using sudo to bypass potential limits on the docker-created _site folder
           sudo cp -r _site/* dist/
-          
+
           # Create directory for Storybook
           mkdir -p dist/storybook
-          
+
           # Copy Storybook build output
           cp -r apps/storybook/storybook-static/* dist/storybook/
 

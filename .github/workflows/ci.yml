@@ -9,7 +9,7 @@ concurrency:
 
 env:
   PNPM_VERSION: 10.27.0
-  NODE_VERSION: 22.21.1
+  NODE_VERSION: 24
 
 jobs:
   ci:

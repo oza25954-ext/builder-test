@@ -9,7 +9,7 @@ inputs:
   node-version:
     description: "Node.js version to use"
     required: true
-    default: "22.21.1"
+    default: "24"
 
 runs:
   using: "composite"
