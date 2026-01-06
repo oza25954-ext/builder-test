@@ -34,6 +34,7 @@ export default defineConfig({
         "**/coverage/**",
         "**/*.config.{ts,js}",
         "**/types/**",
+        "**/index.ts",
       ],
       provider: "v8",
       reporter: ["text", "json", "html", "lcov"],

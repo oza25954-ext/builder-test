@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { UserMenu } from "./UserMenu";
+import { UserMenu } from "./index";
 
 import "@testing-library/jest-dom/vitest";
 
@@ -268,4 +268,36 @@ describe("UserMenu", () => {
     await user.click(settingsItem);
     expect(mockPush).toHaveBeenCalledWith("/profile/membership");
   });
+
+  it("renders ArrowDownIcon correctly", () => {
+    render(<ArrowDownIcon />);
+    expect(screen.getByTestId("arrow-down-icon")).toBeInTheDocument();
+  });
+
+  it("renders PersonIcon with and without color", () => {
+    const { rerender } = render(<PersonIcon />);
+    expect(screen.getByTestId("person-icon-circle")).toHaveAttribute("stroke");
+
+    rerender(<PersonIcon color="red" />);
+    expect(screen.getByTestId("person-icon-circle")).toHaveAttribute(
+      "stroke",
+      "red",
+    );
+  });
+
+  it("renders ArrowUpIcon with and without color", () => {
+    const { rerender } = render(<ArrowUpIcon />);
+    expect(screen.getByTestId("arrow-up-icon-path")).toHaveAttribute(
+      "stroke",
+      "white",
+    );
+
+    rerender(<ArrowUpIcon color="blue" />);
+    expect(screen.getByTestId("arrow-up-icon-path")).toHaveAttribute(
+      "stroke",
+      "blue",
+    );
+  });
 });
+
+import { ArrowDownIcon, ArrowUpIcon, PersonIcon } from "./UserMenu.styled";

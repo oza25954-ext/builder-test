@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { LanguageSelector } from "./LanguageSelector";
+import { LanguageSelector } from "./index";
 
 import "@testing-library/jest-dom/vitest";
 
