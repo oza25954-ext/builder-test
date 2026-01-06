@@ -4,5 +4,5 @@ export const typography: TypographyVariantsOptions = {
   button: {
     textTransform: "none",
   },
-  fontFamily: `'Inter', 'Roboto', 'Helvetica', 'Arial', sans-serif`,
+  fontFamily: `'var(--font-open-sans)', 'Open Sans', 'Helvetica', 'Arial', sans-serif`,
 };

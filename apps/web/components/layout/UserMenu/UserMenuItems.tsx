@@ -1,8 +1,7 @@
 import { PROFILE_PATHS } from "@/constants/paths";
-import { usePathname } from "@/i18n/routing";
-import { useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import { usePathname, useRouter } from "next/navigation";
 import React from "react";
 
 import { ListItemIcon, ListItemText } from "@pegasus/design-system";

@@ -1,42 +1,51 @@
 "use client";
 
-import { PROFILE_PATHS } from "@/constants/paths";
-import { Link, usePathname } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { Typography } from "@pegasus/design-system";
 
-import { SidebarMenuItem } from "./layout.styled";
+import { SidebarMenuItem } from "../../layout/ProfileLayout.styled";
 
-export const ProfileSidebarItems = () => {
+type ProfileSidebarItemsProps = {
+  paths: {
+    CAMPAIGNS: string;
+    MEMBERSHIP: string;
+    POINTS: string;
+    TRAVEL: string;
+  };
+};
+
+export const ProfileSidebarItems = ({ paths }: ProfileSidebarItemsProps) => {
   const t = useTranslations("profile.layout");
   const pathname = usePathname();
 
   const menuItems = [
     {
-      href: PROFILE_PATHS.POINTS,
+      href: paths.POINTS,
       icon: "/icons/sidebar-points.svg",
       id: "points",
       label: t("menu.points"),
       migrated: true,
     },
     {
-      href: PROFILE_PATHS.TRAVEL,
+      href: paths.TRAVEL,
       icon: "/icons/sidebar-travel.svg",
       id: "travel",
       label: t("menu.travel"),
       migrated: false,
     },
     {
-      href: PROFILE_PATHS.CAMPAIGNS,
+      href: paths.CAMPAIGNS,
       icon: "/icons/sidebar-campaigns.svg",
       id: "campaigns",
       label: t("menu.campaigns"),
       migrated: false,
     },
     {
-      href: PROFILE_PATHS.MEMBERSHIP,
+      href: paths.MEMBERSHIP,
       icon: "/icons/sidebar-settings.svg",
       id: "membership",
       label: t("menu.settings"),

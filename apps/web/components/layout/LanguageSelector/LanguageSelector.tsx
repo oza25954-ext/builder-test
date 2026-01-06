@@ -1,8 +1,9 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { setUserLocale } from "@/i18n/locale";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { startTransition, useState } from "react";
 
 import {
   alpha,
@@ -77,11 +78,10 @@ const FlagContainer = styled(Box)({
   width: 24,
 });
 
-import { useLocaleSync } from "@/hooks/useLocaleSync";
-
 export const LanguageSelector = () => {
-  const { currentLocale: locale, setLocale } = useLocaleSync();
   const t = useTranslations("common.header");
+  const locale = useLocale();
+
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const open = Boolean(anchorEl);
 
@@ -94,7 +94,10 @@ export const LanguageSelector = () => {
   };
 
   const handleLanguageChange = (newLocale: Locale) => {
-    setLocale(newLocale);
+    const locale = newLocale as Locale;
+    startTransition(() => {
+      setUserLocale(locale);
+    });
     handleClose();
   };
 

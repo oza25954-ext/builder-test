@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import {
@@ -12,6 +13,45 @@ import {
 } from "@pegasus/design-system";
 
 import { useGetProfileOverallQuery } from "../../api/profileApi";
+
+const BENEFITS_CONFIG = [
+  {
+    icon: "/icons/benefit-winter.svg",
+    id: 1,
+    labelKey: "benefits.winter",
+    points: "2000",
+  },
+  {
+    icon: "/icons/benefit-summer.svg",
+    id: 2,
+    labelKey: "benefits.summer",
+    points: "2000",
+  },
+  {
+    icon: "/icons/benefit-flex.svg",
+    id: 3,
+    labelKey: "benefits.flex",
+    points: "2925",
+  },
+  {
+    icon: "/icons/benefit-sandwich.svg",
+    id: 4,
+    labelKey: "benefits.sandwich",
+    points: "3520",
+  },
+  {
+    icon: "/icons/benefit-seat.svg",
+    id: 22,
+    labelKey: "benefits.seat",
+    points: "6400",
+  },
+  {
+    icon: "/icons/benefit-baggage.svg",
+    id: 6,
+    labelKey: "benefits.baggage",
+    points: "9900",
+  },
+] as const;
 
 const Container = styled(Card)(({ theme }) => ({
   backgroundColor: theme.palette.background.paper,
@@ -163,34 +203,18 @@ const DisclaimerBox = styled(Box)(({ theme }) => ({
   padding: theme.spacing(3, 4),
 }));
 
-interface PointStatusProps {
-  benefitMessage: string;
-  benefits: Array<{
-    icon: string;
-    id: number;
-    label: string;
-    points: string;
-  }>;
-  disclaimer: string;
-  domesticLabel: string;
-  internationalLabel: string;
-  noPointsText: string;
-  title: string;
-  points?: number;
-}
-
-export const PointStatus = ({
-  benefitMessage,
-  benefits,
-  disclaimer,
-  domesticLabel,
-  internationalLabel,
-  noPointsText,
-  title,
-}: PointStatusProps) => {
+export const PointStatus = () => {
   const [activeTab, setActiveTab] = useState("domestic");
   const { data: overall } = useGetProfileOverallQuery();
   const theme = useTheme();
+  const t = useTranslations("profile.points.status");
+
+  const benefits = BENEFITS_CONFIG.map((benefit) => ({
+    icon: benefit.icon,
+    id: benefit.id,
+    label: t(benefit.labelKey),
+    points: t("pointsPerItem", { points: benefit.points }),
+  }));
 
   return (
     <Container>
@@ -199,13 +223,13 @@ export const PointStatus = ({
           sx={{ color: theme.palette.text.primary, fontWeight: 800 }}
           variant="h4"
         >
-          {title}
+          {t("title")}
         </Typography>
         <Typography
           sx={{ color: theme.palette.grey[700], fontWeight: 700 }}
           variant="h6"
         >
-          {noPointsText}
+          {t("noPoints")}
         </Typography>
       </Header>
 
@@ -223,13 +247,13 @@ export const PointStatus = ({
             active={activeTab === "domestic"}
             onClick={() => setActiveTab("domestic")}
           >
-            {domesticLabel}
+            {t("domestic")}
           </ToggleButton>
           <ToggleButton
             active={activeTab === "international"}
             onClick={() => setActiveTab("international")}
           >
-            {internationalLabel}
+            {t("international")}
           </ToggleButton>
         </ToggleContainer>
       </StatusRow>
@@ -238,7 +262,7 @@ export const PointStatus = ({
         sx={{ color: theme.palette.text.primary, fontWeight: 500, mb: 6 }}
         variant="body1"
       >
-        {benefitMessage}
+        {t("benefitMessage")}
       </Typography>
 
       <TimelineWrapper>
@@ -288,7 +312,7 @@ export const PointStatus = ({
           }}
           variant="caption"
         >
-          {disclaimer}
+          {t("disclaimer")}
         </Typography>
       </DisclaimerBox>
     </Container>

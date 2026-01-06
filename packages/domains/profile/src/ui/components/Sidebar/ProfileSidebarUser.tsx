@@ -6,7 +6,10 @@ import { Avatar, Box, Typography } from "@pegasus/design-system";
 import { useGetProfileOverallQuery } from "@pegasus/domain-profile";
 import { formatDate } from "@pegasus/utils";
 
-import { SidebarAvatarContainer, SidebarUserSection } from "./layout.styled";
+import {
+  SidebarAvatarContainer,
+  SidebarUserSection,
+} from "../../layout/ProfileLayout.styled";
 
 export const ProfileSidebarUser = () => {
   const t = useTranslations("profile.layout");

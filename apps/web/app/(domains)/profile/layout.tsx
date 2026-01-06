@@ -1,3 +1,4 @@
+import { PROFILE_PATHS } from "@/constants/paths";
 import { useTranslations } from "next-intl";
 
 import {
@@ -6,12 +7,12 @@ import {
   ImageHeaderContainer,
   MainContent,
   ProfileLayoutContainer,
+  ProfileSidebarItems,
+  ProfileSidebarUser,
   Sidebar,
   SidebarMenu,
   SidebarSupport,
-} from "./layout.styled";
-import { ProfileSidebarItems } from "./ProfileSidebarItems";
-import { ProfileSidebarUser } from "./ProfileSidebarUser";
+} from "@pegasus/domain-profile";
 
 const ProfileLayout = ({
   children,
@@ -30,7 +31,7 @@ const ProfileLayout = ({
             <ProfileSidebarUser />
 
             <SidebarMenu>
-              <ProfileSidebarItems />
+              <ProfileSidebarItems paths={PROFILE_PATHS} />
             </SidebarMenu>
 
             <SidebarSupport>

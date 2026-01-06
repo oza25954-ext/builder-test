@@ -1,8 +1,6 @@
 "use client";
 
-import { Box, Button, Typography } from "@pegasus/design-system";
-
-import { Link } from "../../i18n/routing";
+import { Box, Button, Link, Typography } from "@pegasus/design-system";
 
 const NotFound = () => {
   return (
@@ -23,13 +21,16 @@ const NotFound = () => {
       >
         404
       </Typography>
+
       <Typography sx={{ mb: 4 }} variant="h4">
         Aradığınız sayfa bulunamadı.
       </Typography>
+
       <Typography sx={{ color: "text.secondary", mb: 6 }} variant="body1">
         Görünüşe göre uçuş rotanızda bir hata oluştu. Ana sayfaya dönerek yeni
         bir uçuş aramaya ne dersiniz?
       </Typography>
+
       <Button component={Link} href="/" variant="contained">
         Ana Sayfaya Dön
       </Button>

@@ -22,7 +22,7 @@ const mockProfileData = {
   },
 };
 
-vi.mock("@/i18n/routing", () => ({
+vi.mock("next/navigation", () => ({
   usePathname: () => mockPathname(),
   useRouter: () => ({
     push: mockPush,

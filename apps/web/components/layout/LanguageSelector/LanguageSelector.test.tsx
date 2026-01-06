@@ -6,15 +6,13 @@ import { LanguageSelector } from "./LanguageSelector";
 
 import "@testing-library/jest-dom/vitest";
 
-const mockSetLocale = vi.fn();
-const mockRefresh = vi.fn();
+const { mockSetUserLocale, mockRefresh } = vi.hoisted(() => ({
+  mockSetUserLocale: vi.fn(),
+  mockRefresh: vi.fn(),
+}));
 
-vi.mock("@/hooks/useLocaleSync", () => ({
-  useLocaleSync: () => ({
-    currentLocale: "en",
-    setLocale: mockSetLocale,
-    updateSyncState: vi.fn(),
-  }),
+vi.mock("@/i18n/locale", () => ({
+  setUserLocale: mockSetUserLocale,
 }));
 
 vi.mock("next/navigation", () => ({
@@ -27,6 +25,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 vi.mock("next-intl", () => ({
+  useLocale: () => "en",
   useTranslations: (namespace?: string) => (key: string) => {
     if (namespace === "common.header") {
       if (key === "languageSelection") {
@@ -97,7 +96,7 @@ describe("LanguageSelector", () => {
     const trOption = screen.getByText(/^tr$/i);
     await user.click(trOption);
 
-    expect(mockSetLocale).toHaveBeenCalledWith("tr");
+    expect(mockSetUserLocale).toHaveBeenCalledWith("tr");
     await waitFor(() => {
       expect(screen.queryByText("Select Language")).not.toBeInTheDocument();
     });

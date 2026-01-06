@@ -188,6 +188,7 @@ export const config = [
   {
     // Enforce domain boundaries & preserve relative import rules
     files: ["**/packages/domains/*/src/**/*"],
+    ignores: ["**/packages/domains/profile/src/**/*"],
     rules: {
       "no-restricted-imports": [
         "error",
@@ -196,6 +197,26 @@ export const config = [
             relativeImportRestriction,
             crossDomainRestriction,
             muiRestriction,
+          ],
+        },
+      ],
+    },
+  },
+  {
+    // Profile domain exception: allow self-import
+    files: ["**/packages/domains/profile/src/**/*"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            relativeImportRestriction,
+            muiRestriction,
+            {
+              group: ["@pegasus/domain-*", "!@pegasus/domain-profile"],
+              message:
+                "Cross-domain imports are not allowed to prevent circular dependencies and maintain modularity. Domains should be independent.",
+            },
           ],
         },
       ],

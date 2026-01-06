@@ -1,3 +1,5 @@
+"use client";
+
 import { CssBaseline, ThemeProvider } from "@mui/material";
 import { type ReactNode } from "react";
 

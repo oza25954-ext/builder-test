@@ -10,10 +10,11 @@ export * from "./state";
 
 // UI Components
 export { PointStatus } from "./ui/components/PointStatus";
-export { ProfileCard } from "./ui/components/ProfileCard";
+export { ProfileSidebarItems } from "./ui/components/Sidebar/ProfileSidebarItems";
+export { ProfileSidebarUser } from "./ui/components/Sidebar/ProfileSidebarUser";
 
 // UI Hooks
 export { useProfile } from "./ui/hooks/useProfile";
 
-// UI Screens
-export { ProfileScreen } from "./ui/screens/ProfileScreen";
+// UI Layout
+export * from "./ui/layout/ProfileLayout.styled";
