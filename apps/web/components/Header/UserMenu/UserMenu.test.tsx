@@ -69,6 +69,12 @@ vi.mock("next/image", () => ({
 const mockUseGetProfileOverallQuery = vi.fn();
 
 vi.mock("@pegasus/domain-profile", () => ({
+  PROFILE_PATHS: {
+    CAMPAIGNS: "/profile/campaigns",
+    MEMBERSHIP: "/profile/membership",
+    POINTS: "/profile/points",
+    TRAVEL: "/profile/travel",
+  },
   useGetProfileOverallQuery: () => mockUseGetProfileOverallQuery(),
 }));
 

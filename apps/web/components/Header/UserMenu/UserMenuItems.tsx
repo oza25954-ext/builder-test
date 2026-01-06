@@ -1,10 +1,10 @@
-import { PROFILE_PATHS } from "@/constants/paths";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import React from "react";
 
 import { ListItemIcon, ListItemText } from "@pegasus/design-system";
+import { PROFILE_PATHS } from "@pegasus/domain-profile";
 
 import { StyledMenuItem } from "./UserMenu.styled";
 

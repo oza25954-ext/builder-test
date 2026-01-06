@@ -1,5 +1,5 @@
 export * from "./AppLayout";
 export * from "./Footer";
 export * from "./Header";
-export * from "./LanguageSelector";
-export * from "./UserMenu";
+export * from "./Header/LanguageSelector";
+export * from "./Header/UserMenu";

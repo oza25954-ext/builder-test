@@ -1,8 +1,11 @@
 // RTK Query API
 export { profileApi, useGetProfileOverallQuery } from "./api/profileApi";
-export type { ProfileOverall } from "./models/ProfileOverall";
+
+// Constants
+export { PROFILE_PATHS } from "./constants/paths";
 
 // Models
+export type { ProfileOverall } from "./models/ProfileOverall";
 export type { UserProfile } from "./models/UserProfile";
 
 // State

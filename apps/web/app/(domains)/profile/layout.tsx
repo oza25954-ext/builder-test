@@ -1,4 +1,3 @@
-import { PROFILE_PATHS } from "@/constants/paths";
 import { useTranslations } from "next-intl";
 
 import {
@@ -6,6 +5,7 @@ import {
   ContentWrapper,
   ImageHeaderContainer,
   MainContent,
+  PROFILE_PATHS,
   ProfileLayoutContainer,
   ProfileSidebarItems,
   ProfileSidebarUser,

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { AppLayout } from "@/components/layout/AppLayout";
+import { AppLayout } from "@/components/AppLayout";
 import { Providers } from "@/providers/Providers";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
