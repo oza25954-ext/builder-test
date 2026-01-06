@@ -5,6 +5,8 @@ import { Providers } from "@/providers/Providers";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 
+import { getUserLocale } from "@pegasus/i18n";
+
 import { openSans } from "./fonts";
 
 export const metadata: Metadata = {
@@ -12,17 +14,9 @@ export const metadata: Metadata = {
   title: "Pegasus Airlines (NEXT)",
 };
 
-const RootLayout = async ({
-  children,
-  params,
-}: {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}) => {
-  const { locale } = await params;
+const RootLayout = async ({ children }: { children: React.ReactNode }) => {
+  const locale = await getUserLocale();
 
-  // Providing all messages to the client
-  // side is the easiest way to get started
   const messages = await getMessages();
 
   return (

@@ -1,6 +1,9 @@
 {
   "name": "@pegasus/i18n",
   "version": "0.1.0",
+  "dependencies": {
+    "next-intl": "4.7.0"
+  },
   "devDependencies": {
     "@pegasus/eslint-config": "workspace:*",
     "@pegasus/typescript-config": "workspace:*"
@@ -10,9 +13,20 @@
       "types": "./src/index.ts",
       "default": "./src/index.ts"
     },
+    "./locale": {
+      "types": "./src/locale.ts",
+      "default": "./src/locale.ts"
+    },
+    "./request": {
+      "types": "./src/request.ts",
+      "default": "./src/request.ts"
+    },
     "./locales/*": "./src/locales/*"
   },
   "main": "./src/index.ts",
+  "peerDependencies": {
+    "next": "16.1.1"
+  },
   "private": true,
   "scripts": {
     "check-types": "tsc --noEmit",

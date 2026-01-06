@@ -1,6 +1,5 @@
 "use client";
 
-import { setUserLocale } from "@/i18n/locale";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import React, { startTransition, useState } from "react";
@@ -13,7 +12,7 @@ import {
   styled,
   Typography,
 } from "@pegasus/design-system";
-import { type Locale, locales } from "@pegasus/i18n";
+import { type Locale, locales, setUserLocale } from "@pegasus/i18n";
 
 const LanguageButton = styled(Box)(({ theme }) => ({
   "&:hover": {

@@ -11,9 +11,13 @@ const { mockSetUserLocale, mockRefresh } = vi.hoisted(() => ({
   mockRefresh: vi.fn(),
 }));
 
-vi.mock("@/i18n/locale", () => ({
-  setUserLocale: mockSetUserLocale,
-}));
+vi.mock("@pegasus/i18n", async () => {
+  const actual = await vi.importActual("@pegasus/i18n");
+  return {
+    ...actual,
+    setUserLocale: mockSetUserLocale,
+  };
+});
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({
