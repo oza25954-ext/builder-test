@@ -24,7 +24,6 @@ This repository hosts the modern frontend architecture designed to progressively
 
 - **Node.js**: v22.0.0 or higher
 - **Corepack**: Enabled for `pnpm` management
-- **Docker**: (Optional) For containerized development
 
 ---
 
@@ -168,14 +167,6 @@ pegasus-web-next/
 | `pnpm init:legacy`     | Initialize legacy application setup                |
 | `pnpm install:legacy`  | Install legacy app dependencies                    |
 | `pnpm caddy:run`       | Start Caddy proxy server                           |
-
-### Docker
-
-| Command              | Description                           |
-| :------------------- | :------------------------------------ |
-| `pnpm docker`        | Run Next.js in Docker                 |
-| `pnpm docker:hybrid` | Run full hybrid environment in Docker |
-| `pnpm docker:legacy` | Run legacy application in Docker      |
 
 ### Maintenance
 
