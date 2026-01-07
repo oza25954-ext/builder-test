@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "dependencies": {
     "@vitejs/plugin-react": "5.1.2",
-    "happy-dom": "20.0.11",
+    "happy-dom": "20.1.0",
     "vitest": "4.0.16"
   },
   "devDependencies": {
