@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 
 import { Box } from "@pegasus/design-system";
-import { useGetProfileOverallQuery } from "@pegasus/domain-profile";
+import { useProfile } from "@pegasus/domain-profile";
 
 import {
   ArrowDownIcon,
@@ -27,11 +27,9 @@ export const UserMenu = () => {
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const open = Boolean(anchorEl);
 
-  const { data: profile } = useGetProfileOverallQuery();
+  const { profile } = useProfile();
 
-  const profileText = profile
-    ? `${profile.memberProfileResponse.member.name} ${profile.memberProfileResponse.member.surname}`
-    : "---";
+  const profileText = profile ? `${profile.name} ${profile.surname}` : "---";
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(event.currentTarget);
@@ -50,7 +48,7 @@ export const UserMenu = () => {
       >
         <UserData>
           <UserName variant="body2">{profileText}</UserName>
-          <UserPoints variant="h6">{`${profile?.memberCardDetailResponse.totalPoints ?? 0} BolPoints`}</UserPoints>
+          <UserPoints variant="h6">{`${profile?.totalPoints ?? 0} BolPoints`}</UserPoints>
         </UserData>
 
         <StyledAvatar sx={{ borderColor: "grey" }}>
@@ -78,7 +76,7 @@ export const UserMenu = () => {
           </StyledAvatar>
           <MenuHeaderData>
             <MenuHeaderName>{profileText}</MenuHeaderName>
-            <MenuHeaderPoints>{`${profile?.memberCardDetailResponse.totalPoints ?? 0} BolPoints`}</MenuHeaderPoints>
+            <MenuHeaderPoints>{`${profile?.totalPoints ?? 0} BolPoints`}</MenuHeaderPoints>
           </MenuHeaderData>
           <Box onClick={handleClose}>
             <ArrowUpIcon />

@@ -11,8 +11,7 @@ import {
   Typography,
   useTheme,
 } from "@pegasus/design-system";
-
-import { useGetProfileOverallQuery } from "../../api/profileApi";
+import { useProfile } from "@pegasus/domain-profile";
 
 const BENEFITS_CONFIG = [
   {
@@ -205,7 +204,7 @@ const DisclaimerBox = styled(Box)(({ theme }) => ({
 
 export const PointStatus = () => {
   const [activeTab, setActiveTab] = useState("domestic");
-  const { data: overall } = useGetProfileOverallQuery();
+  const { profile } = useProfile();
   const theme = useTheme();
   const t = useTranslations("profile.points.status");
 
@@ -237,8 +236,7 @@ export const PointStatus = () => {
         <PointsPill>
           <img alt="" height={56} src="/icons/coin-gold.svg" width={56} />
           <PointsText>
-            {overall?.memberCardDetailResponse?.totalPoints?.toLocaleString() ??
-              "0.00"}
+            {profile?.totalPoints?.toLocaleString() ?? "0.00"}
           </PointsText>
         </PointsPill>
 

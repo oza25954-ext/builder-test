@@ -11,15 +11,9 @@ const mockRefresh = vi.fn();
 const mockPathname = vi.fn(() => "/profile");
 
 const mockProfileData = {
-  memberCardDetailResponse: {
-    totalPoints: 5000,
-  },
-  memberProfileResponse: {
-    member: {
-      name: "John",
-      surname: "Doe",
-    },
-  },
+  name: "John",
+  surname: "Doe",
+  totalPoints: 5000,
 };
 
 vi.mock("next/navigation", () => ({
@@ -66,7 +60,7 @@ vi.mock("next/image", () => ({
   },
 }));
 
-const mockUseGetProfileOverallQuery = vi.fn();
+const mockUseProfile = vi.fn();
 
 vi.mock("@pegasus/domain-profile", () => ({
   PROFILE_PATHS: {
@@ -75,7 +69,7 @@ vi.mock("@pegasus/domain-profile", () => ({
     POINTS: "/profile/points",
     TRAVEL: "/profile/travel",
   },
-  useGetProfileOverallQuery: () => mockUseGetProfileOverallQuery(),
+  useProfile: () => mockUseProfile(),
 }));
 
 describe("UserMenu", () => {
@@ -85,9 +79,11 @@ describe("UserMenu", () => {
   });
 
   it("shows loading state when profile is loading", () => {
-    mockUseGetProfileOverallQuery.mockReturnValue({
-      data: undefined,
-      isLoading: true,
+    mockUseProfile.mockReturnValue({
+      loading: true,
+      profile: null,
+      error: null,
+      refetch: vi.fn(),
     });
 
     render(<UserMenu />);
@@ -97,9 +93,11 @@ describe("UserMenu", () => {
   });
 
   it("displays user name and points when profile is loaded", async () => {
-    mockUseGetProfileOverallQuery.mockReturnValue({
-      data: mockProfileData,
-      isLoading: false,
+    mockUseProfile.mockReturnValue({
+      loading: false,
+      profile: mockProfileData,
+      error: null,
+      refetch: vi.fn(),
     });
 
     render(<UserMenu />);
@@ -112,9 +110,11 @@ describe("UserMenu", () => {
 
   it("opens menu when button is clicked", async () => {
     const user = userEvent.setup();
-    mockUseGetProfileOverallQuery.mockReturnValue({
-      data: mockProfileData,
-      isLoading: false,
+    mockUseProfile.mockReturnValue({
+      loading: false,
+      profile: mockProfileData,
+      error: null,
+      refetch: vi.fn(),
     });
 
     render(<UserMenu />);
@@ -133,9 +133,11 @@ describe("UserMenu", () => {
 
   it("navigates to correct path when menu item is clicked", async () => {
     const user = userEvent.setup();
-    mockUseGetProfileOverallQuery.mockReturnValue({
-      data: mockProfileData,
-      isLoading: false,
+    mockUseProfile.mockReturnValue({
+      loading: false,
+      profile: mockProfileData,
+      error: null,
+      refetch: vi.fn(),
     });
 
     render(<UserMenu />);
@@ -158,9 +160,11 @@ describe("UserMenu", () => {
   });
 
   it("shows fallback values when profile data is missing", async () => {
-    mockUseGetProfileOverallQuery.mockReturnValue({
-      data: null,
-      isLoading: false,
+    mockUseProfile.mockReturnValue({
+      loading: false,
+      profile: null,
+      error: null,
+      refetch: vi.fn(),
     });
 
     render(<UserMenu />);
@@ -174,9 +178,11 @@ describe("UserMenu", () => {
   it("highlights active menu item when pathname matches", async () => {
     const user = userEvent.setup();
     mockPathname.mockReturnValue("/profile/points");
-    mockUseGetProfileOverallQuery.mockReturnValue({
-      data: mockProfileData,
-      isLoading: false,
+    mockUseProfile.mockReturnValue({
+      loading: false,
+      profile: mockProfileData,
+      error: null,
+      refetch: vi.fn(),
     });
 
     render(<UserMenu />);
@@ -200,9 +206,11 @@ describe("UserMenu", () => {
 
   it("closes menu when logout button is clicked", async () => {
     const user = userEvent.setup();
-    mockUseGetProfileOverallQuery.mockReturnValue({
-      data: mockProfileData,
-      isLoading: false,
+    mockUseProfile.mockReturnValue({
+      loading: false,
+      profile: mockProfileData,
+      error: null,
+      refetch: vi.fn(),
     });
 
     render(<UserMenu />);
@@ -229,9 +237,11 @@ describe("UserMenu", () => {
 
   it("handles all menu items navigation", async () => {
     const user = userEvent.setup();
-    mockUseGetProfileOverallQuery.mockReturnValue({
-      data: mockProfileData,
-      isLoading: false,
+    mockUseProfile.mockReturnValue({
+      loading: false,
+      profile: mockProfileData,
+      error: null,
+      refetch: vi.fn(),
     });
 
     render(<UserMenu />);

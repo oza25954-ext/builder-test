@@ -1,20 +1,20 @@
 import type { ProfileOverall } from "../../models/ProfileOverall";
-import type { UserProfile } from "../../models/UserProfile";
 
 import { useGetProfileOverallQuery } from "../../api/profileApi";
 
-/**
- * useProfile Hook - RTK Query Wrapper
- */
+export interface ProfileData {
+  name: string;
+  surname: string;
+  startDate?: string;
+  totalPoints?: number;
+}
 
-const mapProfileToUser = (data: ProfileOverall): UserProfile => {
-  const { memberProfileResponse } = data;
+const mapProfileData = (data: ProfileOverall): ProfileData => {
   return {
-    email: memberProfileResponse.email.email,
-    firstName: memberProfileResponse.member.name,
-    id: memberProfileResponse.member.memberId,
-    lastName: memberProfileResponse.member.surname,
-    phone: memberProfileResponse.contactNumber.fullPhoneNumber,
+    name: data.memberProfileResponse.member.name,
+    surname: data.memberProfileResponse.member.surname,
+    startDate: data.memberProfileResponse.member.startDate,
+    totalPoints: data.memberCardDetailResponse.totalPoints,
   };
 };
 
@@ -24,8 +24,7 @@ export const useProfile = () => {
   return {
     error: error ? "Profil yüklenirken hata oluştu" : null,
     loading: isLoading,
-    profile: data ? mapProfileToUser(data) : null,
-    rawProfile: data ?? null,
+    profile: data ? mapProfileData(data) : null,
     refetch,
   };
 };

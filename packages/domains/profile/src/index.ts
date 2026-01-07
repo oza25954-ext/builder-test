@@ -1,5 +1,5 @@
 // RTK Query API
-export { profileApi, useGetProfileOverallQuery } from "./api/profileApi";
+export { profileApi } from "./api/profileApi";
 
 // Constants
 export { PROFILE_PATHS } from "./constants/paths";
@@ -17,7 +17,7 @@ export { ProfileSidebarItems } from "./ui/components/Sidebar/ProfileSidebarItems
 export { ProfileSidebarUser } from "./ui/components/Sidebar/ProfileSidebarUser";
 
 // UI Hooks
-export { useProfile } from "./ui/hooks/useProfile";
+export { useProfile, type ProfileData } from "./ui/hooks/useProfile";
 
 // UI Layout
 export * from "./ui/layout/ProfileLayout.styled";

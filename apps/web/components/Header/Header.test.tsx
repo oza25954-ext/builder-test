@@ -67,19 +67,15 @@ vi.mock("next-intl/navigation", () => ({
 }));
 
 vi.mock("@pegasus/domain-profile", () => ({
-  useGetProfileOverallQuery: () => ({
-    data: {
-      memberCardDetailResponse: {
-        totalPoints: 1000,
-      },
-      memberProfileResponse: {
-        member: {
-          name: "Test",
-          surname: "User",
-        },
-      },
+  useProfile: () => ({
+    loading: false,
+    profile: {
+      totalPoints: 1000,
+      name: "Test",
+      surname: "User",
     },
-    isLoading: false,
+    error: null,
+    refetch: vi.fn(),
   }),
 }));
 

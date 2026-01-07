@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 
 import { Avatar, Box, Typography } from "@pegasus/design-system";
-import { useGetProfileOverallQuery } from "@pegasus/domain-profile";
+import { useProfile } from "@pegasus/domain-profile";
 import { formatDate } from "@pegasus/utils";
 
 import {
@@ -14,7 +14,7 @@ import {
 export const ProfileSidebarUser = () => {
   const t = useTranslations("profile.layout");
   const locale = useLocale();
-  const { data: profile } = useGetProfileOverallQuery();
+  const { profile } = useProfile();
 
   return (
     <SidebarUserSection>
@@ -24,19 +24,14 @@ export const ProfileSidebarUser = () => {
         </SidebarAvatarContainer>
 
         <Typography variant="h6">
-          {profile
-            ? `${profile.memberProfileResponse.member.name} ${profile.memberProfileResponse.member.surname}`
-            : "---"}
+          {profile ? `${profile.name} ${profile.surname}` : "---"}
         </Typography>
       </Box>
 
       <Typography variant="caption">
-        {profile?.memberProfileResponse.member.startDate
+        {profile?.startDate
           ? t("memberSince", {
-              date: formatDate(
-                profile.memberProfileResponse.member.startDate,
-                locale,
-              ),
+              date: formatDate(profile.startDate, locale),
             })
           : "---"}
       </Typography>
