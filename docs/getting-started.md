@@ -14,7 +14,7 @@ nvm use 24
 corepack enable
 
 # 3. pnpm sürümünü hazırlayın
-corepack prepare pnpm@10.27.0 --activate
+corepack prepare pnpm@10.28.0 --activate
 
 # 4. Bağımlılıkları yükleyin
 pnpm install
