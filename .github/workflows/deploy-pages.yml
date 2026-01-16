@@ -74,7 +74,7 @@ jobs:
           cp -r apps/storybook/storybook-static/* dist/storybook/
 
       - name: 📤 Upload Pages Artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
