@@ -5,7 +5,7 @@ import globals from "globals";
 import { config as baseConfig } from "./base.js";
 
 export const reactRules = {
-  ...pluginReactHooks.configs.recommended.rules,
+  ...pluginReactHooks.configs["recommended-latest"].rules,
   "react/react-in-jsx-scope": "off",
   "react/jsx-no-leaked-render": ["error", { validStrategies: ["ternary"] }],
   "react/boolean-prop-naming": [
