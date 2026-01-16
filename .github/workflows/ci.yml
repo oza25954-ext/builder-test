@@ -24,7 +24,7 @@ jobs:
           echo "Workspace cleaned"
 
       - name: 📥 Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           clean: true
           fetch-depth: 0
