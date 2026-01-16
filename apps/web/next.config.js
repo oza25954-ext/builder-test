@@ -6,6 +6,12 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 const nextConfig = {
   reactStrictMode: true,
 
+  // React Compiler
+  // https://nextjs.org/docs/app/building-your-application/configuring/react-compiler
+  // https://react.dev/learn/react-compiler
+  // Automatically optimizes your React application by handling memoization for you, eliminating the need for manual useMemo, useCallback, and React.memo
+  reactCompiler: true,
+
   // Security: Hide Next.js branding
   poweredByHeader: false,
 
