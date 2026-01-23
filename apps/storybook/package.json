@@ -12,7 +12,7 @@
   "devDependencies": {
     "@pegasus/eslint-config": "workspace:*",
     "@pegasus/typescript-config": "workspace:*",
-    "@storybook/addon-themes": "10.1.11",
+    "@storybook/addon-themes": "10.2.0",
     "@storybook/nextjs-vite": "10.1.11",
     "@storybook/react": "10.1.11",
     "eslint-plugin-storybook": "10.1.11",
