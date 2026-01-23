@@ -14,7 +14,7 @@
     "@pegasus/typescript-config": "workspace:*",
     "@storybook/addon-themes": "10.1.11",
     "@storybook/nextjs-vite": "10.1.11",
-    "@storybook/react": "10.1.11",
+    "@storybook/react": "10.2.0",
     "eslint-plugin-storybook": "10.1.11",
     "storybook": "10.1.11",
     "vite": "7.3.1"
